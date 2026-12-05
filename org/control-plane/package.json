@@ -1,0 +1,17 @@
+{
+  "name": "openbot-org-control-plane",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "typecheck": "tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply openbot-org --local",
+    "smoke": "bun scripts/smoke.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@types/bun": "latest",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

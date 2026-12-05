@@ -416,6 +416,7 @@ import { NotificationPreferenceStore } from "./notification-preference-store";
 import { NotificationRulesStore } from "./notification-rules-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
+import { startOrgSync } from "./org/org-sync-service";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
@@ -646,6 +647,7 @@ const TEARDOWN_ORDER = {
   launchPublishRetry: 14.5,
   hostedServerActivity: 15,
   serverMemory: 16,
+  orgSync: 16.5,
   serverMode: 17,
   computerUseHighlight: 18,
   computerUsePermissionHelp: 19,
@@ -3498,6 +3500,18 @@ export async function createApplicationServices({
     memberServersLimited: () => mcpAccessStore.memberServersLimited(),
     limitMemberServers: (limits) => mcpAccessStore.limitMemberServers(limits),
   };
+  const orgSync = startOrgSync({
+    env: process.env,
+    fetch: (url, init) => net.fetch(url, { ...init, credentials: "omit", cache: "no-store" }),
+    agentAccess,
+    mcpAccess,
+    audit: serverAudit,
+    serverId: () => (teamStore.configured ? (teamStore.getIdentity()?.serverId ?? null) : null),
+    listMembers: () => (teamStore.configured ? teamStore.listMembers() : []),
+    listAgents: () => service.listAgents(),
+    listMcpServerIds: () => service.listMcpServers().map((server) => server.id),
+  });
+  teardown.push(TEARDOWN_ORDER.orgSync, "the organization sync", () => orgSync?.stop());
   const remoteDesktopRuntimeCredentials = { username: "openbot", password: randomBytes(32).toString("base64url") };
   const attachmentPreviews = new AttachmentPreviews(join(app.getPath("userData"), "attachment-previews"));
   const resolveHostOwner = () => {
