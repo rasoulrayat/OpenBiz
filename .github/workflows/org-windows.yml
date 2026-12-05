@@ -40,8 +40,10 @@ jobs:
           $parts = $upstream.Split("-")[0].Split(".")
           $patch = [int]$parts[2] * 1000 + [int]$env:GITHUB_RUN_NUMBER
           $version = "$($parts[0]).$($parts[1]).$patch"
-          npm pkg set "version=$version"
+          $env:ORG_VERSION = $version
+          bun -e "const fs = require('fs'); const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); pkg.version = process.env.ORG_VERSION; fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-Content package.json -Raw | ConvertFrom-Json).version -ne $version) { Write-Error "The version was not set." }
           "ORG_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "UPSTREAM_VERSION=$upstream" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
