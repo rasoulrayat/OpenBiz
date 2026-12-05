@@ -1,0 +1,11 @@
+extends: ./electron-builder.yml
+appId: app.openbot.org.desktop
+productName: OpenBot Org
+artifactName: OpenBot-Org-${version}-${arch}.${ext}
+publish:
+  provider: github
+  owner: rasoulrayat
+  repo: openbot
+  releaseType: release
+extraMetadata:
+  productName: OpenBot Org

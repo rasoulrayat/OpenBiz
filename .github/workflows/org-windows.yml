@@ -1,0 +1,85 @@
+name: OpenBot Org Windows
+
+on:
+  push:
+    branches:
+      - org-layer
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "org/control-plane/**"
+  workflow_dispatch:
+
+concurrency:
+  group: org-windows
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Build and publish OpenBot Org for Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Check out org-layer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Set fork version
+        shell: pwsh
+        run: |
+          $upstream = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $parts = $upstream.Split("-")[0].Split(".")
+          $patch = [int]$parts[2] * 1000 + [int]$env:GITHUB_RUN_NUMBER
+          $version = "$($parts[0]).$($parts[1]).$patch"
+          npm pkg set "version=$version"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "ORG_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "UPSTREAM_VERSION=$upstream" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install and verify remote desktop runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/install-remote-desktop-runtime.ts win32 x64 && bun run verify:remote-desktop-runtime --windows
+
+      - name: Install provider control artifacts
+        run: |
+          bun scripts/install-codex-runtime.ts win32 x64
+          bun scripts/install-claude-runtime.ts win32 x64
+          bun scripts/install-grok-runtime.ts win32 x64
+
+      - name: Build NSIS installer
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bun run dist:win --config electron-builder.org.yml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check installer and update metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installers = @(Get-ChildItem -Path dist -File -Filter *.exe)
+          if ($installers.Count -ne 1 -or -not (Test-Path dist/latest.yml)) { Write-Error "Expected one EXE installer and latest.yml." }
+          Select-String -Path dist/latest.yml -SimpleMatch "version: $env:ORG_VERSION"
+          $updateConfig = Get-Content "dist/win-unpacked/resources/app-update.yml" -Raw
+          if ($updateConfig -notmatch "owner: rasoulrayat") { Write-Error "app-update.yml does not point to the fork." }
+          if (-not (Test-Path "dist/win-unpacked/OpenBot Org.exe")) { Write-Error "OpenBot Org.exe is missing." }
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem -Path dist -File | Where-Object { $_.Extension -in ".exe", ".blockmap" -or $_.Name -eq "latest.yml" } | ForEach-Object { $_.FullName })
+          gh release create "org-v$env:ORG_VERSION" @files --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "OpenBot Org $env:ORG_VERSION" --notes "OpenBot Org $env:ORG_VERSION. Upstream OpenBot $env:UPSTREAM_VERSION. Commit $env:GITHUB_SHA."
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

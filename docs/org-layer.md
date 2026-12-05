@@ -93,6 +93,33 @@ Admin calls use `Authorization: Bearer <ADMIN_TOKEN>` (Worker secret). Host call
 | `GET /v1/host/config` | Host: read `OrgHostConfig` |
 | `POST /v1/host/audit` | Host: upload `OrgAuditUpload` |
 
+## Windows build and updates
+
+The fork builds a separate app, **OpenBot Org** (`electron-builder.org.yml`):
+
+| Item | OpenBot | OpenBot Org |
+| --- | --- | --- |
+| App id | `app.openbot.desktop` | `app.openbot.org.desktop` |
+| App data | `%APPDATA%\OpenBot` | `%APPDATA%\OpenBot Org` |
+| Program | `OpenBot.exe` | `OpenBot Org.exe` |
+| Update source | `nightly-labs/openbot` releases | `rasoulrayat/openbot` releases |
+
+Shared with OpenBot when both are on one computer: the agent folder `%USERPROFILE%\OpenBot` and the
+`openbot://` link handler. Install only one of them on a computer.
+
+Build: `.github/workflows/org-windows.yml` runs on each push to `org-layer` (and by hand). It builds
+the unsigned NSIS installer on a GitHub Windows runner and publishes a release `org-v<version>` with
+the installer and `latest.yml`. The version is `<major>.<minor>.<upstream patch * 1000 + run number>`,
+so each build is newer than the one before and newer than the upstream version it contains.
+
+Update flow:
+
+1. `org/scripts/sync-upstream.sh` merges `nightly-labs/openbot` `main` into `org-layer` and pushes.
+2. The push starts the Windows build. The build publishes a new release.
+3. The installed OpenBot Org finds the new release with its updater and offers the update.
+
+A merge conflict stops step 1. Fix the conflict, commit, and push `org-layer`.
+
 ## Roadmap
 
 1. v1 (this): org, members, teams, hosts, team to role sync, audit upload, admin API.
