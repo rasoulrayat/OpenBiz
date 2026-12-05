@@ -6,7 +6,7 @@
     {
       "binding": "DB",
       "database_name": "openbot-org",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "b7cc2125-ce08-48be-a799-146fc76781c4",
       "migrations_dir": "migrations"
     }
   ]
