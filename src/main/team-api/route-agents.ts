@@ -422,6 +422,7 @@ const CHAT_ACTIONS = new Set([
   "messages",
   "reactions",
   "interrupt",
+  "retry-turn",
   "failures/acknowledge",
   "queue/edit",
   "queue/cancel",
