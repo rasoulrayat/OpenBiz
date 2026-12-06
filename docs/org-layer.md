@@ -93,6 +93,51 @@ Admin calls use `Authorization: Bearer <ADMIN_TOKEN>` (Worker secret). Host call
 | `GET /v1/host/config` | Host: read `OrgHostConfig` |
 | `POST /v1/host/audit` | Host: upload `OrgAuditUpload` |
 
+## Team model gateway
+
+The team owns one OpenRouter key. Each member gets a personal gateway key (`obg_...`). The gateway is
+OpenAI-compatible, so a member's OpenBot uses it as a custom provider. It allows only the models the
+member's teams grant and enforces a monthly token limit per member. The host config
+(`GET /v1/host/config`) carries no gateway data.
+
+Design:
+
+- The OpenRouter key is encrypted with AES-GCM using the Worker secret `ORG_SECRETS_KEY` (base64url of
+  32 bytes) and never returned or logged.
+- A gateway key is shown once; only its SHA-256 hash is stored. Revoking a key, disabling a member, or
+  removing a member stops it at once (401).
+- Prompts and responses are never stored or logged. Usage is stored per member, month (UTC) and model.
+
+Policy:
+
+- The member must exist and not be disabled.
+- Allowed models are the union of `models` of the teams that list the member. An entry is an exact
+  OpenRouter id (`openai/gpt-4o-mini`), a prefix ending in `/*` (`anthropic/*`), or `*`.
+- The limit is the member's `monthlyTokenLimit` if set, else the highest `monthlyTokenLimit` of their
+  teams, else no limit. A member in no team with models gets no models.
+- When used tokens (prompt plus completion) reach the limit, requests get 429 `token_limit_reached`.
+  One request may overshoot.
+
+| Method and path | Use |
+| --- | --- |
+| `PUT /v1/orgs/:orgId/providers/openrouter` | Admin: set the org key `{ apiKey }` |
+| `GET /v1/orgs/:orgId/providers` | Admin: list providers (no secrets) |
+| `DELETE /v1/orgs/:orgId/providers/openrouter` | Admin: remove the key |
+| `PUT /v1/orgs/:orgId/teams/:teamId` | Admin: optional `models`, `monthlyTokenLimit` |
+| `PUT /v1/orgs/:orgId/members/:email` | Admin: optional `monthlyTokenLimit` |
+| `POST /v1/orgs/:orgId/members/:email/gateway-keys` | Admin: create key `{ label }`; returns key once and `baseUrl` |
+| `GET /v1/orgs/:orgId/gateway-keys` | Admin: list keys |
+| `DELETE /v1/orgs/:orgId/gateway-keys/:keyId` | Admin: revoke key |
+| `GET /v1/orgs/:orgId/usage?period=YYYY-MM` | Admin: usage per member and model |
+| `GET /llm/v1/models` | Member: allowed models |
+| `POST /llm/v1/chat/completions` | Member: chat, streaming supported |
+
+Gateway errors use the OpenAI shape `{ error: { message, type, code } }`: 401 bad key or inactive
+member, 403 `model_not_allowed`, 429 `token_limit_reached`, 503 no provider key.
+
+Member setup in OpenBot: add a custom provider with base URL `https://<server>/llm/v1` and API key = the
+gateway key.
+
 ## Windows build and updates
 
 The fork builds a separate app, **OpenBot Org** (`electron-builder.org.yml`):

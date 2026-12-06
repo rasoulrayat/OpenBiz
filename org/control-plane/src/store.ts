@@ -106,11 +106,33 @@ export async function readOrg(db: D1Database, orgId: string) {
     .prepare("SELECT id, name, created_at, last_seen_at FROM hosts WHERE org_id = ? ORDER BY created_at, id")
     .bind(orgId)
     .all<{ id: string; name: string; created_at: string; last_seen_at: string | null }>();
+  const [teamExtras, memberExtras] = await Promise.all([
+    db
+      .prepare("SELECT id, models, monthly_token_limit FROM teams WHERE org_id = ?")
+      .bind(orgId)
+      .all<{ id: string; models: string; monthly_token_limit: number | null }>(),
+    db
+      .prepare("SELECT email, monthly_token_limit FROM members WHERE org_id = ?")
+      .bind(orgId)
+      .all<{ email: string; monthly_token_limit: number | null }>(),
+  ]);
+  const teamLimits = new Map(teamExtras.results.map((row) => [row.id, row]));
+  const memberLimits = new Map(memberExtras.results.map((row) => [row.email, row.monthly_token_limit]));
   return {
     organization: { id: org.id, name: org.name, revision: org.revision, createdAt: org.created_at },
-    members: parts.members,
+    members: parts.members.map((member) => ({
+      ...member,
+      monthlyTokenLimit: memberLimits.get(member.email) ?? null,
+    })),
     everyone: parts.everyone,
-    teams: parts.teams,
+    teams: parts.teams.map((team) => {
+      const extra = teamLimits.get(team.id);
+      return {
+        ...team,
+        models: extra ? JSON.parse(extra.models) : [],
+        monthlyTokenLimit: extra?.monthly_token_limit ?? null,
+      };
+    }),
     hosts: hosts.results.map((host) => ({
       id: host.id,
       name: host.name,
@@ -120,7 +142,14 @@ export async function readOrg(db: D1Database, orgId: string) {
   };
 }
 
-export async function putMember(db: D1Database, orgId: string, email: string, role: OrgMemberRole, disabled: boolean) {
+export async function putMember(
+  db: D1Database,
+  orgId: string,
+  email: string,
+  role: OrgMemberRole,
+  disabled: boolean,
+  monthlyTokenLimit: number | null | undefined,
+) {
   await requireOrg(db, orgId);
   const existing = await db
     .prepare("SELECT 1 AS found FROM members WHERE org_id = ? AND email = ?")
@@ -136,12 +165,16 @@ export async function putMember(db: D1Database, orgId: string, email: string, ro
   await db.batch([
     db
       .prepare(
-        "INSERT INTO members (org_id, email, role, disabled) VALUES (?, ?, ?, ?) ON CONFLICT (org_id, email) DO UPDATE SET role = excluded.role, disabled = excluded.disabled",
+        "INSERT INTO members (org_id, email, role, disabled, monthly_token_limit) VALUES (?1, ?2, ?3, ?4, ?6) ON CONFLICT (org_id, email) DO UPDATE SET role = excluded.role, disabled = excluded.disabled, monthly_token_limit = CASE WHEN ?5 = 1 THEN excluded.monthly_token_limit ELSE members.monthly_token_limit END",
       )
-      .bind(orgId, email, role, disabled ? 1 : 0),
+      .bind(orgId, email, role, disabled ? 1 : 0, monthlyTokenLimit === undefined ? 0 : 1, monthlyTokenLimit ?? null),
     bump(db, orgId),
   ]);
-  return { email, role, disabled };
+  const stored = await db
+    .prepare("SELECT monthly_token_limit FROM members WHERE org_id = ? AND email = ?")
+    .bind(orgId, email)
+    .first<{ monthly_token_limit: number | null }>();
+  return { email, role, disabled, monthlyTokenLimit: stored?.monthly_token_limit ?? null };
 }
 
 export async function deleteMember(db: D1Database, orgId: string, email: string) {
@@ -155,7 +188,12 @@ export async function deleteMember(db: D1Database, orgId: string, email: string)
     .prepare("SELECT id, members FROM teams WHERE org_id = ?")
     .bind(orgId)
     .all<{ id: string; members: string }>();
-  const statements = [db.prepare("DELETE FROM members WHERE org_id = ? AND email = ?").bind(orgId, email)];
+  const statements = [
+    db.prepare("DELETE FROM members WHERE org_id = ? AND email = ?").bind(orgId, email),
+    db
+      .prepare("UPDATE gateway_keys SET revoked_at = ? WHERE org_id = ? AND email = ? AND revoked_at IS NULL")
+      .bind(new Date().toISOString(), orgId, email),
+  ];
   for (const team of teams.results) {
     const emails: string[] = JSON.parse(team.members);
     if (emails.includes(email))
@@ -182,7 +220,13 @@ export async function putEveryone(db: D1Database, orgId: string, grants: OrgAcce
   return grants;
 }
 
-export async function putTeam(db: D1Database, orgId: string, team: OrgTeam) {
+export async function putTeam(
+  db: D1Database,
+  orgId: string,
+  team: OrgTeam,
+  models: string[],
+  monthlyTokenLimit: number | null,
+) {
   await requireOrg(db, orgId);
   const members = await db.prepare("SELECT email FROM members WHERE org_id = ?").bind(orgId).all<{ email: string }>();
   const known = new Set(members.results.map((row) => row.email));
@@ -204,7 +248,7 @@ export async function putTeam(db: D1Database, orgId: string, team: OrgTeam) {
   await db.batch([
     db
       .prepare(
-        "INSERT INTO teams (org_id, id, name, position, members, agents, mcp_servers, permissions) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (org_id, id) DO UPDATE SET name = excluded.name, members = excluded.members, agents = excluded.agents, mcp_servers = excluded.mcp_servers, permissions = excluded.permissions",
+        "INSERT INTO teams (org_id, id, name, position, members, agents, mcp_servers, permissions, models, monthly_token_limit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (org_id, id) DO UPDATE SET name = excluded.name, members = excluded.members, agents = excluded.agents, mcp_servers = excluded.mcp_servers, permissions = excluded.permissions, models = excluded.models, monthly_token_limit = excluded.monthly_token_limit",
       )
       .bind(
         orgId,
@@ -215,10 +259,12 @@ export async function putTeam(db: D1Database, orgId: string, team: OrgTeam) {
         JSON.stringify(team.agents),
         JSON.stringify(team.mcpServers),
         JSON.stringify(team.permissions),
+        JSON.stringify(models),
+        monthlyTokenLimit,
       ),
     bump(db, orgId),
   ]);
-  return team;
+  return { ...team, models, monthlyTokenLimit };
 }
 
 export async function deleteTeam(db: D1Database, orgId: string, teamId: string) {

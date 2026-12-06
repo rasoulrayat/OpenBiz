@@ -9,8 +9,11 @@ cd org/control-plane
 bun install
 bun run typecheck
 bunx wrangler d1 migrations apply openbot-org --local
-bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token
+SECRETS_KEY=$(head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=')
+bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token --var ORG_SECRETS_KEY:$SECRETS_KEY
 ```
+
+`ORG_SECRETS_KEY` is a Worker secret: base64url of 32 random bytes. It encrypts provider keys (AES-GCM). In production use `bunx wrangler secret put ORG_SECRETS_KEY`. `OPENROUTER_BASE_URL` (optional var) overrides `https://openrouter.ai/api/v1`.
 
 Smoke test against the running dev server:
 
@@ -18,7 +21,15 @@ Smoke test against the running dev server:
 ORG_URL=http://127.0.0.1:8789 ADMIN_TOKEN=dev-admin-token bun run smoke
 ```
 
-The report is written to `.smoke/report.json`. The admin page is at `/admin`.
+To include the gateway checks, start the mock upstream first and point the Worker at it:
+
+```sh
+MOCK_PORT=8790 bun scripts/mock-openrouter.ts
+bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token --var ORG_SECRETS_KEY:$SECRETS_KEY --var OPENROUTER_BASE_URL:http://127.0.0.1:8790
+ORG_URL=http://127.0.0.1:8789 ADMIN_TOKEN=dev-admin-token MOCK_URL=http://127.0.0.1:8790 bun run smoke
+```
+
+Without `MOCK_URL` the gateway section is skipped. The report is written to `.smoke/report.json`. The admin page is at `/admin`.
 
 ## Deploy
 

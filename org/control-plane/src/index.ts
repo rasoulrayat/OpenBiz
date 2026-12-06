@@ -1,6 +1,8 @@
 import { decodeOrgAuditUpload, ORG_HTTP, type OrgAuditUpload } from "../../../src/main/org/org-contract";
 import adminHtml from "./admin.html";
 import { requireAdmin, requireHost } from "./auth";
+import { handleGateway } from "./gateway";
+import { handleGatewayAdmin } from "./gateway-admin";
 import { type Env, HttpError, json, readBody } from "./http";
 import * as store from "./store";
 import {
@@ -8,9 +10,11 @@ import {
   requireEmailList,
   requireGrants,
   requireId,
+  requireModels,
   requireName,
   requirePermissions,
   requireRole,
+  requireTokenLimit,
 } from "./validate";
 
 function segment(value: string): string {
@@ -67,6 +71,8 @@ async function handleOrgs(request: Request, env: Env, parts: string[]): Promise<
     const body = await readBody(request);
     return json(await store.createHost(env.DB, orgId, requireName(body.name)), 201);
   }
+  if (kind === "providers" || kind === "gateway-keys" || kind === "usage" || parts[5] === "gateway-keys")
+    return await handleGatewayAdmin(request, env, orgId, parts);
   if (!rawKey || parts.length > 5) throw new HttpError(404, "Not found.");
   const key = segment(rawKey);
   if (kind === "members") {
@@ -75,7 +81,16 @@ async function handleOrgs(request: Request, env: Env, parts: string[]): Promise<
       const body = await readBody(request);
       if (body.disabled !== undefined && typeof body.disabled !== "boolean")
         throw new HttpError(400, "disabled must be a boolean.");
-      return json(await store.putMember(env.DB, orgId, email, requireRole(body.role), body.disabled === true));
+      return json(
+        await store.putMember(
+          env.DB,
+          orgId,
+          email,
+          requireRole(body.role),
+          body.disabled === true,
+          requireTokenLimit(body.monthlyTokenLimit),
+        ),
+      );
     }
     if (method === "DELETE") {
       await store.deleteMember(env.DB, orgId, email);
@@ -88,13 +103,19 @@ async function handleOrgs(request: Request, env: Env, parts: string[]): Promise<
       const body = await readBody(request);
       const grants = requireGrants(body);
       return json(
-        await store.putTeam(env.DB, orgId, {
-          id: teamId,
-          name: requireName(body.name),
-          memberEmails: requireEmailList(body.memberEmails),
-          permissions: requirePermissions(body.permissions),
-          ...grants,
-        }),
+        await store.putTeam(
+          env.DB,
+          orgId,
+          {
+            id: teamId,
+            name: requireName(body.name),
+            memberEmails: requireEmailList(body.memberEmails),
+            permissions: requirePermissions(body.permissions),
+            ...grants,
+          },
+          requireModels(body.models),
+          requireTokenLimit(body.monthlyTokenLimit) ?? null,
+        ),
       );
     }
     if (method === "DELETE") {
@@ -111,13 +132,14 @@ async function handleOrgs(request: Request, env: Env, parts: string[]): Promise<
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     try {
       const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
       if (path === "/admin" && request.method === "GET")
         return new Response(String(adminHtml), {
           headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
         });
+      if (path.startsWith("/llm/")) return await handleGateway(request, env, ctx, path);
       if (path === ORG_HTTP.hostConfig || path === ORG_HTTP.hostAudit) return await handleHost(request, env, path);
       const parts = path.split("/").slice(1);
       if (parts[0] === "v1" && parts[1] === "orgs") return await handleOrgs(request, env, parts);

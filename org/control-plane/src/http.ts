@@ -1,6 +1,8 @@
 export interface Env {
   DB: D1Database;
   ADMIN_TOKEN?: string;
+  ORG_SECRETS_KEY?: string;
+  OPENROUTER_BASE_URL?: string;
 }
 
 export class HttpError extends Error {
@@ -23,7 +25,7 @@ export interface JsonObject {
   readonly [key: string]: unknown;
 }
 
-function isJsonObject(value: unknown): value is JsonObject {
+export function isJsonObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 

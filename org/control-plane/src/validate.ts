@@ -80,3 +80,30 @@ export function requireEmailList(value: unknown): string[] {
     throw new HttpError(400, "memberEmails must be an array.");
   return [...new Set(value.map((email) => requireEmail(email, "memberEmails entry")))];
 }
+
+const MODEL_PATTERN = /^[A-Za-z0-9._:/-]+(\/\*)?$/;
+
+export function requireModels(value: unknown): string[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 200) throw new HttpError(400, "models must be an array of at most 200.");
+  const result: string[] = [];
+  for (const entry of value) {
+    if (typeof entry !== "string" || entry.length > 200 || !(entry === "*" || MODEL_PATTERN.test(entry)))
+      throw new HttpError(400, "models entries must be a model id, a prefix ending in /*, or *.");
+    result.push(entry);
+  }
+  return [...new Set(result)];
+}
+
+export function requireTokenLimit(value: unknown): number | null | undefined {
+  if (value === undefined || value === null) return value;
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0)
+    throw new HttpError(400, "monthlyTokenLimit must be null or a non-negative integer.");
+  return value;
+}
+
+export function requireApiKey(value: unknown): string {
+  if (typeof value !== "string" || value.trim().length === 0 || value.length > 500)
+    throw new HttpError(400, "apiKey must be a non-empty string of at most 500 characters.");
+  return value.trim();
+}

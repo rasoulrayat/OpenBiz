@@ -35,6 +35,7 @@ code{background:#f3f3f3;padding:2px 4px;word-break:break-all}
 <input id="mEmail" placeholder="email@example.com">
 <select id="mRole"><option>member</option><option>admin</option><option>owner</option></select>
 <label><input id="mDisabled" type="checkbox"> disabled</label>
+<input id="mLimit" placeholder="Monthly token limit (blank keeps)" size="28">
 <button type="button" id="addMember">Add or update member</button>
 </div>
 <h2>Teams</h2>
@@ -47,7 +48,27 @@ code{background:#f3f3f3;padding:2px 4px;word-break:break-all}
   "mcpServers": { "*": "use" },
   "permissions": ["teams.view"]
 }</textarea>
+<div class="row">
+<input id="tModels" placeholder="Models: openai/gpt-4o-mini, anthropic/*" size="48">
+<input id="tLimit" placeholder="Monthly token limit (blank = none)" size="28">
+</div>
 <button type="button" id="saveTeam">Upsert team</button>
+<h2>Model gateway</h2>
+<div class="row">
+<input id="pKey" type="password" placeholder="OpenRouter API key" size="40" autocomplete="off">
+<button type="button" id="saveProvider">Save provider key</button>
+<button type="button" id="delProvider">Remove</button>
+<span id="providerState"></span>
+</div>
+<div class="row">
+<input id="gEmail" placeholder="member email">
+<input id="gLabel" placeholder="Key label">
+<button type="button" id="addKey">Create gateway key</button>
+</div>
+<div id="gatewayKey"></div>
+<table id="keys"></table>
+<h2>Usage this month</h2>
+<table id="usage"></table>
 <h2>Hosts</h2>
 <table id="hosts"></table>
 <div class="row">
@@ -75,15 +96,37 @@ async function run(fn, done) {
 }
 async function load() {
   const data = await api("GET", base());
-  $("members").innerHTML = "<tr><th>Email</th><th>Role</th><th>Disabled</th><th></th></tr>" + data.members.map((m) =>
-    "<tr><td>" + esc(m.email) + "</td><td>" + esc(m.role) + "</td><td>" + m.disabled + '</td><td><button type="button" class="link" data-del-member="' + esc(m.email) + '">remove</button></td></tr>').join("");
-  $("teams").innerHTML = "<tr><th>Id</th><th>Name</th><th>Members</th><th></th></tr>" + data.teams.map((t) =>
-    "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.memberEmails.join(", ")) + '</td><td><button type="button" class="link" data-edit-team="' + esc(t.id) + '">edit</button><button type="button" class="link" data-del-team="' + esc(t.id) + '">remove</button></td></tr>').join("");
+  $("members").innerHTML = "<tr><th>Email</th><th>Role</th><th>Disabled</th><th>Token limit</th><th></th></tr>" + data.members.map((m) =>
+    "<tr><td>" + esc(m.email) + "</td><td>" + esc(m.role) + "</td><td>" + m.disabled + "</td><td>" + esc(m.monthlyTokenLimit ?? "") + '</td><td><button type="button" class="link" data-del-member="' + esc(m.email) + '">remove</button></td></tr>').join("");
+  $("teams").innerHTML = "<tr><th>Id</th><th>Name</th><th>Members</th><th>Models</th><th>Token limit</th><th></th></tr>" + data.teams.map((t) =>
+    "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.memberEmails.join(", ")) + "</td><td>" + esc(t.models.join(", ")) + "</td><td>" + esc(t.monthlyTokenLimit ?? "") + '</td><td><button type="button" class="link" data-edit-team="' + esc(t.id) + '">edit</button><button type="button" class="link" data-del-team="' + esc(t.id) + '">remove</button></td></tr>').join("");
   $("hosts").innerHTML = "<tr><th>Id</th><th>Name</th><th>Last seen</th><th></th></tr>" + data.hosts.map((h) =>
     "<tr><td>" + esc(h.id) + "</td><td>" + esc(h.name) + "</td><td>" + esc(h.lastSeenAt || "never") + '</td><td><button type="button" class="link" data-del-host="' + esc(h.id) + '">unlink</button></td></tr>').join("");
   window.__teams = data.teams;
+  await loadGateway();
   say("Revision " + data.organization.revision + " of " + data.organization.name, true);
 }
+async function loadGateway() {
+  const providers = await api("GET", base() + "/providers");
+  $("providerState").textContent = providers.length ? "OpenRouter key configured" : "No provider key";
+  const keys = await api("GET", base() + "/gateway-keys");
+  $("keys").innerHTML = "<tr><th>Id</th><th>Member</th><th>Label</th><th>Created</th><th>Last used</th><th>Revoked</th><th></th></tr>" + keys.map((k) =>
+    "<tr><td>" + esc(k.id) + "</td><td>" + esc(k.email) + "</td><td>" + esc(k.label) + "</td><td>" + esc(k.createdAt) + "</td><td>" + esc(k.lastUsedAt || "never") + "</td><td>" + esc(k.revokedAt || "") + "</td><td>" + (k.revokedAt ? "" : '<button type="button" class="link" data-revoke-key="' + esc(k.id) + '">revoke</button>') + "</td></tr>").join("");
+  const usage = await api("GET", base() + "/usage");
+  $("usage").innerHTML = "<tr><th>Member</th><th>Used</th><th>Limit</th><th>Models used</th></tr>" + usage.members.map((u) =>
+    "<tr><td>" + esc(u.email) + "</td><td>" + u.used + "</td><td>" + esc(u.limit ?? "none") + "</td><td>" + esc(u.models.map((m) => m.model + " x" + m.requests + " (" + (m.promptTokens + m.completionTokens) + ")").join(", ")) + "</td></tr>").join("");
+}
+$("saveProvider").onclick = () => run(async () => {
+  await api("PUT", base() + "/providers/openrouter", { apiKey: $("pKey").value });
+  $("pKey").value = "";
+  await load();
+}, "Provider key saved");
+$("delProvider").onclick = () => run(async () => { await api("DELETE", base() + "/providers/openrouter"); await load(); });
+$("addKey").onclick = () => run(async () => {
+  const created = await api("POST", base() + "/members/" + encodeURIComponent($("gEmail").value.trim()) + "/gateway-keys", { label: $("gLabel").value });
+  $("gatewayKey").innerHTML = "Key for " + esc(created.email) + " (shown once): <code>" + esc(created.key) + "</code><br>Base URL: <code>" + esc(created.baseUrl) + "</code>";
+  await load();
+});
 $("load").onclick = () => run(load);
 $("createOrg").onclick = () => run(async () => {
   const org = await api("POST", "/v1/orgs", { name: $("orgName").value });
@@ -91,12 +134,19 @@ $("createOrg").onclick = () => run(async () => {
   await load();
 });
 $("addMember").onclick = () => run(async () => {
-  await api("PUT", base() + "/members/" + encodeURIComponent($("mEmail").value.trim()), { role: $("mRole").value, disabled: $("mDisabled").checked });
+  const body = { role: $("mRole").value, disabled: $("mDisabled").checked };
+  const limit = $("mLimit").value.trim();
+  if (limit) body.monthlyTokenLimit = Number(limit);
+  await api("PUT", base() + "/members/" + encodeURIComponent($("mEmail").value.trim()), body);
   await load();
 });
 $("saveTeam").onclick = () => run(async () => {
   const team = JSON.parse($("teamJson").value);
   const { id, ...rest } = team;
+  const models = $("tModels").value.split(",").map((item) => item.trim()).filter(Boolean);
+  const limit = $("tLimit").value.trim();
+  rest.models = models;
+  rest.monthlyTokenLimit = limit ? Number(limit) : null;
   await api("PUT", base() + "/teams/" + encodeURIComponent(id), rest);
   await load();
 });
@@ -109,7 +159,8 @@ document.body.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
   const member = target.dataset.delMember, team = target.dataset.delTeam, host = target.dataset.delHost, edit = target.dataset.editTeam;
-  if (edit) { const t = window.__teams.find((item) => item.id === edit); $("teamJson").value = JSON.stringify(t, null, 2); }
+  if (edit) { const t = window.__teams.find((item) => item.id === edit); $("teamJson").value = JSON.stringify(t, null, 2); $("tModels").value = t.models.join(", "); $("tLimit").value = t.monthlyTokenLimit ?? ""; }
+  if (target.dataset.revokeKey) run(async () => { await api("DELETE", base() + "/gateway-keys/" + encodeURIComponent(target.dataset.revokeKey)); await load(); });
   if (member) run(async () => { await api("DELETE", base() + "/members/" + encodeURIComponent(member)); await load(); });
   if (team) run(async () => { await api("DELETE", base() + "/teams/" + encodeURIComponent(team)); await load(); });
   if (host) run(async () => { await api("DELETE", base() + "/hosts/" + encodeURIComponent(host)); await load(); });
