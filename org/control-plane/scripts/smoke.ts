@@ -183,6 +183,7 @@ let gatewayRan = false;
 if (mockUrl) {
   gatewayRan = true;
   await gatewaySection();
+  await memberSection();
 } else {
   process.stdout.write("skip gateway section: set MOCK_URL (see README)\n");
 }
@@ -203,6 +204,22 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/report.json`, JSON.stringify(report, null, 2));
 process.stdout.write(`${report.passed}/${report.total} passed\n`);
 process.exit(failed.length === 0 ? 0 : 1);
+
+interface ProvisionData {
+  status?: string;
+  reason?: string;
+  error?: string;
+  org?: { id: string; name: string };
+  provider?: {
+    id: string;
+    name: string;
+    baseUrl: string;
+    apiKey: string;
+    models: { id: string; name: string; contextWindow?: number; maxOutput?: number }[];
+  };
+  limits?: { monthlyTokens: number | null; usedTokens: number; period: string };
+  refreshSeconds?: number;
+}
 
 interface GatewayData {
   error?: { message: string; type: string; code: string };
@@ -526,4 +543,197 @@ async function gatewaySection() {
   );
 
   check("provider key never echoed", !transcript.some((text) => text.includes(secret)));
+}
+
+async function memberSection() {
+  const period = new Date().toISOString().slice(0, 7);
+  const morg = await admin("POST", "/v1/orgs", { name: "Member Org" });
+  const mbase = `/v1/orgs/${morg.data.id}`;
+  for (const email of ["erin@example.com", "frank@example.com", "gina@example.com", "hank@example.com"])
+    await admin("PUT", `${mbase}/members/${email}`, { role: "member" });
+  await admin("PUT", `${mbase}/teams/dev`, {
+    name: "Dev",
+    memberEmails: ["erin@example.com", "hank@example.com"],
+    models: ["openai/gpt-4o-mini", "anthropic/*"],
+    monthlyTokenLimit: 1000,
+  });
+  await admin("PUT", `${mbase}/teams/bulk`, {
+    name: "Bulk",
+    memberEmails: ["gina@example.com"],
+    models: ["bulk/*"],
+  });
+
+  const provision = async (token: string | null, body: unknown) => {
+    const response = await fetch(`${base}/v1/member/provision`, {
+      method: "POST",
+      headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const text = await response.text();
+    transcript.push(text);
+    const data: ProvisionData = JSON.parse(text);
+    return { status: response.status, data };
+  };
+  const tokenFor = (email: string) => `oba1.test-${email}`;
+  const models = (key: string) => gateway("GET", "/llm/v1/models", key);
+
+  const unknown = await provision("not-a-token", { deviceId: "d1" });
+  check("provision unknown token 401", unknown.status === 401 && unknown.data.error === "Account not verified.");
+  check("provision missing token 401", (await provision(null, { deviceId: "d1" })).status === 401);
+  const badDevice = await provision(tokenFor("erin@example.com"), { deviceId: "bad id!" });
+  check("provision invalid deviceId 400", badDevice.status === 400);
+  const longName = await provision(tokenFor("erin@example.com"), { deviceId: "d1", deviceName: "x".repeat(101) });
+  check("provision long deviceName 400", longName.status === 400);
+
+  const stranger = await provision(tokenFor("stranger@example.com"), { deviceId: "d1" });
+  check(
+    "provision non-member gives none",
+    stranger.status === 200 && stranger.data.status === "none" && stranger.data.reason === undefined,
+    JSON.stringify(stranger.data),
+  );
+  const noProvider = await provision(tokenFor("erin@example.com"), { deviceId: "d1" });
+  check(
+    "provision without provider key gives no-provider",
+    noProvider.data.status === "none" && noProvider.data.reason === "no-provider",
+    JSON.stringify(noProvider.data),
+  );
+  await admin("PUT", `${mbase}/providers/openrouter`, { apiKey: mockKey });
+
+  const noModels = await provision(tokenFor("frank@example.com"), { deviceId: "d1" });
+  check(
+    "provision member without models gives no-models",
+    noModels.data.status === "none" && noModels.data.reason === "no-models",
+    JSON.stringify(noModels.data),
+  );
+
+  const first = await provision(tokenFor("Erin@Example.com"), { deviceId: "laptop-1", deviceName: "Erin laptop" });
+  const firstKey = first.data.provider?.apiKey ?? "";
+  const firstModels = first.data.provider?.models ?? [];
+  const mini = firstModels.find((item) => item.id === "openai/gpt-4o-mini");
+  check(
+    "provision active returns settings",
+    first.status === 200 &&
+      first.data.status === "active" &&
+      first.data.org?.name === "Member Org" &&
+      first.data.provider?.id === "team" &&
+      first.data.provider.name === "Member Org models" &&
+      first.data.provider.baseUrl === `${base}/llm/v1` &&
+      firstKey.startsWith("obg_") &&
+      first.data.limits?.monthlyTokens === 1000 &&
+      first.data.limits.usedTokens === 0 &&
+      first.data.limits.period === period &&
+      first.data.refreshSeconds === 300,
+    JSON.stringify(first.data),
+  );
+  check(
+    "provision models sorted and enriched",
+    JSON.stringify(firstModels.map((item) => item.id)) ===
+      JSON.stringify(["anthropic/claude-3-haiku", "anthropic/claude-3.5-sonnet", "openai/gpt-4o-mini"]) &&
+      mini?.name === "GPT-4o mini" &&
+      mini.contextWindow === 128000 &&
+      mini.maxOutput === 16384 &&
+      firstModels[0]?.name === "anthropic/claude-3-haiku" &&
+      firstModels[0].contextWindow === undefined,
+    JSON.stringify(firstModels),
+  );
+  const chatWith = (key: string) =>
+    gateway("POST", "/llm/v1/chat/completions", key, {
+      model: "openai/gpt-4o-mini",
+      messages: [{ role: "user", content: "hi" }],
+    });
+  check("provisioned key works on chat", (await chatWith(firstKey)).status === 200);
+  const labels = await admin("GET", `${mbase}/gateway-keys`);
+  check("provisioned key labeled by device", JSON.stringify(labels.data).includes("device: Erin laptop"));
+
+  const second = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1" });
+  const secondKey = second.data.provider?.apiKey ?? "";
+  check(
+    "second provision issues a new key",
+    second.data.status === "active" && secondKey.startsWith("obg_") && secondKey !== firstKey,
+  );
+  check("second provision revokes the old key", (await models(firstKey)).status === 401);
+  check("second provision key works", (await chatWith(secondKey)).status === 200);
+
+  const kept = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1", currentKey: secondKey });
+  check(
+    "provision with currentKey returns the same key",
+    kept.data.status === "active" &&
+      kept.data.provider?.apiKey === secondKey &&
+      (await models(secondKey)).status === 200,
+    JSON.stringify(kept.data),
+  );
+  const wrongDevice = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-9", currentKey: secondKey });
+  const wrongKey = wrongDevice.data.provider?.apiKey ?? "";
+  check(
+    "currentKey of another device gets a new key",
+    wrongKey.startsWith("obg_") && wrongKey !== secondKey && (await models(secondKey)).status === 200,
+  );
+  const bogus = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1", currentKey: "obg_bogus" });
+  const bogusKey = bogus.data.provider?.apiKey ?? "";
+  check(
+    "unknown currentKey rotates the key",
+    bogusKey.startsWith("obg_") && bogusKey !== secondKey && (await models(secondKey)).status === 401,
+  );
+  const stale = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1", currentKey: secondKey });
+  const staleKey = stale.data.provider?.apiKey ?? "";
+  check(
+    "revoked currentKey gets a new key and old stays dead",
+    staleKey.startsWith("obg_") &&
+      staleKey !== secondKey &&
+      staleKey !== bogusKey &&
+      (await models(bogusKey)).status === 401 &&
+      (await models(staleKey)).status === 200,
+  );
+  const badCurrent = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1", currentKey: 5 });
+  check("invalid currentKey 400", badCurrent.status === 400);
+  const secondKeyFinal = staleKey;
+
+  const other = await provision(tokenFor("erin@example.com"), { deviceId: "phone-2", deviceName: "Phone" });
+  const otherKey = other.data.provider?.apiKey ?? "";
+  check(
+    "other device gets its own key",
+    otherKey.startsWith("obg_") &&
+      otherKey !== secondKeyFinal &&
+      (await models(secondKeyFinal)).status === 200 &&
+      (await models(otherKey)).status === 200,
+  );
+
+  const hankFirst = await provision(tokenFor("hank@example.com"), { deviceId: "h1" });
+  const hankKey = hankFirst.data.provider?.apiKey ?? "";
+  check("member key active before disable", (await models(hankKey)).status === 200);
+  await admin("PUT", `${mbase}/members/hank@example.com`, { role: "member", disabled: true });
+  const hankOff = await provision(tokenFor("hank@example.com"), { deviceId: "h1" });
+  check("disabled member gives none", hankOff.data.status === "none", JSON.stringify(hankOff.data));
+  check("disabled member old key stops", (await models(hankKey)).status === 401);
+
+  const gina = await provision(tokenFor("gina@example.com"), { deviceId: "g1" });
+  const ginaIds = (gina.data.provider?.models ?? []).map((item) => item.id);
+  check(
+    "wildcard expansion capped at 64 and sorted",
+    ginaIds.length === 64 &&
+      ginaIds[0] === "bulk/m-01" &&
+      ginaIds[63] === "bulk/m-64" &&
+      JSON.stringify(ginaIds) === JSON.stringify([...ginaIds].sort()),
+    `${ginaIds.length} ${ginaIds[0]} ${ginaIds[ginaIds.length - 1]}`,
+  );
+
+  const other2 = await admin("POST", "/v1/orgs", { name: "Older Smaller Org" });
+  await admin("PUT", `/v1/orgs/${other2.data.id}/members/erin@example.com`, { role: "member" });
+  await admin("PUT", `/v1/orgs/${other2.data.id}/providers/openrouter`, { apiKey: mockKey });
+  await admin("PUT", `/v1/orgs/${other2.data.id}/teams/t`, {
+    name: "T",
+    memberEmails: ["erin@example.com"],
+    models: ["openai/gpt-4o"],
+  });
+  const multi = await provision(tokenFor("erin@example.com"), { deviceId: "laptop-1" });
+  check(
+    "several orgs choose the one with most models",
+    multi.data.org?.name === "Member Org",
+    JSON.stringify(multi.data.org),
+  );
+  const keysText = JSON.stringify((await admin("GET", `${mbase}/gateway-keys`)).data);
+  check(
+    "no access token stored",
+    !transcript.some((text) => text.includes("oba1.test-")) && !keysText.includes("oba1"),
+  );
 }

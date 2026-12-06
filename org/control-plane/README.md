@@ -13,7 +13,7 @@ SECRETS_KEY=$(head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=')
 bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token --var ORG_SECRETS_KEY:$SECRETS_KEY
 ```
 
-`ORG_SECRETS_KEY` is a Worker secret: base64url of 32 random bytes. It encrypts provider keys (AES-GCM). In production use `bunx wrangler secret put ORG_SECRETS_KEY`. `OPENROUTER_BASE_URL` (optional var) overrides `https://openrouter.ai/api/v1`.
+`ORG_SECRETS_KEY` is a Worker secret: base64url of 32 random bytes. It encrypts provider keys (AES-GCM). In production use `bunx wrangler secret put ORG_SECRETS_KEY`. `OPENROUTER_BASE_URL` (optional var) overrides `https://openrouter.ai/api/v1`. `OPENBOT_ACCOUNT_URL` (optional var) overrides `https://openbot.run`, the service that verifies member access tokens for `POST /v1/member/provision`.
 
 Smoke test against the running dev server:
 
@@ -21,15 +21,19 @@ Smoke test against the running dev server:
 ORG_URL=http://127.0.0.1:8789 ADMIN_TOKEN=dev-admin-token bun run smoke
 ```
 
-To include the gateway checks, start the mock upstream first and point the Worker at it:
+To include the gateway and member provisioning checks, start the mock (it also serves `GET /v1/me` for tokens like `oba1.test-<email>`) and point the Worker at it:
 
 ```sh
 MOCK_PORT=8790 bun scripts/mock-openrouter.ts
-bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token --var ORG_SECRETS_KEY:$SECRETS_KEY --var OPENROUTER_BASE_URL:http://127.0.0.1:8790
+bunx wrangler dev --local --port 8789 --var ADMIN_TOKEN:dev-admin-token --var ORG_SECRETS_KEY:$SECRETS_KEY --var OPENROUTER_BASE_URL:http://127.0.0.1:8790 --var OPENBOT_ACCOUNT_URL:http://127.0.0.1:8790
 ORG_URL=http://127.0.0.1:8789 ADMIN_TOKEN=dev-admin-token MOCK_URL=http://127.0.0.1:8790 bun run smoke
 ```
 
 Without `MOCK_URL` the gateway section is skipped. The report is written to `.smoke/report.json`. The admin page is at `/admin`.
+
+## Automatic member setup
+
+Members only sign in to OpenBot Org with the same email. The app calls `POST /v1/member/provision` with its OpenBot access token and `{ deviceId, deviceName? }`; the server verifies it against `OPENBOT_ACCOUNT_URL`, picks the member's organization (most allowed models, then oldest), issues a new per-device gateway key (revoking the device's previous key) and returns the Team provider settings. Types are in `src/member-contract.ts`. Manual gateway keys keep working. Migration `0003_member_devices.sql` adds `gateway_keys.device_id`.
 
 ## Deploy
 

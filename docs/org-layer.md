@@ -129,14 +129,39 @@ Policy:
 | `GET /v1/orgs/:orgId/gateway-keys` | Admin: list keys |
 | `DELETE /v1/orgs/:orgId/gateway-keys/:keyId` | Admin: revoke key |
 | `GET /v1/orgs/:orgId/usage?period=YYYY-MM` | Admin: usage per member and model |
+| `POST /v1/member/provision` | Member app: verify account token, return Team provider settings |
 | `GET /llm/v1/models` | Member: allowed models |
 | `POST /llm/v1/chat/completions` | Member: chat, streaming supported |
 
 Gateway errors use the OpenAI shape `{ error: { message, type, code } }`: 401 bad key or inactive
 member, 403 `model_not_allowed`, 429 `token_limit_reached`, 503 no provider key.
 
-Member setup in OpenBot: add a custom provider with base URL `https://<server>/llm/v1` and API key = the
+Manual member setup in OpenBot: add a custom provider with base URL `https://<server>/llm/v1` and API key = the
 gateway key.
+
+### Automatic member setup
+
+Members need no manual setup. The desktop app signs in with the OpenBot account and calls
+`POST /v1/member/provision` with `Authorization: Bearer <OpenBot account access token>` and the body
+`{ deviceId, deviceName? }` (`deviceId` is 1 to 100 characters of `[A-Za-z0-9_-]`).
+
+- The server verifies the token with `GET <OPENBOT_ACCOUNT_URL or https://openbot.run>/v1/me` (10 s timeout)
+  and uses the returned email, lowercased. A failed check gives 401 `{ error: "Account not verified." }`.
+  The token is never stored or logged.
+- The member's active (not disabled) organizations are found by email. With none, the answer is
+  `{ status: "none" }` and the app removes its Team provider. With several, the server uses the one with
+  the most allowed model entries among organizations that have a provider key and models; ties go to the
+  oldest organization.
+- If the organization has no OpenRouter key or the member has no allowed models, the answer is
+  `{ status: "none", reason: "no-provider" | "no-models" }`.
+- Otherwise `{ status: "active", org, provider, limits, refreshSeconds: 300 }`. `provider` has
+  `id: "team"`, `baseUrl`, a gateway `apiKey`, and `models` (exact ids plus `*` and `prefix/*` entries
+  expanded from the upstream model list, sorted by id, at most 64, with `name`, `contextWindow` and
+  `maxOutput` when the upstream lists them). `limits` has `monthlyTokens` (or null), `usedTokens`, `period`.
+- Each call issues a new key labeled `device: <deviceName or deviceId>` and revokes the previous key of that
+  member and device. Other devices keep their keys. Disabling or removing the member stops all keys at once.
+
+The response types are in `org/control-plane/src/member-contract.ts`.
 
 ## Windows build and updates
 

@@ -288,3 +288,61 @@ export async function readUsage(db: D1Database, orgId: string, period: string) {
     }),
   };
 }
+
+export async function issueDeviceKey(
+  db: D1Database,
+  orgId: string,
+  email: string,
+  deviceId: string,
+  label: string,
+): Promise<string> {
+  const id = `gk-${randomHex(5)}`;
+  const key = `obg_${randomToken()}`;
+  const now = new Date().toISOString();
+  await db.batch([
+    db
+      .prepare(
+        "UPDATE gateway_keys SET revoked_at = COALESCE(revoked_at, ?), device_id = NULL WHERE org_id = ? AND email = ? AND device_id = ?",
+      )
+      .bind(now, orgId, email, deviceId),
+    db
+      .prepare(
+        "INSERT INTO gateway_keys (id, org_id, email, label, token_hash, created_at, device_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      )
+      .bind(id, orgId, email, label, await sha256Hex(key), now, deviceId),
+    bump(db, orgId),
+  ]);
+  return key;
+}
+
+export interface MembershipRow {
+  orgId: string;
+  orgName: string;
+  createdAt: string;
+}
+
+export async function listMemberships(db: D1Database, email: string): Promise<MembershipRow[]> {
+  const rows = await db
+    .prepare(
+      "SELECT o.id AS id, o.name AS name, o.created_at AS created_at FROM members m JOIN orgs o ON o.id = m.org_id WHERE m.email = ? AND m.disabled = 0",
+    )
+    .bind(email)
+    .all<{ id: string; name: string; created_at: string }>();
+  return rows.results.map((row) => ({ orgId: row.id, orgName: row.name, createdAt: row.created_at }));
+}
+
+export async function deviceKeyActive(
+  db: D1Database,
+  orgId: string,
+  email: string,
+  deviceId: string,
+  key: string,
+): Promise<boolean> {
+  const row = await db
+    .prepare(
+      "SELECT 1 AS found FROM gateway_keys WHERE token_hash = ? AND org_id = ? AND email = ? AND device_id = ? AND revoked_at IS NULL",
+    )
+    .bind(await sha256Hex(key), orgId, email, deviceId)
+    .first();
+  return row !== null;
+}

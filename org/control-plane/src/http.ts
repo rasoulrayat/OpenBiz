@@ -3,6 +3,7 @@ export interface Env {
   ADMIN_TOKEN?: string;
   ORG_SECRETS_KEY?: string;
   OPENROUTER_BASE_URL?: string;
+  OPENBOT_ACCOUNT_URL?: string;
 }
 
 export class HttpError extends Error {

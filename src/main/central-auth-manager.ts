@@ -332,6 +332,14 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this.#accessTokens.expire({ apiUrl: this.#options.apiUrl, sessionToken: token }, bearer);
   }
 
+  memberAccessToken(): Effect.Effect<string | null> {
+    const token = this.#sessionToken;
+    if (this.#state.status !== "signed_in" || !token) return Effect.succeed(null);
+    return this.#accountBearer(token, ACCOUNT_LIVE_PATH, "GET").pipe(
+      Effect.map((bearer) => (bearer === token ? null : bearer)),
+    );
+  }
+
   readonly refreshProfile = Effect.fn("CentralAuth.refreshProfileAdmission")(
     function* (this: CentralAuthManager) {
       if (this.#profileRefresh) return yield* Deferred.await(this.#profileRefresh);

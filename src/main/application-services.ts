@@ -416,6 +416,9 @@ import { NotificationPreferenceStore } from "./notification-preference-store";
 import { NotificationRulesStore } from "./notification-rules-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
+import { orgMemberAccountFrom } from "./org/org-member-account";
+import { startOrgMemberProvider } from "./org/org-member-provider";
+import { fileOrgMemberStateStore, ORG_MEMBER_FILE } from "./org/org-member-state";
 import { startOrgSync } from "./org/org-sync-service";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
@@ -648,6 +651,7 @@ const TEARDOWN_ORDER = {
   hostedServerActivity: 15,
   serverMemory: 16,
   orgSync: 16.5,
+  orgMemberProvider: 16.6,
   serverMode: 17,
   computerUseHighlight: 18,
   computerUsePermissionHelp: 19,
@@ -3512,6 +3516,19 @@ export async function createApplicationServices({
     listMcpServerIds: () => service.listMcpServers().map((server) => server.id),
   });
   teardown.push(TEARDOWN_ORDER.orgSync, "the organization sync", () => orgSync?.stop());
+  const orgMemberProvider = runsAsServer
+    ? null
+    : startOrgMemberProvider({
+        env: process.env,
+        fetch: (url, init) => net.fetch(url, { ...init, credentials: "omit", cache: "no-store" }),
+        account: orgMemberAccountFrom(centralAuth),
+        providers: {
+          ...customProviderChanges,
+          apiKey: (id) => customProviders.configs().find((config) => config.id === id)?.apiKey ?? null,
+        },
+        state: fileOrgMemberStateStore(join(app.getPath("userData"), ORG_MEMBER_FILE)),
+      });
+  teardown.push(TEARDOWN_ORDER.orgMemberProvider, "the team model sync", () => orgMemberProvider?.stop());
   const remoteDesktopRuntimeCredentials = { username: "openbot", password: randomBytes(32).toString("base64url") };
   const attachmentPreviews = new AttachmentPreviews(join(app.getPath("userData"), "attachment-previews"));
   const resolveHostOwner = () => {

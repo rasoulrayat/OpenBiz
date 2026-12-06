@@ -11,12 +11,25 @@ interface Last {
 let last: Last | null = null;
 let chatCount = 0;
 
-const models = [
-  "openai/gpt-4o-mini",
-  "openai/gpt-4o",
-  "anthropic/claude-3.5-sonnet",
-  "anthropic/claude-3-haiku",
-  "google/gemini-flash",
+interface MockModel {
+  id: string;
+  name?: string;
+  context_length?: number;
+  top_provider?: { max_completion_tokens: number };
+}
+
+const models: MockModel[] = [
+  {
+    id: "openai/gpt-4o-mini",
+    name: "GPT-4o mini",
+    context_length: 128000,
+    top_provider: { max_completion_tokens: 16384 },
+  },
+  { id: "openai/gpt-4o" },
+  { id: "anthropic/claude-3.5-sonnet", name: "Claude 3.5 Sonnet", context_length: 200000 },
+  { id: "anthropic/claude-3-haiku" },
+  { id: "google/gemini-flash" },
+  ...Array.from({ length: 70 }, (_, index) => ({ id: `bulk/m-${String(70 - index).padStart(2, "0")}` })),
 ];
 
 function reply(data: unknown, status = 200): Response {
@@ -58,9 +71,14 @@ const server = Bun.serve({
     const path = new URL(request.url).pathname;
     if (path === "/_last") return reply({ last, chatCount });
     const authorization = request.headers.get("authorization");
+    if (path === "/v1/me" && request.method === "GET") {
+      const match = /^Bearer oba1\.test-(.+)$/.exec(authorization ?? "");
+      if (!match?.[1]) return reply({ error: "unauthorized" }, 401);
+      return reply({ id: `user-${match[1]}`, email: match[1] });
+    }
     if (authorization !== `Bearer ${expectedKey}`)
       return reply({ error: { message: "bad upstream key", code: 401 } }, 401);
-    if (path === "/models" && request.method === "GET") return reply({ data: models.map((id) => ({ id })) });
+    if (path === "/models" && request.method === "GET") return reply({ data: models });
     if (path === "/chat/completions" && request.method === "POST") {
       const body = await request.json();
       chatCount += 1;

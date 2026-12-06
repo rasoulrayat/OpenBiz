@@ -4,6 +4,8 @@ import { requireAdmin, requireHost } from "./auth";
 import { handleGateway } from "./gateway";
 import { handleGatewayAdmin } from "./gateway-admin";
 import { type Env, HttpError, json, readBody } from "./http";
+import { handleProvision } from "./member";
+import { MEMBER_PROVISION_PATH } from "./member-contract";
 import * as store from "./store";
 import {
   requireEmail,
@@ -139,6 +141,7 @@ export default {
         return new Response(String(adminHtml), {
           headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
         });
+      if (path === MEMBER_PROVISION_PATH) return await handleProvision(request, env);
       if (path.startsWith("/llm/")) return await handleGateway(request, env, ctx, path);
       if (path === ORG_HTTP.hostConfig || path === ORG_HTTP.hostAudit) return await handleHost(request, env, path);
       const parts = path.split("/").slice(1);
