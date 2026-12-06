@@ -49,6 +49,7 @@ async function handleOrgs(request: Request, env: Env, parts: string[]): Promise<
   const method = request.method;
   const [, , rawOrgId, kind, rawKey] = parts;
   if (!rawOrgId) {
+    if (method === "GET") return json({ organizations: await store.listOrgs(env.DB) });
     if (method !== "POST") throw new HttpError(405, "Method not allowed.");
     const body = await readBody(request);
     return json(await store.createOrg(env.DB, requireName(body.name)), 201);

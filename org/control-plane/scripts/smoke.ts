@@ -29,6 +29,7 @@ interface ApiData {
   teams: { id: string; memberEmails: string[]; models: string[]; monthlyTokenLimit: number | null }[];
   hosts: { lastSeenAt: string | null }[];
   events: { hostId: string }[];
+  organizations: { id: string; name: string }[];
   key: string;
   baseUrl: string;
   label: string;
@@ -54,6 +55,13 @@ const admin = (method: string, path: string, body?: unknown) => call(method, pat
 const org = await admin("POST", "/v1/orgs", { name: "Smoke Org" });
 check("create org", org.status === 201 && typeof org.data.id === "string", JSON.stringify(org));
 const orgId: string = org.data.id;
+const listed = await admin("GET", "/v1/orgs");
+check(
+  "list orgs includes the new org",
+  listed.status === 200 && listed.data.organizations.some((item) => item.id === orgId && item.name === "Smoke Org"),
+);
+const listedAnon = await fetch(`${base}/v1/orgs`);
+check("list orgs needs the admin token", listedAnon.status === 401);
 
 for (const [email, role] of [
   ["Alice@Example.com", "owner"],

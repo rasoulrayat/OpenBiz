@@ -99,6 +99,13 @@ export async function createOrg(db: D1Database, name: string) {
   return { id, name, revision: 1, createdAt };
 }
 
+export async function listOrgs(db: D1Database) {
+  const { results } = await db
+    .prepare("SELECT id, name, revision, created_at FROM orgs ORDER BY created_at DESC")
+    .all<{ id: string; name: string; revision: number; created_at: string }>();
+  return results.map((row) => ({ id: row.id, name: row.name, revision: row.revision, createdAt: row.created_at }));
+}
+
 export async function readOrg(db: D1Database, orgId: string) {
   const org = await requireOrg(db, orgId);
   const parts = await readParts(db, orgId);

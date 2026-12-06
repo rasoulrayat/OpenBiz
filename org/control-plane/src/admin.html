@@ -23,6 +23,8 @@ code{background:#f3f3f3;padding:2px 4px;word-break:break-all}
 <h1>OpenBot organization admin</h1>
 <div class="row">
 <input id="token" type="password" placeholder="Admin token" size="30">
+<button type="button" id="listOrgs">Show organizations</button>
+<select id="orgPick"><option value="">Choose organization</option></select>
 <input id="org" placeholder="Organization id" size="20">
 <button type="button" id="load">Load</button>
 <input id="orgName" placeholder="New organization name">
@@ -128,11 +130,25 @@ $("addKey").onclick = () => run(async () => {
   $("gatewayKey").innerHTML = "Key for " + esc(created.email) + " (shown once): <code>" + esc(created.key) + "</code><br>Base URL: <code>" + esc(created.baseUrl) + "</code>";
   await load();
 });
-$("load").onclick = () => run(load);
+async function listOrgs() {
+  const { organizations } = await api("GET", "/v1/orgs");
+  $("orgPick").innerHTML = '<option value="">Choose organization (' + organizations.length + ")</option>" + organizations.map((o) =>
+    '<option value="' + esc(o.id) + '">' + esc(o.name) + " (" + esc(o.id) + ")</option>").join("");
+  $("orgPick").value = $("org").value.trim();
+}
+async function loadAndRemember() {
+  await load();
+  localStorage.setItem("openbot-org-admin-org", $("org").value.trim());
+}
+$("org").value = localStorage.getItem("openbot-org-admin-org") || "";
+$("listOrgs").onclick = () => run(listOrgs);
+$("orgPick").onchange = () => { if ($("orgPick").value) { $("org").value = $("orgPick").value; run(loadAndRemember); } };
+$("load").onclick = () => run(loadAndRemember);
 $("createOrg").onclick = () => run(async () => {
   const org = await api("POST", "/v1/orgs", { name: $("orgName").value });
   $("org").value = org.id;
-  await load();
+  await loadAndRemember();
+  await listOrgs();
 });
 $("addMember").onclick = () => run(async () => {
   const body = { role: $("mRole").value, disabled: $("mDisabled").checked };
