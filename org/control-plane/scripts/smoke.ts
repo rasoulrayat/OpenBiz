@@ -179,7 +179,7 @@ check("admin token as host 401", (await call("GET", "/v1/host/config", adminToke
 check("audit without token 401", (await call("POST", "/v1/host/audit", null, { events: [] })).status === 401);
 
 const page = await fetch(`${base}/admin`);
-check("admin page served", page.status === 200 && (await page.text()).includes("OpenBot organization admin"));
+check("admin page served", page.status === 200 && (await page.text()).includes("OpenBot Org Admin"));
 
 const unlink = await admin("DELETE", `/v1/orgs/${orgId}/hosts/${hostId}`);
 check("unlink host", unlink.status === 200);

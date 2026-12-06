@@ -3,185 +3,472 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenBot organization admin</title>
+<title>OpenBot Org Admin</title>
 <style>
-body{font:14px system-ui,sans-serif;margin:0;padding:24px;max-width:960px;color:#1a1a1a}
-h1{font-size:20px}h2{font-size:15px;margin:24px 0 8px}
-input,select,textarea,button{font:inherit;padding:6px 8px;margin:2px 0}
-input,textarea{border:1px solid #bbb;border-radius:4px}
-button{border:1px solid #333;background:#222;color:#fff;border-radius:4px;cursor:pointer}
-button.link{background:none;color:#a00;border:0;padding:0 4px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}
-textarea{width:100%;min-height:140px;font-family:ui-monospace,monospace;box-sizing:border-box}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#msg{margin:12px 0;padding:8px;border-radius:4px;display:none}
-#msg.err{display:block;background:#fde8e8}#msg.ok{display:block;background:#e6f4ea}
-code{background:#f3f3f3;padding:2px 4px;word-break:break-all}
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ec;--text:#101828;--muted:#667085;--accent:#4f46e5;--accent-soft:#eef2ff;--danger:#d92d20;--danger-soft:#fef3f2;--ok:#079455;--ok-soft:#ecfdf3;--warn:#dc6803;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:#111827;color:#e5e7eb;padding:20px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.brand span{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:13px}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9ca3af;margin-bottom:6px}
+aside input:not([type=checkbox]){width:100%;background:#1f2937;border:1px solid #374151;border-radius:8px;padding:8px 10px;color:#f9fafb}
+aside input::placeholder{color:#6b7280}
+.side-row{display:flex;gap:6px;margin-top:6px}
+.side-check{display:flex;align-items:center;gap:6px;font-size:12px;color:#9ca3af;margin-top:8px;cursor:pointer}
+.org-list{display:flex;flex-direction:column;gap:2px;max-height:45vh;overflow:auto}
+.org-item{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;flex-direction:column;color:#d1d5db}
+.org-item:hover{background:#1f2937}
+.org-item.active{background:#312e81;color:#fff}
+.org-item small{color:#9ca3af;font-size:11px}
+.side-empty{color:#6b7280;font-size:12px}
+main{padding:28px 36px;min-width:0}
+.header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.header h1{margin:0;font-size:22px}
+.header p{margin:2px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{all:unset;cursor:pointer;padding:10px 14px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+.tab .count{background:#eef0f3;border-radius:10px;padding:0 7px;font-size:12px;margin-left:6px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card .k{color:var(--muted);font-size:12px}
+.card .v{font-size:22px;font-weight:650;margin-top:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:15px;margin:0}
+.panel-body{padding:16px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);background:#fafbfc}
+td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.empty{padding:24px 16px;color:var(--muted);text-align:center}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:#f2f4f7;color:#344054}
+.badge.owner{background:var(--accent-soft);color:var(--accent)}
+.badge.admin{background:#f0f9ff;color:#026aa2}
+.badge.on{background:var(--ok-soft);color:var(--ok)}
+.badge.off{background:var(--danger-soft);color:var(--danger)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:#f2f4f7;border-radius:6px;padding:1px 7px;font-size:12px;font-family:ui-monospace,monospace}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+aside .btn{background:#374151;border-color:#4b5563;color:#f9fafb}
+aside .btn:hover{background:#4b5563}
+aside .btn.primary{background:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px}
+.field>label,.field-title{font-size:12px;color:var(--muted);font-weight:500}
+.field input:not([type=checkbox]),.field select,.field textarea{border:1px solid #d0d5dd;border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+.field textarea{min-height:86px;resize:vertical}
+.field .hint{font-size:12px;color:var(--muted)}
+.field.wide{grid-column:1/-1}
+dialog .form{align-items:start}
+.check-line{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.checks label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text)}
+.bar{height:7px;border-radius:4px;background:#eef0f3;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.warn{background:var(--warn)}
+.bar i.full{background:var(--danger)}
+.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,monospace;font-size:12px}
+.secret{background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:12px;margin-top:12px}
+.secret code{display:block;word-break:break-all;margin-top:6px;font-size:12px}
+.status-line{display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#d0d5dd}
+.dot.ok{background:var(--ok)}
+.welcome{max-width:520px;margin:12vh auto;text-align:center;color:var(--muted)}
+.welcome h1{color:var(--text)}
+.toast{position:fixed;right:20px;bottom:20px;padding:10px 14px;border-radius:8px;color:#fff;background:#101828;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;max-width:420px}
+.toast.show{opacity:1;transform:none}
+.toast.err{background:var(--danger)}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(16,24,40,.45)}
+.dlg-head{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:650;font-size:16px}
+.dlg-body{padding:18px 20px;max-height:70vh;overflow:auto}
+.dlg-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+[hidden]{display:none}
 </style>
 </head>
 <body>
-<h1>OpenBot organization admin</h1>
-<div class="row">
-<input id="token" type="password" placeholder="Admin token" size="30">
-<button type="button" id="listOrgs">Show organizations</button>
-<select id="orgPick"><option value="">Choose organization</option></select>
-<input id="org" placeholder="Organization id" size="20">
-<button type="button" id="load">Load</button>
-<input id="orgName" placeholder="New organization name">
-<button type="button" id="createOrg">Create organization</button>
+<div class="app">
+<aside>
+<div class="brand"><span>OB</span>OpenBot Org Admin</div>
+<div>
+<div class="side-label">Admin token</div>
+<input id="token" type="password" placeholder="Paste admin token" autocomplete="off">
+<label class="side-check"><input id="remember" type="checkbox"> Remember on this computer</label>
+<div class="side-row"><button type="button" class="btn small primary" id="connect">Connect</button></div>
 </div>
-<div id="msg"></div>
-<h2>Members</h2>
-<table id="members"></table>
-<div class="row">
-<input id="mEmail" placeholder="email@example.com">
-<select id="mRole"><option>member</option><option>admin</option><option>owner</option></select>
-<label><input id="mDisabled" type="checkbox"> disabled</label>
-<input id="mLimit" placeholder="Monthly token limit (blank keeps)" size="28">
-<button type="button" id="addMember">Add or update member</button>
+<div>
+<div class="side-label">Organizations</div>
+<div class="org-list" id="orgList"><div class="side-empty">Connect to see organizations.</div></div>
 </div>
-<h2>Teams</h2>
-<table id="teams"></table>
-<textarea id="teamJson">{
-  "id": "support",
-  "name": "Support",
-  "memberEmails": [],
-  "agents": { "*": "chat" },
-  "mcpServers": { "*": "use" },
-  "permissions": ["teams.view"]
-}</textarea>
-<div class="row">
-<input id="tModels" placeholder="Models: openai/gpt-4o-mini, anthropic/*" size="48">
-<input id="tLimit" placeholder="Monthly token limit (blank = none)" size="28">
+<div>
+<div class="side-label">New organization</div>
+<input id="newOrgName" placeholder="Organization name">
+<div class="side-row"><button type="button" class="btn small" id="createOrg">Create</button></div>
 </div>
-<button type="button" id="saveTeam">Upsert team</button>
-<h2>Model gateway</h2>
-<p>How members connect: members only need to sign in to OpenBot Org with the same email. The Team provider appears automatically and gets its own gateway key per device. Manual gateway keys below keep working.</p>
-<div class="row">
-<input id="pKey" type="password" placeholder="OpenRouter API key" size="40" autocomplete="off">
-<button type="button" id="saveProvider">Save provider key</button>
-<button type="button" id="delProvider">Remove</button>
-<span id="providerState"></span>
+</aside>
+<main>
+<section id="welcome" class="welcome">
+<h1>Welcome</h1>
+<p>Paste your admin token on the left and connect. Then choose an organization or create one.</p>
+</section>
+<section id="orgView" hidden>
+<div class="header">
+<div><h1 id="orgTitle">Organization</h1><p id="orgMeta"></p></div>
+<button type="button" class="btn" id="refresh">Refresh</button>
 </div>
-<div class="row">
-<input id="gEmail" placeholder="member email">
-<input id="gLabel" placeholder="Key label">
-<button type="button" id="addKey">Create gateway key</button>
+<div class="cards">
+<div class="card"><div class="k">Members</div><div class="v" id="statMembers">0</div></div>
+<div class="card"><div class="k">Teams</div><div class="v" id="statTeams">0</div></div>
+<div class="card"><div class="k">Tokens used this month</div><div class="v" id="statTokens">0</div></div>
+<div class="card"><div class="k">Model provider</div><div class="v" id="statProvider" style="font-size:15px;margin-top:9px"></div></div>
+</div>
+<nav class="tabs">
+<button type="button" class="tab active" data-tab="members">Members<span class="count" id="cMembers">0</span></button>
+<button type="button" class="tab" data-tab="teams">Teams<span class="count" id="cTeams">0</span></button>
+<button type="button" class="tab" data-tab="models">Models and usage</button>
+<button type="button" class="tab" data-tab="hosts">Hosts<span class="count" id="cHosts">0</span></button>
+</nav>
+<div data-pane="members">
+<div class="panel">
+<div class="panel-head"><h2>Add a member</h2></div>
+<div class="panel-body">
+<div class="form">
+<div class="field"><label for="mEmail">Email</label><input id="mEmail" type="email" placeholder="name@example.com"></div>
+<div class="field"><label for="mRole">Role</label><select id="mRole"><option>member</option><option>admin</option><option>owner</option></select></div>
+<div class="field"><label for="mLimit">Monthly token limit</label><input id="mLimit" type="number" min="0" placeholder="Team limit"></div>
+<div class="field"><button type="button" class="btn primary" id="addMember">Add member</button></div>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Members</h2></div>
+<table><thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Teams</th><th>Usage this month</th><th></th></tr></thead><tbody id="membersBody"></tbody></table>
+</div>
+</div>
+<div data-pane="teams" hidden>
+<div class="panel">
+<div class="panel-head"><h2>Teams</h2><button type="button" class="btn primary" id="newTeam">New team</button></div>
+<table><thead><tr><th>Team</th><th>Members</th><th>Models</th><th>Monthly limit</th><th>Agents</th><th></th></tr></thead><tbody id="teamsBody"></tbody></table>
+</div>
+</div>
+<div data-pane="models" hidden>
+<div class="panel">
+<div class="panel-head"><h2>OpenRouter key</h2><div class="status-line"><span class="dot" id="providerDot"></span><span id="providerText" class="muted"></span></div></div>
+<div class="panel-body">
+<div class="form">
+<div class="field wide"><label for="pKey">API key</label><input id="pKey" type="password" placeholder="sk-or-..." autocomplete="off"><span class="hint">The key is encrypted on the server and never shown again. Members get only the models that their teams allow.</span></div>
+<div class="field"><button type="button" class="btn primary" id="saveProvider">Save key</button></div>
+<div class="field"><button type="button" class="btn danger" id="delProvider">Remove key</button></div>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Usage this month</h2><span class="muted" id="usagePeriod"></span></div>
+<table><thead><tr><th>Member</th><th>Used</th><th>Limit</th><th>Allowed models</th><th>Used models</th></tr></thead><tbody id="usageBody"></tbody></table>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Gateway keys</h2><span class="muted">Members' apps get keys automatically. Make one by hand only for other tools.</span></div>
+<div class="panel-body">
+<div class="form">
+<div class="field"><label for="gEmail">Member</label><select id="gEmail"></select></div>
+<div class="field"><label for="gLabel">Label</label><input id="gLabel" placeholder="Laptop script"></div>
+<div class="field"><button type="button" class="btn" id="addKey">Create key</button></div>
 </div>
 <div id="gatewayKey"></div>
-<table id="keys"></table>
-<h2>Usage this month</h2>
-<table id="usage"></table>
-<h2>Hosts</h2>
-<table id="hosts"></table>
-<div class="row">
-<input id="hName" placeholder="Host name">
-<button type="button" id="addHost">Create host</button>
+</div>
+<table><thead><tr><th>Member</th><th>Label</th><th>Created</th><th>Last used</th><th>Status</th><th></th></tr></thead><tbody id="keysBody"></tbody></table>
+</div>
+</div>
+<div data-pane="hosts" hidden>
+<div class="panel">
+<div class="panel-head"><h2>Link a team server</h2></div>
+<div class="panel-body">
+<div class="form">
+<div class="field"><label for="hName">Server name</label><input id="hName" placeholder="Office server"></div>
+<div class="field"><button type="button" class="btn primary" id="addHost">Create host</button></div>
 </div>
 <div id="hostToken"></div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Hosts</h2></div>
+<table><thead><tr><th>Name</th><th>Id</th><th>Last seen</th><th></th></tr></thead><tbody id="hostsBody"></tbody></table>
+</div>
+</div>
+</section>
+</main>
+</div>
+<dialog id="memberDlg">
+<div class="dlg-head">Edit member</div>
+<div class="dlg-body">
+<div class="form">
+<div class="field wide"><label for="emEmail">Email</label><input id="emEmail" disabled></div>
+<div class="field"><label for="emRole">Role</label><select id="emRole"><option>member</option><option>admin</option><option>owner</option></select></div>
+<div class="field"><label for="emLimit">Monthly token limit</label><input id="emLimit" type="number" min="0" placeholder="Team limit"></div>
+<div class="field wide"><label class="check-line"><input id="emDisabled" type="checkbox"> Disabled: blocks models and team access at once</label></div>
+</div>
+</div>
+<div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" id="emSave">Save</button></div>
+</dialog>
+<dialog id="teamDlg">
+<div class="dlg-head" id="tdTitle">Team</div>
+<div class="dlg-body">
+<div class="form">
+<div class="field"><label for="tdName">Name</label><input id="tdName" placeholder="Support"></div>
+<div class="field"><label for="tdId">Id</label><input id="tdId" placeholder="support"><span class="hint">Letters, numbers, dash. Cannot change later.</span></div>
+<div class="field wide"><span class="field-title">Members</span><div class="checks" id="tdMembers"></div><span class="hint" id="tdMembersHint"></span></div>
+<div class="field wide"><label for="tdModels">Allowed models</label><input id="tdModels" placeholder="openai/gpt-4o-mini, anthropic/*"><span class="hint">Comma separated OpenRouter ids. Use provider/* for all models of a provider, or * for all.</span></div>
+<div class="field"><label for="tdLimit">Monthly token limit per member</label><input id="tdLimit" type="number" min="0" placeholder="No limit"></div>
+<div class="field"><label for="tdAgents">Agent access (all agents)</label><select id="tdAgents"><option value="">Not set</option><option>none</option><option>view</option><option>chat</option><option>manage</option></select></div>
+<div class="field"><label for="tdMcp">MCP server access (all servers)</label><select id="tdMcp"><option value="">Not set</option><option>none</option><option>use</option><option>manage</option></select></div>
+<div class="field wide"><span class="field-title">Organization permissions</span><div class="checks" id="tdPerms"></div></div>
+</div>
+</div>
+<div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" id="tdSave">Save team</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
 <script>
+const PERMISSIONS = ["org.manage","members.view","members.invite","members.manage","teams.view","teams.manage","hosts.view","hosts.manage","access.manage","audit.view"];
+const TOKEN_KEY = "openbot-org-admin-token";
+const ORG_KEY = "openbot-org-admin-org";
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-function say(text, ok) { const el = $("msg"); el.textContent = text; el.className = ok ? "ok" : "err"; }
+const fmt = (n) => Number(n || 0).toLocaleString();
+const when = (iso) => iso ? new Date(iso).toLocaleString() : "never";
+const state = { orgId: localStorage.getItem(ORG_KEY) || "", org: null, usage: null, keys: [], providers: [], editingTeam: null, editingMember: null };
+let toastTimer;
+function toast(text, error) {
+  const el = $("toast");
+  el.textContent = text;
+  el.className = "toast show" + (error ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast" + (error ? " err" : ""); }, error ? 6000 : 2600);
+}
 async function api(method, path, body) {
   const res = await fetch(path, {
     method,
-    headers: { authorization: "Bearer " + $("token").value.trim(), "content-type": "application/json" },
+    headers: { authorization: `Bearer ${$("token").value.trim()}`, "content-type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+  if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : data.error?.message || `HTTP ${res.status}`);
   return data;
 }
-const base = () => "/v1/orgs/" + encodeURIComponent($("org").value.trim());
 async function run(fn, done) {
-  try { await fn(); if (done) say(done, true); } catch (error) { say(error.message, false); }
+  try { await fn(); if (done) toast(done); } catch (error) { toast(error.message, true); }
 }
-async function load() {
-  const data = await api("GET", base());
-  $("members").innerHTML = "<tr><th>Email</th><th>Role</th><th>Disabled</th><th>Token limit</th><th></th></tr>" + data.members.map((m) =>
-    "<tr><td>" + esc(m.email) + "</td><td>" + esc(m.role) + "</td><td>" + m.disabled + "</td><td>" + esc(m.monthlyTokenLimit ?? "") + '</td><td><button type="button" class="link" data-del-member="' + esc(m.email) + '">remove</button></td></tr>').join("");
-  $("teams").innerHTML = "<tr><th>Id</th><th>Name</th><th>Members</th><th>Models</th><th>Token limit</th><th></th></tr>" + data.teams.map((t) =>
-    "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.memberEmails.join(", ")) + "</td><td>" + esc(t.models.join(", ")) + "</td><td>" + esc(t.monthlyTokenLimit ?? "") + '</td><td><button type="button" class="link" data-edit-team="' + esc(t.id) + '">edit</button><button type="button" class="link" data-del-team="' + esc(t.id) + '">remove</button></td></tr>').join("");
-  $("hosts").innerHTML = "<tr><th>Id</th><th>Name</th><th>Last seen</th><th></th></tr>" + data.hosts.map((h) =>
-    "<tr><td>" + esc(h.id) + "</td><td>" + esc(h.name) + "</td><td>" + esc(h.lastSeenAt || "never") + '</td><td><button type="button" class="link" data-del-host="' + esc(h.id) + '">unlink</button></td></tr>').join("");
-  window.__teams = data.teams;
-  await loadGateway();
-  say("Revision " + data.organization.revision + " of " + data.organization.name, true);
+const orgPath = () => `/v1/orgs/${encodeURIComponent(state.orgId)}`;
+function saveToken() {
+  const token = $("token").value.trim();
+  sessionStorage.setItem(TOKEN_KEY, token);
+  if ($("remember").checked) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY);
 }
-async function loadGateway() {
-  const providers = await api("GET", base() + "/providers");
-  $("providerState").textContent = providers.length ? "OpenRouter key configured" : "No provider key";
-  const keys = await api("GET", base() + "/gateway-keys");
-  $("keys").innerHTML = "<tr><th>Id</th><th>Member</th><th>Label</th><th>Created</th><th>Last used</th><th>Revoked</th><th></th></tr>" + keys.map((k) =>
-    "<tr><td>" + esc(k.id) + "</td><td>" + esc(k.email) + "</td><td>" + esc(k.label) + "</td><td>" + esc(k.createdAt) + "</td><td>" + esc(k.lastUsedAt || "never") + "</td><td>" + esc(k.revokedAt || "") + "</td><td>" + (k.revokedAt ? "" : '<button type="button" class="link" data-revoke-key="' + esc(k.id) + '">revoke</button>') + "</td></tr>").join("");
-  const usage = await api("GET", base() + "/usage");
-  $("usage").innerHTML = "<tr><th>Member</th><th>Used</th><th>Limit</th><th>Models used</th></tr>" + usage.members.map((u) =>
-    "<tr><td>" + esc(u.email) + "</td><td>" + u.used + "</td><td>" + esc(u.limit ?? "none") + "</td><td>" + esc(u.models.map((m) => m.model + " x" + m.requests + " (" + (m.promptTokens + m.completionTokens) + ")").join(", ")) + "</td></tr>").join("");
-}
-$("saveProvider").onclick = () => run(async () => {
-  await api("PUT", base() + "/providers/openrouter", { apiKey: $("pKey").value });
-  $("pKey").value = "";
-  await load();
-}, "Provider key saved");
-$("delProvider").onclick = () => run(async () => { await api("DELETE", base() + "/providers/openrouter"); await load(); });
-$("addKey").onclick = () => run(async () => {
-  const created = await api("POST", base() + "/members/" + encodeURIComponent($("gEmail").value.trim()) + "/gateway-keys", { label: $("gLabel").value });
-  $("gatewayKey").innerHTML = "Key for " + esc(created.email) + " (shown once): <code>" + esc(created.key) + "</code><br>Base URL: <code>" + esc(created.baseUrl) + "</code>";
-  await load();
-});
-async function listOrgs() {
+async function loadOrgs() {
   const { organizations } = await api("GET", "/v1/orgs");
-  $("orgPick").innerHTML = '<option value="">Choose organization (' + organizations.length + ")</option>" + organizations.map((o) =>
-    '<option value="' + esc(o.id) + '">' + esc(o.name) + " (" + esc(o.id) + ")</option>").join("");
-  $("orgPick").value = $("org").value.trim();
+  $("orgList").innerHTML = organizations.length ? organizations.map((o) =>
+    `<button type="button" class="org-item${o.id === state.orgId ? " active" : ""}" data-org="${esc(o.id)}">${esc(o.name)}<small>${esc(o.id)}</small></button>`).join("")
+    : '<div class="side-empty">No organizations yet.</div>';
+  if (state.orgId && organizations.some((o) => o.id === state.orgId)) await loadOrg();
 }
-async function loadAndRemember() {
-  await load();
-  localStorage.setItem("openbot-org-admin-org", $("org").value.trim());
+async function loadOrg() {
+  const [org, providers, keys, usage] = await Promise.all([
+    api("GET", orgPath()),
+    api("GET", `${orgPath()}/providers`),
+    api("GET", `${orgPath()}/gateway-keys`),
+    api("GET", `${orgPath()}/usage`),
+  ]);
+  Object.assign(state, { org, providers, keys, usage });
+  localStorage.setItem(ORG_KEY, state.orgId);
+  for (const item of document.querySelectorAll(".org-item")) item.classList.toggle("active", item.dataset.org === state.orgId);
+  render();
 }
-$("org").value = localStorage.getItem("openbot-org-admin-org") || "";
-$("listOrgs").onclick = () => run(listOrgs);
-$("orgPick").onchange = () => { if ($("orgPick").value) { $("org").value = $("orgPick").value; run(loadAndRemember); } };
-$("load").onclick = () => run(loadAndRemember);
-$("createOrg").onclick = () => run(async () => {
-  const org = await api("POST", "/v1/orgs", { name: $("orgName").value });
-  $("org").value = org.id;
-  await loadAndRemember();
-  await listOrgs();
-});
+function teamsOf(email) { return state.org.teams.filter((t) => t.memberEmails.includes(email)); }
+function usageOf(email) { return state.usage.members.find((u) => u.email === email); }
+function bar(used, limit) {
+  if (!limit) return `<span class="muted">${fmt(used)} used, no limit</span>`;
+  const pct = Math.min(100, Math.round((used / limit) * 100));
+  const cls = pct >= 100 ? "full" : pct >= 80 ? "warn" : "";
+  return `<div style="display:flex;align-items:center;gap:8px"><div class="bar"><i class="${cls}" style="width:${pct}%"></i></div><span class="muted mono">${fmt(used)} / ${fmt(limit)}</span></div>`;
+}
+const chips = (items) => items.length ? `<div class="chips">${items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div>` : '<span class="muted">none</span>';
+function render() {
+  const { org, usage, keys, providers } = state;
+  $("welcome").hidden = true;
+  $("orgView").hidden = false;
+  $("orgTitle").textContent = org.organization.name;
+  $("orgMeta").textContent = `${org.organization.id} · revision ${org.organization.revision}`;
+  $("statMembers").textContent = org.members.length;
+  $("statTeams").textContent = org.teams.length;
+  $("statTokens").textContent = fmt(usage.members.reduce((t, u) => t + u.used, 0));
+  $("statProvider").innerHTML = providers.length ? '<span class="badge on">OpenRouter connected</span>' : '<span class="badge off">No key</span>';
+  $("cMembers").textContent = org.members.length;
+  $("cTeams").textContent = org.teams.length;
+  $("cHosts").textContent = org.hosts.length;
+  $("membersBody").innerHTML = org.members.length ? org.members.map((m) => {
+    const u = usageOf(m.email);
+    return `<tr><td><b>${esc(m.email)}</b></td><td><span class="badge ${esc(m.role)}">${esc(m.role)}</span></td>
+<td>${m.disabled ? '<span class="badge off">disabled</span>' : '<span class="badge on">active</span>'}</td>
+<td>${chips(teamsOf(m.email).map((t) => t.name))}</td>
+<td>${bar(u ? u.used : 0, u ? u.limit : m.monthlyTokenLimit)}</td>
+<td><div class="actions"><button type="button" class="btn small" data-edit-member="${esc(m.email)}">Edit</button><button type="button" class="btn small danger" data-del-member="${esc(m.email)}">Remove</button></div></td></tr>`;
+  }).join("") : '<tr><td colspan="6" class="empty">No members yet. Add the first one above.</td></tr>';
+  $("teamsBody").innerHTML = org.teams.length ? org.teams.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="muted mono">${esc(t.id)}</div></td>
+<td>${chips(t.memberEmails)}</td><td>${chips(t.models)}</td><td>${t.monthlyTokenLimit ? fmt(t.monthlyTokenLimit) : '<span class="muted">none</span>'}</td>
+<td>${esc(t.agents["*"] || "not set")}</td>
+<td><div class="actions"><button type="button" class="btn small" data-edit-team="${esc(t.id)}">Edit</button><button type="button" class="btn small danger" data-del-team="${esc(t.id)}">Remove</button></div></td></tr>`).join("")
+    : '<tr><td colspan="6" class="empty">No teams yet. A team gives its members models, a token limit and agent access.</td></tr>';
+  $("providerDot").className = providers.length ? "dot ok" : "dot";
+  $("providerText").textContent = providers.length ? "Key saved" : "No key saved";
+  $("usagePeriod").textContent = usage.period;
+  $("usageBody").innerHTML = usage.members.length ? usage.members.map((u) => `<tr><td>${esc(u.email)}${u.disabled ? ' <span class="badge off">disabled</span>' : ""}</td>
+<td>${bar(u.used, u.limit)}</td><td>${u.limit ? fmt(u.limit) : '<span class="muted">none</span>'}</td><td>${chips(u.allowedModels)}</td>
+<td>${u.models.length ? u.models.map((m) => `<div class="mono">${esc(m.model)} · ${fmt(m.requests)} req · ${fmt(m.promptTokens + m.completionTokens)} tok</div>`).join("") : '<span class="muted">none</span>'}</td></tr>`).join("")
+    : '<tr><td colspan="5" class="empty">No usage yet.</td></tr>';
+  const pickedEmail = $("gEmail").value;
+  $("gEmail").innerHTML = org.members.map((m) => `<option>${esc(m.email)}</option>`).join("");
+  if (org.members.some((m) => m.email === pickedEmail)) $("gEmail").value = pickedEmail;
+  $("keysBody").innerHTML = keys.length ? keys.slice().reverse().map((k) => `<tr><td>${esc(k.email)}</td><td>${esc(k.label)}</td><td>${esc(when(k.createdAt))}</td><td>${esc(when(k.lastUsedAt))}</td>
+<td>${k.revokedAt ? '<span class="badge">revoked</span>' : '<span class="badge on">active</span>'}</td>
+<td><div class="actions">${k.revokedAt ? "" : `<button type="button" class="btn small danger" data-revoke-key="${esc(k.id)}">Revoke</button>`}</div></td></tr>`).join("")
+    : '<tr><td colspan="6" class="empty">No keys yet.</td></tr>';
+  $("hostsBody").innerHTML = org.hosts.length ? org.hosts.map((h) => `<tr><td><b>${esc(h.name)}</b></td><td class="mono">${esc(h.id)}</td><td>${esc(when(h.lastSeenAt))}</td>
+<td><div class="actions"><button type="button" class="btn small danger" data-del-host="${esc(h.id)}">Unlink</button></div></td></tr>`).join("")
+    : '<tr><td colspan="4" class="empty">No hosts. Link a shared OpenBot server to sync team roles to it.</td></tr>';
+}
+function showTab(name) {
+  for (const tab of document.querySelectorAll(".tab")) tab.classList.toggle("active", tab.dataset.tab === name);
+  for (const pane of document.querySelectorAll("[data-pane]")) pane.hidden = pane.dataset.pane !== name;
+}
+function openMember(email) {
+  const m = state.org.members.find((item) => item.email === email);
+  state.editingMember = m;
+  $("emEmail").value = m.email;
+  $("emRole").value = m.role;
+  $("emLimit").value = m.monthlyTokenLimit ?? "";
+  $("emDisabled").checked = m.disabled;
+  $("memberDlg").showModal();
+}
+function openTeam(teamId) {
+  const team = teamId ? state.org.teams.find((t) => t.id === teamId) : null;
+  state.editingTeam = team;
+  $("tdTitle").textContent = team ? `Edit team ${team.name}` : "New team";
+  $("tdName").value = team ? team.name : "";
+  $("tdId").value = team ? team.id : "";
+  $("tdId").disabled = Boolean(team);
+  $("tdModels").value = team ? team.models.join(", ") : "";
+  $("tdLimit").value = team?.monthlyTokenLimit ?? "";
+  $("tdAgents").value = team ? team.agents["*"] || "" : "chat";
+  $("tdMcp").value = team ? team.mcpServers["*"] || "" : "use";
+  const selected = new Set(team ? team.memberEmails : []);
+  const emails = [...new Set([...state.org.members.map((m) => m.email), ...selected])];
+  $("tdMembers").innerHTML = emails.map((e) => `<label><input type="checkbox" value="${esc(e)}"${selected.has(e) ? " checked" : ""}> ${esc(e)}</label>`).join("");
+  $("tdMembersHint").textContent = emails.length ? "" : "Add members on the Members tab first.";
+  const perms = new Set(team ? team.permissions : ["teams.view"]);
+  $("tdPerms").innerHTML = PERMISSIONS.map((p) => `<label><input type="checkbox" value="${p}"${perms.has(p) ? " checked" : ""}> ${p}</label>`).join("");
+  $("teamDlg").showModal();
+}
+function slug(text) { return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
+$("tdName").addEventListener("input", () => { if (!state.editingTeam) $("tdId").value = slug($("tdName").value); });
+$("tdSave").onclick = () => run(async () => {
+  const team = state.editingTeam;
+  const agents = { ...(team ? team.agents : {}) };
+  const mcpServers = { ...(team ? team.mcpServers : {}) };
+  if ($("tdAgents").value) agents["*"] = $("tdAgents").value; else delete agents["*"];
+  if ($("tdMcp").value) mcpServers["*"] = $("tdMcp").value; else delete mcpServers["*"];
+  const limit = $("tdLimit").value.trim();
+  const id = team ? team.id : $("tdId").value.trim();
+  if (!id) throw new Error("The team needs an id.");
+  await api("PUT", `${orgPath()}/teams/${encodeURIComponent(id)}`, {
+    name: $("tdName").value.trim(),
+    memberEmails: [...$("tdMembers").querySelectorAll("input:checked")].map((i) => i.value),
+    agents,
+    mcpServers,
+    permissions: [...$("tdPerms").querySelectorAll("input:checked")].map((i) => i.value),
+    models: $("tdModels").value.split(",").map((s) => s.trim()).filter(Boolean),
+    monthlyTokenLimit: limit ? Number(limit) : null,
+  });
+  $("teamDlg").close();
+  await loadOrg();
+}, "Team saved");
+$("emSave").onclick = () => run(async () => {
+  const body = { role: $("emRole").value, disabled: $("emDisabled").checked };
+  const limit = $("emLimit").value.trim();
+  body.monthlyTokenLimit = limit ? Number(limit) : null;
+  await api("PUT", `${orgPath()}/members/${encodeURIComponent(state.editingMember.email)}`, body);
+  $("memberDlg").close();
+  await loadOrg();
+}, "Member saved");
 $("addMember").onclick = () => run(async () => {
-  const body = { role: $("mRole").value, disabled: $("mDisabled").checked };
+  const email = $("mEmail").value.trim();
+  if (!email) throw new Error("Enter an email.");
+  const body = { role: $("mRole").value, disabled: false };
   const limit = $("mLimit").value.trim();
   if (limit) body.monthlyTokenLimit = Number(limit);
-  await api("PUT", base() + "/members/" + encodeURIComponent($("mEmail").value.trim()), body);
-  await load();
-});
-$("saveTeam").onclick = () => run(async () => {
-  const team = JSON.parse($("teamJson").value);
-  const { id, ...rest } = team;
-  const models = $("tModels").value.split(",").map((item) => item.trim()).filter(Boolean);
-  const limit = $("tLimit").value.trim();
-  rest.models = models;
-  rest.monthlyTokenLimit = limit ? Number(limit) : null;
-  await api("PUT", base() + "/teams/" + encodeURIComponent(id), rest);
-  await load();
+  await api("PUT", `${orgPath()}/members/${encodeURIComponent(email)}`, body);
+  $("mEmail").value = "";
+  $("mLimit").value = "";
+  await loadOrg();
+}, "Member added. Add them to a team to give them models.");
+$("saveProvider").onclick = () => run(async () => {
+  if (!$("pKey").value.trim()) throw new Error("Paste the OpenRouter key first.");
+  await api("PUT", `${orgPath()}/providers/openrouter`, { apiKey: $("pKey").value.trim() });
+  $("pKey").value = "";
+  await loadOrg();
+}, "Key saved");
+$("delProvider").onclick = () => { if (confirm("Remove the OpenRouter key? Members lose model access until you add a key again.")) run(async () => { await api("DELETE", `${orgPath()}/providers/openrouter`); await loadOrg(); }, "Key removed"); };
+$("addKey").onclick = () => run(async () => {
+  const created = await api("POST", `${orgPath()}/members/${encodeURIComponent($("gEmail").value)}/gateway-keys`, { label: $("gLabel").value.trim() || "manual" });
+  $("gatewayKey").innerHTML = `<div class="secret"><b>Copy this key now. It is shown only once.</b><code>${esc(created.key)}</code><span class="muted">Base URL:</span><code>${esc(created.baseUrl)}</code></div>`;
+  $("gLabel").value = "";
+  await loadOrg();
 });
 $("addHost").onclick = () => run(async () => {
-  const host = await api("POST", base() + "/hosts", { name: $("hName").value });
-  $("hostToken").innerHTML = "Host " + esc(host.id) + " token (shown once): <code>" + esc(host.token) + "</code>";
-  await load();
+  const host = await api("POST", `${orgPath()}/hosts`, { name: $("hName").value.trim() });
+  $("hostToken").innerHTML = `<div class="secret"><b>Host token. It is shown only once.</b><span class="muted">Set OPENBOT_ORG_URL and OPENBOT_ORG_HOST_TOKEN on the server.</span><code>${esc(host.token)}</code></div>`;
+  $("hName").value = "";
+  await loadOrg();
 });
+$("connect").onclick = () => run(async () => { saveToken(); await loadOrgs(); }, "Connected");
+$("token").addEventListener("keydown", (e) => { if (e.key === "Enter") $("connect").click(); });
+$("refresh").onclick = () => run(loadOrg, "Updated");
+$("createOrg").onclick = () => run(async () => {
+  const name = $("newOrgName").value.trim();
+  if (!name) throw new Error("Enter a name.");
+  const org = await api("POST", "/v1/orgs", { name });
+  state.orgId = org.id;
+  $("newOrgName").value = "";
+  await loadOrgs();
+}, "Organization created");
+$("newTeam").onclick = () => openTeam(null);
+for (const tab of document.querySelectorAll(".tab")) tab.onclick = () => showTab(tab.dataset.tab);
+for (const btn of document.querySelectorAll("[data-close]")) btn.onclick = () => btn.closest("dialog").close();
 document.body.addEventListener("click", (event) => {
-  const target = event.target;
-  if (!(target instanceof HTMLElement)) return;
-  const member = target.dataset.delMember, team = target.dataset.delTeam, host = target.dataset.delHost, edit = target.dataset.editTeam;
-  if (edit) { const t = window.__teams.find((item) => item.id === edit); $("teamJson").value = JSON.stringify(t, null, 2); $("tModels").value = t.models.join(", "); $("tLimit").value = t.monthlyTokenLimit ?? ""; }
-  if (target.dataset.revokeKey) run(async () => { await api("DELETE", base() + "/gateway-keys/" + encodeURIComponent(target.dataset.revokeKey)); await load(); });
-  if (member) run(async () => { await api("DELETE", base() + "/members/" + encodeURIComponent(member)); await load(); });
-  if (team) run(async () => { await api("DELETE", base() + "/teams/" + encodeURIComponent(team)); await load(); });
-  if (host) run(async () => { await api("DELETE", base() + "/hosts/" + encodeURIComponent(host)); await load(); });
+  const target = event.target.closest("button");
+  if (!target) return;
+  const d = target.dataset;
+  if (d.org) { state.orgId = d.org; run(loadOrg); }
+  if (d.editMember) openMember(d.editMember);
+  if (d.editTeam) openTeam(d.editTeam);
+  if (d.delMember && confirm(`Remove ${d.delMember}? Their model keys stop at once.`)) run(async () => { await api("DELETE", `${orgPath()}/members/${encodeURIComponent(d.delMember)}`); await loadOrg(); }, "Member removed");
+  if (d.delTeam && confirm(`Remove team ${d.delTeam}?`)) run(async () => { await api("DELETE", `${orgPath()}/teams/${encodeURIComponent(d.delTeam)}`); await loadOrg(); }, "Team removed");
+  if (d.delHost && confirm("Unlink this host? It stops getting team roles.")) run(async () => { await api("DELETE", `${orgPath()}/hosts/${encodeURIComponent(d.delHost)}`); await loadOrg(); }, "Host unlinked");
+  if (d.revokeKey && confirm("Revoke this key? Apps that use it stop at once.")) run(async () => { await api("DELETE", `${orgPath()}/gateway-keys/${encodeURIComponent(d.revokeKey)}`); await loadOrg(); }, "Key revoked");
 });
+const savedToken = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+if (localStorage.getItem(TOKEN_KEY)) $("remember").checked = true;
+if (savedToken) { $("token").value = savedToken; run(loadOrgs); }
 </script>
 </body>
 </html>
