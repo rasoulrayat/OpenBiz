@@ -87,6 +87,15 @@ dialog .form{align-items:start}
 .dot.ok{background:var(--ok)}
 .welcome{max-width:520px;margin:12vh auto;text-align:center;color:var(--muted)}
 .welcome h1{color:var(--text)}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.org-card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.org-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(16,24,40,.08)}
+.org-card .name{font-size:17px;font-weight:650;color:var(--text)}
+.org-card .counts{display:flex;gap:14px;color:var(--muted);font-size:13px}
+.org-card .counts b{color:var(--text)}
+.org-card .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.org-card.new{border-style:dashed;align-items:center;justify-content:center;color:var(--muted);min-height:120px}
+.back{all:unset;cursor:pointer;color:var(--accent);font-size:13px;margin-bottom:4px;display:inline-block}
 .toast{position:fixed;right:20px;bottom:20px;padding:10px 14px;border-radius:8px;color:#fff;background:#101828;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;max-width:420px}
 .toast.show{opacity:1;transform:none}
 .toast.err{background:var(--danger)}
@@ -123,9 +132,16 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 <h1>Welcome</h1>
 <p>Paste your admin token on the left and connect. Then choose an organization or create one.</p>
 </section>
+<section id="home" hidden>
+<div class="header">
+<div><h1>Organizations</h1><p id="homeMeta"></p></div>
+<button type="button" class="btn" id="refreshOrgs">Refresh</button>
+</div>
+<div class="org-grid" id="orgGrid"></div>
+</section>
 <section id="orgView" hidden>
 <div class="header">
-<div><h1 id="orgTitle">Organization</h1><p id="orgMeta"></p></div>
+<div><button type="button" class="back" id="backHome">&larr; All organizations</button><h1 id="orgTitle">Organization</h1><p id="orgMeta"></p></div>
 <button type="button" class="btn" id="refresh">Refresh</button>
 </div>
 <div class="cards">
@@ -275,12 +291,25 @@ function saveToken() {
   sessionStorage.setItem(TOKEN_KEY, token);
   if ($("remember").checked) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY);
 }
-async function loadOrgs() {
+function showView(view) {
+  $("welcome").hidden = view !== "welcome";
+  $("home").hidden = view !== "home";
+  $("orgView").hidden = view !== "org";
+}
+const plural = (n, word) => `<b>${fmt(n)}</b> ${word}${n === 1 ? "" : "s"}`;
+async function loadOrgs(openId) {
   const { organizations } = await api("GET", "/v1/orgs");
+  if (openId) state.orgId = openId;
   $("orgList").innerHTML = organizations.length ? organizations.map((o) =>
-    `<button type="button" class="org-item${o.id === state.orgId ? " active" : ""}" data-org="${esc(o.id)}">${esc(o.name)}<small>${esc(o.id)}</small></button>`).join("")
+    `<button type="button" class="org-item${openId && o.id === state.orgId ? " active" : ""}" data-org="${esc(o.id)}">${esc(o.name)}<small>${esc(o.id)}</small></button>`).join("")
     : '<div class="side-empty">No organizations yet.</div>';
-  if (state.orgId && organizations.some((o) => o.id === state.orgId)) await loadOrg();
+  $("homeMeta").textContent = `${organizations.length} organization${organizations.length === 1 ? "" : "s"}. Choose one to manage it.`;
+  $("orgGrid").innerHTML = organizations.map((o) => `<button type="button" class="org-card" data-org="${esc(o.id)}">
+<span class="name">${esc(o.name)}</span>
+<span class="counts"><span>${plural(o.memberCount ?? 0, "member")}</span><span>${plural(o.teamCount ?? 0, "team")}</span><span>${plural(o.hostCount ?? 0, "host")}</span></span>
+<span class="foot"><span class="mono">${esc(o.id)}</span><span>Created ${esc(new Date(o.createdAt).toLocaleDateString())}</span></span>
+</button>`).join("") + '<button type="button" class="org-card new" id="newOrgCard">+ New organization</button>';
+  if (openId) await loadOrg(); else showView("home");
 }
 async function loadOrg() {
   const [org, providers, keys, usage] = await Promise.all([
@@ -305,8 +334,7 @@ function bar(used, limit) {
 const chips = (items) => items.length ? `<div class="chips">${items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div>` : '<span class="muted">none</span>';
 function render() {
   const { org, usage, keys, providers } = state;
-  $("welcome").hidden = true;
-  $("orgView").hidden = false;
+  showView("org");
   $("orgTitle").textContent = org.organization.name;
   $("orgMeta").textContent = `${org.organization.id} · revision ${org.organization.revision}`;
   $("statMembers").textContent = org.members.length;
@@ -447,10 +475,11 @@ $("createOrg").onclick = () => run(async () => {
   const name = $("newOrgName").value.trim();
   if (!name) throw new Error("Enter a name.");
   const org = await api("POST", "/v1/orgs", { name });
-  state.orgId = org.id;
   $("newOrgName").value = "";
-  await loadOrgs();
+  await loadOrgs(org.id);
 }, "Organization created");
+$("backHome").onclick = () => run(() => loadOrgs());
+$("refreshOrgs").onclick = () => run(() => loadOrgs(), "Updated");
 $("newTeam").onclick = () => openTeam(null);
 for (const tab of document.querySelectorAll(".tab")) tab.onclick = () => showTab(tab.dataset.tab);
 for (const btn of document.querySelectorAll("[data-close]")) btn.onclick = () => btn.closest("dialog").close();
@@ -458,6 +487,7 @@ document.body.addEventListener("click", (event) => {
   const target = event.target.closest("button");
   if (!target) return;
   const d = target.dataset;
+  if (target.id === "newOrgCard") { $("newOrgName").focus(); return; }
   if (d.org) { state.orgId = d.org; run(loadOrg); }
   if (d.editMember) openMember(d.editMember);
   if (d.editTeam) openTeam(d.editTeam);

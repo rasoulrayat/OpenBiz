@@ -29,7 +29,7 @@ interface ApiData {
   teams: { id: string; memberEmails: string[]; models: string[]; monthlyTokenLimit: number | null }[];
   hosts: { lastSeenAt: string | null }[];
   events: { hostId: string }[];
-  organizations: { id: string; name: string }[];
+  organizations: { id: string; name: string; memberCount: number; teamCount: number }[];
   key: string;
   baseUrl: string;
   label: string;
@@ -58,7 +58,10 @@ const orgId: string = org.data.id;
 const listed = await admin("GET", "/v1/orgs");
 check(
   "list orgs includes the new org",
-  listed.status === 200 && listed.data.organizations.some((item) => item.id === orgId && item.name === "Smoke Org"),
+  listed.status === 200 &&
+    listed.data.organizations.some(
+      (item) => item.id === orgId && item.name === "Smoke Org" && item.memberCount === 0 && item.teamCount === 0,
+    ),
 );
 const listedAnon = await fetch(`${base}/v1/orgs`);
 check("list orgs needs the admin token", listedAnon.status === 401);

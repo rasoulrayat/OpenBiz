@@ -101,9 +101,31 @@ export async function createOrg(db: D1Database, name: string) {
 
 export async function listOrgs(db: D1Database) {
   const { results } = await db
-    .prepare("SELECT id, name, revision, created_at FROM orgs ORDER BY created_at DESC")
-    .all<{ id: string; name: string; revision: number; created_at: string }>();
-  return results.map((row) => ({ id: row.id, name: row.name, revision: row.revision, createdAt: row.created_at }));
+    .prepare(
+      `SELECT o.id, o.name, o.revision, o.created_at,
+        (SELECT COUNT(*) FROM members m WHERE m.org_id = o.id) AS member_count,
+        (SELECT COUNT(*) FROM teams t WHERE t.org_id = o.id) AS team_count,
+        (SELECT COUNT(*) FROM hosts h WHERE h.org_id = o.id) AS host_count
+      FROM orgs o ORDER BY o.created_at DESC`,
+    )
+    .all<{
+      id: string;
+      name: string;
+      revision: number;
+      created_at: string;
+      member_count: number;
+      team_count: number;
+      host_count: number;
+    }>();
+  return results.map((row) => ({
+    id: row.id,
+    name: row.name,
+    revision: row.revision,
+    createdAt: row.created_at,
+    memberCount: row.member_count,
+    teamCount: row.team_count,
+    hostCount: row.host_count,
+  }));
 }
 
 export async function readOrg(db: D1Database, orgId: string) {
