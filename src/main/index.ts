@@ -18,6 +18,7 @@ import { localizeSourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { ACCOUNT_LIVE_CHECK_INTERVAL_MS } from "@openbot/team-client/account-live";
 import { createRemoteDirectoryRefresh, REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
+import { classifyUserError } from "@openbot/user-errors";
 import { Effect, Fiber, Semaphore } from "effect";
 import {
   app,
@@ -55,6 +56,7 @@ import {
 import { type BackgroundTray, createBackgroundTray } from "./background-tray";
 import { removeClaudeCodeSessionEnvironment } from "./claude-session-environment";
 import { guardConsoleOutput } from "./console-output";
+import type { ComputerUseAgentSession } from "./cua-driver-action-tap";
 import { type DeepLink, findDeepLink, parseDeepLink } from "./deep-link-router";
 import { requestNotificationPermission, showRetainedNotification } from "./desktop-notifications";
 import {
@@ -172,6 +174,7 @@ import { watchRemoteHostDirectory } from "./remote-server-host-directory";
 import { predatesRemoteChatContent } from "./remote-server-summaries";
 import { createRendererForwarders } from "./renderer-forwarders";
 import { sendToRenderer } from "./renderer-ipc";
+import { holdRoutinesOverRestart, ROUTINE_HOLD_FILE } from "./routine-hold-file";
 import { RoutineWake } from "./routine-wake";
 import { RunMarker, type UncleanExitProperties } from "./run-marker";
 import { memberAuditName } from "./server-audit-store";
@@ -616,6 +619,7 @@ const windows = createMainWindowController({
   developmentProfile,
   developmentRemoteRole,
   developmentTestClientEnabled,
+  server: serverMode !== null || hostedServer !== null,
   stopsFirstRenderer: forcedRendererStop === "first-load",
   isQuitting: () => isQuitting,
   keepRunningInBackground: () => services?.appBehavior.keepRunningInBackground ?? false,
@@ -810,7 +814,7 @@ function registerIpcHandlers({
   cacheExpiryCompaction,
   mediaApprovalCredits,
   creditAsks,
-  claudeCompactWindow,
+  contextCompactionSizes,
   providerEnvironment,
   modelVisibility,
   remoteSessionReuse,
@@ -1116,7 +1120,7 @@ function registerIpcHandlers({
       claudeUserSetup,
       cacheExpiryCompaction,
       mediaApprovalCredits,
-      claudeCompactWindow,
+      contextCompactionSizes,
       providerEnvironment,
       modelVisibility,
       agentAccess,
@@ -1708,8 +1712,11 @@ if (!hasSingleInstanceLock) {
       });
       service.on("event", (event) => trace.observeAgentEvent(event));
       service.on("event", (event) => forwardAgentEvent("local", event));
+      const refreshesProvidersOnAuthError = serverMode !== null || hostedServer !== null;
       service.on("event", (event) => {
         if (event.type === "agents-changed") Effect.runFork(built.agentTerminals.agentsChanged());
+        else if (refreshesProvidersOnAuthError && event.type === "error" && classifyUserError(event.message) === "auth")
+          Effect.runFork(service.refreshProviders({ automatic: true }).pipe(Effect.ignore));
       });
       let webhookAgentIds = new Set(service.listAgents().map((agent) => agent.id));
       const onRoutineEvent = (event: AgentEvent): void => {
@@ -1905,6 +1912,7 @@ if (!hasSingleInstanceLock) {
             logger.warn("Unable to stop remote control:", toLogValue(error)),
           );
         },
+        stopComputerUse: (agentId) => Effect.runFork(built.cuaDriver.stopAgentComputerUse(agentId)),
       });
       const tray = backgroundTray;
       tray.sync(appBehavior.keepRunningInBackground);
@@ -1913,7 +1921,18 @@ if (!hasSingleInstanceLock) {
       const announceRemoteControl = (memberName: string) => notifyRemoteControlStarted(language.translate, memberName);
       host.on("remoteControlChanged", showRemoteControl);
       host.on("remoteControlStarted", announceRemoteControl);
+      const showComputerUse = (sessions: readonly ComputerUseAgentSession[]) => {
+        const names = new Map(service.listAgents().map((agent) => [agent.id, agent.name]));
+        tray.setComputerUse(
+          sessions.flatMap(({ agentId }) => {
+            const name = names.get(agentId);
+            return name === undefined ? [] : [{ agentId, name }];
+          }),
+        );
+      };
+      const unsubscribeComputerUse = built.cuaDriver.onComputerUseSessionsChanged(showComputerUse);
       teardown.push(0, "background tray", () => {
+        unsubscribeComputerUse();
         unsubscribeBackgroundTray();
         host.off("remoteControlChanged", showRemoteControl);
         host.off("remoteControlStarted", announceRemoteControl);
@@ -2202,7 +2221,16 @@ function exitAfterLogFlush(): void {
   ).finally(() => app.exit(startHaltExitCode ?? 0));
 }
 
+function holdRoutinesOverUpdateRestart(): void {
+  try {
+    holdRoutinesOverRestart(join(app.getPath("userData"), ROUTINE_HOLD_FILE), new Date());
+  } catch (error) {
+    logger.warn("The routine hold could not be saved.", toLogValue(error));
+  }
+}
+
 async function prepareForUpdateInstall(deadlineMs = UPDATE_INSTALL_TIMEOUT_MS): Promise<void> {
+  holdRoutinesOverUpdateRestart();
   recordExit("update");
   if (services) await runCauseEffect(services.browser.flushPersistentStorage());
   await prepareForShutdown(deadlineMs);

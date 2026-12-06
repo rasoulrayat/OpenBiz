@@ -46,6 +46,7 @@ import { AGENT_THREAD_READS_CAPABILITY } from "./agent-thread-reads-v1";
 import { AGENT_THREAD_REPLIES_CAPABILITY } from "./agent-thread-replies-v1";
 import { AGENT_THREAD_REQUESTS_CAPABILITY } from "./agent-thread-requests-v1";
 import { AGENT_THREADS_CAPABILITY } from "./agent-threads-v1";
+import { AGENT_TURN_RETRY_CAPABILITY } from "./agent-turn-retry-v1";
 import { AGENT_UPDATE_CAPABILITY } from "./agent-update-v1";
 import { AGENT_USAGE_LIMIT_CAPABILITY } from "./agent-usage-limit-v1";
 import { AGENT_VOICES_CAPABILITY } from "./agent-voices-v1";
@@ -107,6 +108,7 @@ import { CODEX_API_KEY_CAPABILITY } from "./codex-api-key-v1";
 import { COMPUTER_ACTIVITY_CAPABILITY } from "./computer-activity-v1";
 import { CONNECTORS_CAPABILITY } from "./connectors-v1";
 import { CONTEXT_COMPACT_CAPABILITY } from "./context-compact-v1";
+import { CONTEXT_COMPACTION_SIZES_CAPABILITY } from "./context-compaction-sizes-v1";
 import { CONTEXT_RESET_CAPABILITY } from "./context-reset-v1";
 import { TEAM_CONTEXT_USAGE_CAPABILITY } from "./context-usage-v1";
 import { CONVERSATION_FILE_SEARCH_CAPABILITY } from "./conversation-file-search-v1";
@@ -195,13 +197,14 @@ import { PROMPT_CACHE_TTL_CAPABILITY, PROMPT_CACHE_TTL_PI_CAPABILITY } from "./p
 import { TEAM_PROMPT_DETAIL_CAPABILITY } from "./prompt-detail-v1";
 import { TEAM_PROMPT_MULTI_SELECT_CAPABILITY } from "./prompt-multi-select-v1";
 import { PROVIDER_ACCOUNT_CODE_CAPABILITY } from "./provider-account-code-v1";
-import { PROVIDER_ACCOUNT_KEYS_CAPABILITY } from "./provider-account-keys-v1";
+import { PROVIDER_ACCOUNT_API_KEYS_CAPABILITY, PROVIDER_ACCOUNT_KEYS_CAPABILITY } from "./provider-account-keys-v1";
 import { PROVIDER_ACCOUNT_MODELS_CAPABILITY } from "./provider-account-models-v1";
 import { PROVIDER_ACCOUNT_POOL_MODELS_CAPABILITY } from "./provider-account-pool-models-v1";
 import { PROVIDER_ACCOUNT_POOL_STRATEGY_CAPABILITY } from "./provider-account-pool-strategy-v1";
 import { PROVIDER_ACCOUNT_POOL_CAPABILITY } from "./provider-account-pool-v1";
 import { PROVIDER_ACCOUNT_RELAY_CAPABILITY } from "./provider-account-relay-v1";
 import { PROVIDER_ACCOUNT_RELAY_V2_CAPABILITY } from "./provider-account-relay-v2";
+import { PROVIDER_ACCOUNTS_EVENTS_CAPABILITY } from "./provider-accounts-events-v1";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "./provider-accounts-v1";
 import { PROVIDER_DEFAULT_CAPABILITY } from "./provider-default-v1";
 import { PROVIDER_DETECTION_CAPABILITY } from "./provider-detection-v1";
@@ -247,7 +250,7 @@ import { SETTING_LINK_MARKERS_CAPABILITY } from "./setting-link-markers-v1";
 import { SHARED_TABLES_CAPABILITY } from "./shared-tables-v1";
 import { SIDE_QUESTION_CAPABILITY, SIDE_QUESTION_THREADS_CAPABILITY } from "./side-question-v1";
 import { SIDEBAR_FOLDERS_CAPABILITY } from "./sidebar-folders-v1";
-import { SIDEBAR_PINS_CAPABILITY } from "./sidebar-pins-v1";
+import { SIDEBAR_FOLDER_PINS_CAPABILITY, SIDEBAR_PINS_CAPABILITY } from "./sidebar-pins-v1";
 import { SIGN_IN_RELAY_DEEP_LINK_CAPABILITY } from "./sign-in-relay-deep-link-v1";
 import { SIGN_IN_RELAY_CAPABILITY } from "./sign-in-relay-v1";
 import { SKILL_LEARNING_CAPABILITY } from "./skill-learning-v1";
@@ -395,6 +398,7 @@ export {
   AGENT_THREAD_REPLIES_CAPABILITY,
   AGENT_THREAD_REQUESTS_CAPABILITY,
   AGENT_THREADS_CAPABILITY,
+  AGENT_TURN_RETRY_CAPABILITY,
   AGENT_UPDATE_CAPABILITY,
   AGENT_VOICES_CAPABILITY,
   AGENT_WAITS_CAPABILITY,
@@ -497,6 +501,7 @@ export {
   PROVIDER_ACCOUNT_RELAY_CAPABILITY,
   PROVIDER_ACCOUNT_RELAY_V2_CAPABILITY,
   PROVIDER_ACCOUNTS_CAPABILITY,
+  PROVIDER_ACCOUNTS_EVENTS_CAPABILITY,
   PROVIDER_DEFAULT_CAPABILITY,
   PROVIDER_HOST_SIGN_IN_CAPABILITY,
   PROVIDER_MODEL_SOURCE_CAPABILITY,
@@ -527,6 +532,7 @@ export {
   SHARED_TABLES_CAPABILITY,
   SIDE_QUESTION_CAPABILITY,
   SIDE_QUESTION_THREADS_CAPABILITY,
+  SIDEBAR_FOLDER_PINS_CAPABILITY,
   SIDEBAR_FOLDERS_CAPABILITY,
   SIDEBAR_PINS_CAPABILITY,
   SIGN_IN_RELAY_CAPABILITY,
@@ -981,6 +987,11 @@ const TEAM_CAPABILITY_REGISTRY = [
   [ATTACHMENT_THUMBHASH_CAPABILITY, V10],
   [CHANNEL_TASK_WAITS_V2_CAPABILITY, V10],
   [ATTACHMENT_RANGES_CAPABILITY, V10],
+  [PROVIDER_ACCOUNTS_EVENTS_CAPABILITY, V10],
+  [AGENT_TURN_RETRY_CAPABILITY, V10],
+  [PROVIDER_ACCOUNT_API_KEYS_CAPABILITY, V10],
+  [SIDEBAR_FOLDER_PINS_CAPABILITY, V10],
+  [CONTEXT_COMPACTION_SIZES_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

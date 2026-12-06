@@ -143,6 +143,7 @@ export const messages = {
   "error.team.promptCacheTtlUnsupported": "זמן מטמון ההנחיות אינו נתמך בחיבור הזה.",
   "error.team.claudeUserSetupUnsupported": "החיבור הזה לא תומך במתג ההגדרות של Claude Code.",
   "error.team.claudeCompactWindowUnsupported": "החיבור הזה לא תומך בגודל הכיווץ של Claude.",
+  "error.team.contextCompactionSizesUnsupported": "החיבור הזה לא תומך בגודל הכיווץ של הספק הזה.",
   "error.team.cacheExpiryCompactionUnsupported": "החיבור הזה לא תומך בכיווץ לפני שהמטמון פג.",
   "error.team.mediaApprovalCreditsUnsupported": "החיבור הזה לא תומך בסף אישור הקרדיטים.",
   "error.team.mediaApprovalCreditsInvalid": "יש להזין מספר שלם של קרדיטים בין 0 ל־100,000.",
@@ -217,4 +218,6 @@ export const messages = {
   "error.team.mediaApprovalChoiceInvalid": "הבחירה באישור המדיה אינה תקינה.",
   "error.team.remoteChatContentUnsupported": "החיבור הזה לא תומך בהגדרת התוכן המרוחק. עדכן את OpenBot בשרת.",
   "error.team.remoteChatContentRequired": "הגדרת התוכן המרוחק חייבת להיות פועלת או כבויה.",
+  "error.team.turnRetryUnsupported": "השרת הזה לא יכול לנסות שוב תור. עדכן את OpenBot בשרת.",
+  "error.team.retryModelInvalid": "מודל הניסיון החוזר לא תקין.",
 } as const satisfies PartialTranslation<typeof source>;

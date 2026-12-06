@@ -301,6 +301,11 @@ import {
   CONTEXT_COMPACT_ROUTES,
   ContextCompactRefusedError,
 } from "@openbot/contracts/team-protocol/context-compact-v1";
+import {
+  CONTEXT_COMPACTION_SIZES_CAPABILITY,
+  CONTEXT_COMPACTION_SIZES_CODECS,
+  CONTEXT_COMPACTION_SIZES_ROUTES,
+} from "@openbot/contracts/team-protocol/context-compaction-sizes-v1";
 import { ContextResetBusyError } from "@openbot/contracts/team-protocol/context-reset-v1";
 import {
   CONVERSATION_UNREAD_FROM_CAPABILITY,
@@ -489,6 +494,7 @@ import {
   PROVIDER_ACCOUNT_CODE_ROUTES,
 } from "@openbot/contracts/team-protocol/provider-account-code-v1";
 import {
+  PROVIDER_ACCOUNT_API_KEYS_CAPABILITY,
   PROVIDER_ACCOUNT_KEYS_CAPABILITY,
   PROVIDER_ACCOUNT_KEYS_ROUTES,
 } from "@openbot/contracts/team-protocol/provider-account-keys-v1";
@@ -573,7 +579,11 @@ import {
   SIDE_QUESTION_THREADS_CAPABILITY,
 } from "@openbot/contracts/team-protocol/side-question-v1";
 import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+import {
+  SIDEBAR_FOLDER_PINS_CAPABILITY,
+  SIDEBAR_PINS_CAPABILITY,
+  SIDEBAR_PINS_ROUTES,
+} from "@openbot/contracts/team-protocol/sidebar-pins-v1";
 import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@openbot/contracts/team-protocol/skill-learning-v1";
 import { SKILL_LIBRARY_CAPABILITY, SKILL_LIBRARY_ROUTES } from "@openbot/contracts/team-protocol/skill-library-v1";
 import { SKILL_PROBLEMS_CAPABILITY } from "@openbot/contracts/team-protocol/skill-problems-v1";
@@ -659,6 +669,7 @@ import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy
 import type { BrowserTabSession } from "../src/backend/browser-state";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
+import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversation-search";
 import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
 import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -707,6 +718,10 @@ import {
   createClaudeUserSetupPreferenceStore,
 } from "../src/main/claude-user-setup-preference-store";
 import { ClientBrowserHub } from "../src/main/client-browser-hub";
+import {
+  contextCompactionSizesControl,
+  createContextCompactionSizesPreferenceStore,
+} from "../src/main/context-compaction-sizes-preference-store";
 import { createCustomProviderChanges } from "../src/main/custom-provider-changes";
 import { CustomProviderStore } from "../src/main/custom-provider-store";
 import { DashboardService } from "../src/main/dashboard-service";
@@ -765,6 +780,7 @@ import type {
 } from "../src/main/team-api/dependencies";
 import { isPeerHiddenProvider } from "../src/main/team-api/provider-visibility";
 import { WEBRTC_FRAME_BODY_BUDGET } from "../src/main/team-api/request-helpers";
+import { peerSidebarPins } from "../src/main/team-api/route-sidebar-pins";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 import { VaultService } from "../src/main/vault-service";
@@ -776,6 +792,8 @@ const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-routes-e2e"
 const APP_VERSION = "0.43.0";
 const PROMPT_DETAIL_E2E_TEXT = "Run:\n```sh\necho hello\n```";
 const MIB = 1024 * 1024;
+const SLOW_SEARCH_QUERY = "slow search words";
+const BUSY_SEARCH_QUERY = "busy search words";
 
 interface Check {
   name: string;
@@ -1663,6 +1681,7 @@ const fakeAgents: TeamApiAgents = {
     return Effect.void;
   },
   interrupt: (agentId, turnId) => Effect.sync(() => record("interrupt", agentId, turnId)),
+  retryTurn: (input) => Effect.sync(() => record("retryTurn", input)),
   prepareImportedAttachments: (paths, data) =>
     Effect.sync(() => {
       record("prepareImportedAttachments", paths, data);
@@ -1993,6 +2012,10 @@ const fakeAgents: TeamApiAgents = {
   },
   searchConversationMessages: (query, agentId, cursor, limit, includeSideThreads) => {
     record("searchConversationMessages", query, agentId, cursor, limit, includeSideThreads);
+    if (query === SLOW_SEARCH_QUERY)
+      return Effect.fail(new ConversationSearchTimedOut({ cause: new Error("The fake search is slow.") }));
+    if (query === BUSY_SEARCH_QUERY)
+      return Effect.fail(new ConversationSearchBusy({ cause: new Error("The fake search queue is full.") }));
     const hit = (id: string): ConversationMessage => ({
       id,
       author: "assistant",
@@ -2005,7 +2028,7 @@ const fakeAgents: TeamApiAgents = {
       { agentId: "agent-ada", message: hit("hit-thread"), taskId: "task-1" },
       { agentId: "agent-pi", message: hit("hit-pi") },
     ].filter((result) => (includeSideThreads || !result.taskId) && (!agentId || result.agentId === agentId));
-    return { results, total: results.length, nextCursor: null };
+    return Effect.succeed({ results, total: results.length, nextCursor: null });
   },
   searchConversationFiles: unused("searchConversationFiles"),
   markConversationRead: unused("markConversationRead"),
@@ -3152,6 +3175,15 @@ const emailService = createEmailService({
   },
   drafts: { read: () => Effect.succeed(null), discard: () => Effect.void },
 });
+const claudeCompactWindow = claudeCompactWindowControl(
+  createClaudeCompactWindowPreferenceStore(join(root, "claude-compact-window.json")),
+  () => record("claudeCompactWindowChanged"),
+);
+const contextCompactionSizes = contextCompactionSizesControl(
+  createContextCompactionSizesPreferenceStore(join(root, "context-compaction-sizes.json")),
+  claudeCompactWindow,
+  () => record("contextCompactionSizesChanged"),
+);
 const database = new OpenBotDatabase(join(root, "user-data"));
 let server: TeamApiServer | null = null;
 let channelHost: TeamApiServer | null = null;
@@ -3489,10 +3521,8 @@ try {
       cacheExpiryCompaction: cacheExpiryCompactionControl(
         createCacheExpiryCompactionPreferenceStore(join(root, "cache-expiry-compaction.json")),
       ),
-      claudeCompactWindow: claudeCompactWindowControl(
-        createClaudeCompactWindowPreferenceStore(join(root, "claude-compact-window.json")),
-        () => record("claudeCompactWindowChanged"),
-      ),
+      claudeCompactWindow,
+      contextCompactionSizes,
       mediaApprovalCredits: mediaApprovalCreditsControl(
         createMediaApprovalCreditsPreferenceStore(join(root, "media-approval-credits.json")),
         () => record("mediaApprovalCreditsChanged"),
@@ -3833,8 +3863,8 @@ try {
     },
     sidebarPins: {
       snapshot: (memberId, hiddenIds) => sidebarPinStore.snapshot(memberId, hiddenIds),
-      set: (memberId, items, hiddenIds) => sidebarPinStore.set(memberId, items, hiddenIds),
-      seed: (memberId, items, hiddenIds) => sidebarPinStore.seed(memberId, items, hiddenIds),
+      set: (memberId, items, hiddenIds, folderItems) => sidebarPinStore.set(memberId, items, hiddenIds, folderItems),
+      seed: (memberId, items, hiddenIds, folderItems) => sidebarPinStore.seed(memberId, items, hiddenIds, folderItems),
       subscribe: (listener) => sidebarPinStore.subscribe(listener),
     },
     agentNotificationLevels: {
@@ -6982,6 +7012,42 @@ try {
       errorIs(refused, 409, sourceText("error.provider.accountKeyRefused", { provider: "Cursor" })) &&
         !JSON.stringify(refused.body).includes(REFUSED_ACCOUNT_KEY),
       summary(refused),
+    );
+  }
+
+  {
+    const v10 = {
+      capabilities: [PROVIDER_ACCOUNT_KEYS_CAPABILITY, PROVIDER_ACCOUNT_API_KEYS_CAPABILITY],
+      protocol: TEAM_PROTOCOL_V10,
+    };
+    const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+    const older = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
+    check(
+      "the host advertises provider-account-api-keys-v1 to a protocol 10 peer only",
+      list(field(compatibility.body, "capabilities")).includes(PROVIDER_ACCOUNT_API_KEYS_CAPABILITY) &&
+        older.status === 200 &&
+        !list(field(older.body, "capabilities")).includes(PROVIDER_ACCOUNT_API_KEYS_CAPABILITY),
+      [summary(compatibility), summary(older)],
+    );
+    const writes = callsOf("connectProviderAccountKey").length;
+    const providers = ["codex", "claude", "antigravity"] as const;
+    const added = [];
+    for (const provider of providers)
+      added.push(
+        await call("POST", PROVIDER_ACCOUNT_KEYS_ROUTES.connect, {
+          token: adaToken,
+          json: { provider, accountId: null, key: ACCOUNT_KEY },
+          ...v10,
+        }),
+      );
+    check(
+      "an admin adds a Codex, a Claude and a Gemini account from an API key; the answers hold no key",
+      added.every((answer) => answer.status === 200 && isDeepStrictEqual(answer.body, {})) &&
+        isDeepStrictEqual(
+          callsOf("connectProviderAccountKey").slice(writes),
+          providers.map((provider) => [{ provider, accountId: null, keyLength: ACCOUNT_KEY.length }]),
+        ),
+      added.map(summary),
     );
   }
 
@@ -11577,7 +11643,7 @@ try {
       "the host keeps the pins after a restart",
       pinKeys.length === 1 &&
         isDeepStrictEqual(
-          pinKeys.map((key) => reloaded.snapshot(key)),
+          pinKeys.map((key) => peerSidebarPins(reloaded.snapshot(key), new Set(capabilities))),
           [afterOlder.body],
         ),
       pinKeys.map((key) => reloaded.snapshot(key)),
@@ -11664,6 +11730,104 @@ try {
         isDynamicRecord(adaEvent) &&
         adaLists.some((items) => isDeepStrictEqual(adaEvent.items, items)),
       [bobEvent, adaEvent],
+    );
+  }
+
+  {
+    const folder = {
+      capabilities: [SIDEBAR_PINS_CAPABILITY, SIDEBAR_FOLDER_PINS_CAPABILITY],
+      protocol: TEAM_PROTOCOL_V10,
+    };
+    const pinsOnly = { capabilities: [SIDEBAR_PINS_CAPABILITY], protocol: TEAM_PROTOCOL_V10 };
+    const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+    const older = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
+    check(
+      "the host advertises sidebar-folder-pins-v1 to a protocol 10 peer only",
+      list(field(compatibility.body, "capabilities")).includes(SIDEBAR_FOLDER_PINS_CAPABILITY) &&
+        older.status === 200 &&
+        !list(field(older.body, "capabilities")).includes(SIDEBAR_FOLDER_PINS_CAPABILITY),
+      [summary(compatibility), summary(older)],
+    );
+    const globalPins = [{ kind: "agent", id: "agent-oc" }];
+    const folderPins = [
+      { kind: "channel", id: "channel-plans" },
+      { kind: "agent", id: "agent-ada" },
+    ];
+    const saved = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: { items: globalPins, folderItems: folderPins },
+      ...folder,
+    });
+    const read = await call("POST", SIDEBAR_PINS_ROUTES.read, { token: bobToken, json: {}, ...folder });
+    check(
+      "a member saves folder pins with the pins, and reads both lists in their order",
+      saved.status === 200 &&
+        isDynamicRecord(read.body) &&
+        isDeepStrictEqual(read.body.items, globalPins) &&
+        isDeepStrictEqual(read.body.folderItems, folderPins),
+      [summary(saved), summary(read)],
+    );
+    const olderRead = await call("POST", SIDEBAR_PINS_ROUTES.read, { token: bobToken, json: {}, ...pinsOnly });
+    const olderSet = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: { items: [{ kind: "agent", id: "agent-pi" }] },
+      ...pinsOnly,
+    });
+    const olderFolderSet = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: { items: [{ kind: "agent", id: "agent-pi" }], folderItems: [] },
+      ...pinsOnly,
+    });
+    const afterOlder = await call("POST", SIDEBAR_PINS_ROUTES.read, { token: bobToken, json: {}, ...folder });
+    check(
+      "a peer without the folder pins capability does not read folder pins, and its saves keep them",
+      isDynamicRecord(olderRead.body) &&
+        !("folderItems" in olderRead.body) &&
+        isDeepStrictEqual(olderRead.body.items, globalPins) &&
+        olderSet.status === 200 &&
+        isDynamicRecord(olderSet.body) &&
+        !("folderItems" in olderSet.body) &&
+        olderFolderSet.status === 200 &&
+        isDynamicRecord(afterOlder.body) &&
+        isDeepStrictEqual(afterOlder.body.items, [{ kind: "agent", id: "agent-pi" }]) &&
+        isDeepStrictEqual(afterOlder.body.folderItems, folderPins),
+      [summary(olderRead), summary(olderSet), summary(olderFolderSet), summary(afterOlder)],
+    );
+    const keptSet = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: { items: globalPins },
+      ...folder,
+    });
+    const cleared = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: { items: globalPins, folderItems: [{ kind: "agent", id: "agent-ada" }] },
+      ...folder,
+    });
+    const duplicate = await call("POST", SIDEBAR_PINS_ROUTES.set, {
+      token: bobToken,
+      json: {
+        items: globalPins,
+        folderItems: [
+          { kind: "agent", id: "agent-ada" },
+          { kind: "agent", id: "agent-ada" },
+        ],
+      },
+      ...folder,
+    });
+    const reloaded = new SidebarPinStore(sidebarPinsFile);
+    await runCauseEffect(reloaded.load());
+    const savedKeys = Object.keys(JSON.parse(readFileSync(sidebarPinsFile, "utf8")).members ?? {});
+    check(
+      "a save without folder pins keeps them, a save with folder pins replaces them, a duplicate gets 400, and the host keeps them after a restart",
+      isDynamicRecord(keptSet.body) &&
+        isDeepStrictEqual(keptSet.body.folderItems, folderPins) &&
+        isDynamicRecord(cleared.body) &&
+        isDeepStrictEqual(cleared.body.folderItems, [{ kind: "agent", id: "agent-ada" }]) &&
+        duplicate.status === 400 &&
+        savedKeys.some((key) =>
+          isDeepStrictEqual(reloaded.snapshot(key).folderItems, [{ kind: "agent", id: "agent-ada" }]),
+        ),
+      [summary(keptSet), summary(cleared), summary(duplicate), savedKeys.map((key) => reloaded.snapshot(key))],
     );
   }
 
@@ -12488,7 +12652,7 @@ try {
       "the host advertises claude-compact-window-v1 to protocol 9 only, and an admin reads and sets the size, which the host saves and announces once",
       list(field(compatibility.body, "capabilities")).includes(CLAUDE_COMPACT_WINDOW_CAPABILITY) &&
         !list(field(older.body, "capabilities")).includes(CLAUDE_COMPACT_WINDOW_CAPABILITY) &&
-        isDeepStrictEqual(before.body, { tokens: null }) &&
+        isDeepStrictEqual(before.body, { tokens: 200_000 }) &&
         isDeepStrictEqual(set.body, { tokens: 400_000 }) &&
         isDeepStrictEqual(again.body, { tokens: 400_000 }) &&
         isDeepStrictEqual(after.body, { tokens: 400_000 }) &&
@@ -12535,6 +12699,91 @@ try {
         callsOf("claudeCompactWindowChanged").length === 2,
       [summary(member), summary(memberRead), summary(noCapability), summary(reset)],
     );
+  }
+
+  {
+    const setup = { token: adaToken, protocol: TEAM_PROTOCOL_V10, capabilities: [CONTEXT_COMPACTION_SIZES_CAPABILITY] };
+    const route = CONTEXT_COMPACTION_SIZES_ROUTES;
+    const sizes = (changes: Record<string, number | null>) => ({
+      sizes: ["claude", "codex", "opencode", "antigravity", "pi", "inception", "deepseek", "openrouter"].map(
+        (provider) => ({
+          provider,
+          tokens: provider in changes ? changes[provider] : provider === "claude" ? null : 200_000,
+        }),
+      ),
+    });
+    const newest = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+    const older = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
+    const before = await call("POST", route.settings, { ...setup, json: {} });
+    const codex = await call("POST", route.update, { ...setup, json: { provider: "codex", tokens: 300_000 } });
+    const codexAgain = await call("POST", route.update, { ...setup, json: { provider: "codex", tokens: 300_000 } });
+    const pi = await call("POST", route.update, { ...setup, json: { provider: "pi", tokens: null } });
+    const after = await call("POST", route.settings, { ...setup, json: {} });
+    const saved = parseJson(readFileSync(join(root, "context-compaction-sizes.json"), "utf8"));
+    check(
+      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each OpenBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
+      list(field(newest.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
+        !list(field(older.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
+        isDeepStrictEqual(before.body, sizes({})) &&
+        isDeepStrictEqual(codex.body, sizes({ codex: 300_000 })) &&
+        isDeepStrictEqual(codexAgain.body, sizes({ codex: 300_000 })) &&
+        isDeepStrictEqual(pi.body, sizes({ codex: 300_000, pi: null })) &&
+        isDeepStrictEqual(after.body, sizes({ codex: 300_000, pi: null })) &&
+        CONTEXT_COMPACTION_SIZES_CODECS.get(route.update)?.response(200, pi.body) !== undefined &&
+        isDeepStrictEqual(saved, { version: 1, sizes: { codex: 300_000, pi: null } }) &&
+        callsOf("contextCompactionSizesChanged").length === 2,
+      [summary(before), summary(codex), summary(pi), summary(after)],
+    );
+    const claude = await call("POST", route.update, { ...setup, json: { provider: "claude", tokens: 400_000 } });
+    const claudeRoute = await call("POST", CLAUDE_COMPACT_WINDOW_ROUTES.settings, {
+      token: adaToken,
+      protocol: TEAM_PROTOCOL_V9,
+      capabilities: [CLAUDE_COMPACT_WINDOW_CAPABILITY],
+      json: {},
+    });
+    check(
+      "a Claude size goes to Claude Code's own setting, which the older claude-compact-window-v1 route also reads",
+      isDeepStrictEqual(claude.body, sizes({ claude: 400_000, codex: 300_000, pi: null })) &&
+        isDeepStrictEqual(claudeRoute.body, { tokens: 400_000 }) &&
+        callsOf("claudeCompactWindowChanged").length === 3 &&
+        callsOf("contextCompactionSizesChanged").length === 2,
+      [summary(claude), summary(claudeRoute)],
+    );
+    const otherProvider = await call("POST", route.update, { ...setup, json: { provider: "grok", tokens: 300_000 } });
+    const tooSmall = await call("POST", route.update, { ...setup, json: { provider: "codex", tokens: 50_000 } });
+    const tooLarge = await call("POST", route.update, { ...setup, json: { provider: "codex", tokens: 2_000_000 } });
+    const member = await call("POST", route.update, {
+      ...setup,
+      token: bobToken,
+      json: { provider: "codex", tokens: null },
+    });
+    const memberRead = await call("POST", route.settings, { ...setup, token: bobToken, json: {} });
+    const noCapability = await call("POST", route.update, {
+      token: adaToken,
+      protocol: TEAM_PROTOCOL_V10,
+      json: { provider: "codex", tokens: null },
+    });
+    const unchanged = await call("POST", route.settings, { ...setup, json: {} });
+    check(
+      "the host refuses a provider without the setting, a size out of range, a member (403) and a client without context-compaction-sizes-v1, and keeps the saved sizes",
+      otherProvider.status === 400 &&
+        tooSmall.status === 400 &&
+        tooLarge.status === 400 &&
+        member.status === 403 &&
+        memberRead.status === 403 &&
+        errorIs(noCapability, 400, sourceText("error.team.contextCompactionSizesUnsupported")) &&
+        isDeepStrictEqual(unchanged.body, sizes({ claude: 400_000, codex: 300_000, pi: null })) &&
+        callsOf("contextCompactionSizesChanged").length === 2,
+      [
+        summary(otherProvider),
+        summary(tooSmall),
+        summary(tooLarge),
+        summary(member),
+        summary(memberRead),
+        summary(noCapability),
+      ],
+    );
+    await call("POST", route.update, { ...setup, json: { provider: "claude", tokens: null } });
   }
 
   {
@@ -16549,6 +16798,36 @@ try {
       [summary(interrupt), summary(interruptGone)],
     );
 
+    const otherModel = { provider: "claude", model: "claude-sonnet-5-5" };
+    const retrySame = await call("POST", TEAM_API_ROUTES.agent.retryTurn("agent-ada"), {
+      token: bobToken,
+      json: { turnId: "turn-3" },
+    });
+    const retryGone = await call("POST", TEAM_API_ROUTES.agent.retryTurn("agent-gone"), {
+      token: bobToken,
+      json: { turnId: "turn-3" },
+    });
+    const retryOther = await call("POST", TEAM_API_ROUTES.agent.retryTurnOnModel("agent-ada"), {
+      token: adaToken,
+      json: { turnId: "turn-3", model: otherModel },
+    });
+    const retryBadModel = await call("POST", TEAM_API_ROUTES.agent.retryTurnOnModel("agent-ada"), {
+      token: adaToken,
+      json: { turnId: "turn-3", model: { provider: "claude" } },
+    });
+    check(
+      "retry-turn starts the failed turn again on the same model or on a valid other model",
+      retrySame.status === 204 &&
+        errorIs(retryGone, 404, sourceText("error.team.agentNotFound")) &&
+        retryOther.status === 204 &&
+        retryBadModel.status === 400 &&
+        isDeepStrictEqual(callsOf("retryTurn"), [
+          [{ agentId: "agent-ada", turnId: "turn-3" }],
+          [{ agentId: "agent-ada", turnId: "turn-3", model: otherModel }],
+        ]),
+      [summary(retrySame), summary(retryGone), summary(retryOther), summary(retryBadModel)],
+    );
+
     const unsupported = sourceText("error.team.queueEditUnsupported");
     const begin = { action: "begin", deliveryId: "delivery-1", editId: "edit-1" };
     const noCapability = await call("POST", TEAM_API_ROUTES.agent.queueEdit("agent-ada"), {
@@ -16698,6 +16977,38 @@ try {
         list(field(released.body, "results")).every((result) => field(result, "taskId") === undefined) &&
         isDeepStrictEqual(callsOf("searchConversationMessages").at(-1), ["report", undefined, undefined, 50, false]),
       [summary(released), callsOf("searchConversationMessages").at(-1)],
+    );
+    const slow = await call("POST", THREAD_MESSAGE_SEARCH_ROUTES.search, {
+      token: bobToken,
+      capabilities: searchCapabilities,
+      json: { query: SLOW_SEARCH_QUERY, agentId: null, cursor: null },
+    });
+    const slowReleased = await call(
+      "GET",
+      `${TEAM_API_ROUTES.messages.search}?q=${encodeURIComponent(SLOW_SEARCH_QUERY)}`,
+      { token: bobToken },
+    );
+    check(
+      "a search past its deadline gives 503 with the timeout text on the new and the released route",
+      errorIs(slow, 503, sourceText("error.agent.searchTimedOut")) &&
+        errorIs(slowReleased, 503, sourceText("error.agent.searchTimedOut")),
+      [summary(slow), summary(slowReleased)],
+    );
+    const crowded = await call("POST", THREAD_MESSAGE_SEARCH_ROUTES.search, {
+      token: bobToken,
+      capabilities: searchCapabilities,
+      json: { query: BUSY_SEARCH_QUERY, agentId: null, cursor: null },
+    });
+    const crowdedReleased = await call(
+      "GET",
+      `${TEAM_API_ROUTES.messages.search}?q=${encodeURIComponent(BUSY_SEARCH_QUERY)}`,
+      { token: bobToken },
+    );
+    check(
+      "a search that waits too long in the queue gives 503 with the busy text on the new and the released route",
+      errorIs(crowded, 503, sourceText("error.agent.searchBusy")) &&
+        errorIs(crowdedReleased, 503, sourceText("error.agent.searchBusy")),
+      [summary(crowded), summary(crowdedReleased)],
     );
   }
 
@@ -19390,7 +19701,7 @@ try {
       [deniedResult, unansweredResult, queuedTooLongResult, timedOut, bobSocket.events.map((event) => event.command)],
     );
 
-    const script = await runTool([bobId], "run_script", { tabId: chromeTabId, script: "await snapshot()" });
+    const script = await runTool([bobId], "hover", { tabId: chromeTabId, target: { kind: "text", text: "More" } });
     const role = await runTool([bobId], "click", { tabId: chromeTabId, target: { kind: "role", role: "button" } });
     const notRequester = await runTool([adaId], "snapshot", { tabId: chromeTabId });
     const groupTurn = await runTool([adaId, bobId], "snapshot", { tabId: chromeTabId });
@@ -19414,8 +19725,161 @@ try {
       [script, role, notRequester, groupTurn, otherChrome, httpOnly],
     );
 
+    const answerCommand = async (
+      index: number,
+      answer: { ok: true; result: Json } | { ok: false; error: string; code: string },
+    ) => {
+      await bobSocket.until(() => bobSocket.events.length > index);
+      const event = bobSocket.events[index];
+      assert.ok(event, `Chrome command ${index} did not arrive.`);
+      await call("POST", CLIENT_BROWSER_ROUTES.result, { token: bobToken, ...v10, json: { id: event.id, ...answer } });
+      return event.command;
+    };
+    const page = (pageText: string, pageTab: Json = null) => ({
+      ok: true as const,
+      result: { text: pageText, image: null, tab: pageTab },
+    });
+    const navigateFrom = bobSocket.events.length;
+    const navigating = runTool([bobId], "navigate", { tabId: chromeTabId, url: "https://example.com/next" });
+    const navigateCommands = [
+      await answerCommand(navigateFrom, page("Navigated.", tab)),
+      await answerCommand(navigateFrom + 1, page('[e1] button "Next page"')),
+    ];
+    const navigated = await navigating;
+    const opening = runTool([bobId], "open", { url: "https://example.com/new", browser: "chrome" });
+    const newTab = { id: "42", url: "https://example.com/new", title: "New", active: true };
+    const openCommands = [
+      await answerCommand(navigateFrom + 2, page("Opened.", newTab)),
+      await answerCommand(navigateFrom + 3, page('[e2] link "Docs"')),
+    ];
+    const opened = await opening;
+    check(
+      "open and navigate on Chrome return the page snapshot in the same tool call, and open reads its new tab",
+      navigated.success &&
+        text(navigated).includes('[e1] button "Next page"') &&
+        opened.success &&
+        text(opened).includes('[e2] link "Docs"') &&
+        isDeepStrictEqual(
+          [...navigateCommands, ...openCommands].map((sent) => [sent.kind, "tabId" in sent ? sent.tabId : null]),
+          [
+            ["navigate", "41"],
+            ["snapshot", "41"],
+            ["open", null],
+            ["snapshot", "42"],
+          ],
+        ),
+      [navigated, opened, navigateCommands, openCommands],
+    );
+
+    const clickFrom = bobSocket.events.length;
+    const clickAndRead = runTool([bobId], "click", {
+      tabId: chromeTabId,
+      target: { kind: "text", text: "More" },
+      snapshot: true,
+    });
+    await answerCommand(clickFrom, page("Clicked More."));
+    await answerCommand(clickFrom + 1, { ok: false, error: "The page did not answer.", code: "failed" });
+    const clickedButNoRead = await clickAndRead;
+    check(
+      "a click whose snapshot fails still reports the click as done, with the snapshot error",
+      clickedButNoRead.success &&
+        text(clickedButNoRead).includes("Clicked More.") &&
+        text(clickedButNoRead).includes("snapshotError"),
+      clickedButNoRead,
+    );
+
+    const scriptFrom = bobSocket.events.length;
+    const scripted = runTool([bobId], "run_script", {
+      tabId: chromeTabId,
+      script: [
+        'await click(text("More"));',
+        'await type("#q", "eggs");',
+        "const read = await snapshot();",
+        "try { await evaluate(() => 1); } catch (error) { log(String(error)); }",
+        "return read.length;",
+      ].join("\n"),
+    });
+    const scriptCommands = [
+      await answerCommand(scriptFrom, page("Clicked More.")),
+      await answerCommand(scriptFrom + 1, page("Typed 4 characters.")),
+      await answerCommand(scriptFrom + 2, page('results page [e3] link "Eggs"')),
+    ];
+    const scriptResult = await scripted;
+    const scriptSummary = parseJson(
+      scriptResult.contentItems[0]?.type === "inputText" ? scriptResult.contentItems[0].text : "",
+    );
+    const scriptLog = list(field(scriptSummary, "log")).join(" ");
+    check(
+      "run_script on a Chrome tab sends each step as a Chrome command, refuses a step Chrome does not take, and reuses its last snapshot as the final read",
+      scriptResult.success &&
+        field(scriptSummary, "status") === "completed" &&
+        field(scriptSummary, "value") === 'results page [e3] link "Eggs"'.length &&
+        scriptLog.includes("a script can use") &&
+        text(scriptResult).includes('[e3] link "Eggs"') &&
+        isDeepStrictEqual(
+          scriptCommands.map((sent) => sent.kind),
+          ["click", "type", "snapshot"],
+        ) &&
+        bobSocket.events.length === scriptFrom + 3,
+      [scriptResult, scriptCommands],
+    );
+
+    const sleepFrom = bobSocket.events.length;
+    const sleptScript = runTool([bobId], "run_script", {
+      tabId: chromeTabId,
+      script: "await snapshot();\nawait sleep(10);\nreturn 1;",
+    });
+    const sleptCommands = [
+      await answerCommand(sleepFrom, page('[e5] button "Before"')),
+      await answerCommand(sleepFrom + 1, page('[e6] button "After"')),
+    ];
+    const sleptResult = await sleptScript;
+    check(
+      "a Chrome script that sleeps after its last snapshot reads the page again for the final read",
+      sleptResult.success &&
+        text(sleptResult).includes('[e6] button "After"') &&
+        isDeepStrictEqual(
+          sleptCommands.map((sent) => sent.kind),
+          ["snapshot", "snapshot"],
+        ) &&
+        bobSocket.events.length === sleepFrom + 2,
+      [sleptResult, sleptCommands],
+    );
+
+    const lateFrom = bobSocket.events.length;
+    const lateScript = runTool([bobId], "run_script", {
+      tabId: chromeTabId,
+      timeoutMs: 1_000,
+      script: 'await click(text("More"));\nreturn "clicked";',
+    });
+    await bobSocket.until(() => bobSocket.events.length === lateFrom + 1);
+    await new Promise((resolveAfterScriptTimeout) => setTimeout(resolveAfterScriptTimeout, 1_200));
+    const commandsWhileStepRuns = bobSocket.events.length - lateFrom;
+    const lateCommands = [
+      await answerCommand(lateFrom, page("Clicked More.")),
+      await answerCommand(lateFrom + 1, page('[e4] link "Less"')),
+    ];
+    const lateResult = await lateScript;
+    const lateSummary = parseJson(
+      lateResult.contentItems[0]?.type === "inputText" ? lateResult.contentItems[0].text : "",
+    );
+    check(
+      "a Chrome script step that answers after the script time-out runs to its end, and the script reports its result",
+      commandsWhileStepRuns === 1 &&
+        lateResult.success &&
+        field(lateSummary, "status") === "completed" &&
+        field(lateSummary, "value") === "clicked" &&
+        text(lateResult).includes('[e4] link "Less"') &&
+        isDeepStrictEqual(
+          lateCommands.map((sent) => sent.kind),
+          ["click", "snapshot"],
+        ),
+      [lateResult, lateCommands, commandsWhileStepRuns],
+    );
+
+    const waitingFrom = bobSocket.events.length;
     const waiting = runTool([bobId], "snapshot", { tabId: chromeTabId });
-    await bobSocket.until(() => bobSocket.events.length === 6);
+    await bobSocket.until(() => bobSocket.events.length === waitingFrom + 1);
     const stopped = await call("POST", CLIENT_BROWSER_ROUTES.presence, {
       token: bobToken,
       ...v10,

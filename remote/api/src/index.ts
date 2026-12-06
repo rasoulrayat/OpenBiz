@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { type IngressRoute, ROUTE_HOST_STATES } from "@openbot/contracts/signal-protocol/ingress-queue";
 import type { Server } from "bun";
 import { Context, Effect, Layer, ManagedRuntime, Option, Schema, Semaphore } from "effect";
 import { goAwayRoute } from "./admin-go-away";
 import { applyAuthEvent, createRemoteApiApp, decodeAuthEvent, prometheusMetrics } from "./app";
+import { AuthEventJournal } from "./auth-event-journal";
 import { readRemoteApiConfig } from "./config";
 import type { DiscordApi } from "./discord-api";
 import { DiscordGateway, type DiscordGatewayHandoff } from "./discord-gateway";
@@ -17,9 +19,11 @@ import { makeResumeBatcher } from "./resume-batch";
 import { sameSecret } from "./same-secret";
 import { type SignalHostSocket, SignalService } from "./signal-service";
 import {
-  openSnapshot,
+  eachInTurns,
+  openSnapshotInTurns,
   readSnapshotFile,
   type SignalStatePayload,
+  type SnapshotPart,
   sealSnapshotInTurns,
   writeSnapshotFile,
 } from "./state-snapshot";
@@ -547,6 +551,9 @@ const startedAt = Date.now();
 const processLoad = startProcessLoad();
 let lastAuthEventAt: number | null = null;
 const stateDirectory = config.stateDirectory;
+const authEventJournal = stateDirectory
+  ? new AuthEventJournal(join(stateDirectory, "auth-events"), config.sessionSecret)
+  : null;
 const servers = new Set<Server<unknown>>();
 const statePayload = (): SignalStatePayload => {
   const cutoffs = signal.cutoffs;
@@ -673,8 +680,28 @@ const AUTH_EVENT_CATCH_UP_FAILURES: Record<Exclude<AuthEventCatchUp, "complete">
   unavailable: "the account service did not answer",
 };
 
+const replayAuthEventJournal = async (since: number): Promise<boolean> => {
+  if (!authEventJournal) return true;
+  const journal = await Effect.runPromise(
+    authEventJournal.read(Math.max(0, since - AUTH_EVENT_CATCH_UP_OVERLAP_MILLISECONDS)),
+  );
+  for (const body of journal.bodies) {
+    const event = decodeAuthEvent(body);
+    if (event) applyAuthEvent(signal, event);
+  }
+  if (journal.bodies.length > 0) lastAuthEventAt = Date.now();
+  if (!journal.complete) console.error("OpenBot Signal could not read its auth event journal.");
+  return journal.complete;
+};
+
 const laterTime = (first: number | null, second: number | null): number | null =>
   first === null ? second : second === null ? first : Math.max(first, second);
+
+const importRefusalsInTurns = (parts: readonly SnapshotPart[]) =>
+  eachInTurns(signal.importRefusalSteps(parts.map((part) => part.refusals)), () => undefined);
+
+const importTrustedInTurns = (parts: readonly SnapshotPart[]) =>
+  eachInTurns(parts, (part) => tokens.importTrustedResumeTokens(part.trusted, (token) => signal.refusesTrust(token)));
 
 const restoreState = async (): Promise<void> => {
   const joined = await handoff.join();
@@ -683,7 +710,7 @@ const restoreState = async (): Promise<void> => {
     process.exit(1);
   }
   if (joined.kind === "joined") {
-    const opened = openSnapshot(joined.snapshot, config.sessionSecret, config.signalId ?? "", Date.now());
+    const opened = await openSnapshotInTurns(joined.snapshot, config.sessionSecret, config.signalId ?? "", Date.now());
     if (!opened.ok) {
       console.error(`OpenBot Signal refused the state of the running process (${opened.reason}). It stops.`);
       process.exit(1);
@@ -693,11 +720,12 @@ const restoreState = async (): Promise<void> => {
     });
     if (!joined.discord) takeOverDiscord(null);
     handoff.link("old");
-    signal.importRefusals(opened.payload.refusals);
-    signal.setCutoffs({ ticket: opened.payload.ticketCutoff, route: opened.payload.routeCutoff });
-    tokens.importTrustedResumeTokens(opened.payload.trusted, (token) => signal.refusesTrust(token));
-    lastAuthEventAt = laterTime(lastAuthEventAt, opened.payload.lastAuthEventAt);
-    const caughtUp = await catchUpAuthEvents(opened.payload.writtenAt);
+    await importRefusalsInTurns(opened.parts);
+    signal.setCutoffs({ ticket: opened.head.ticketCutoff, route: opened.head.routeCutoff });
+    await importTrustedInTurns(opened.parts);
+    lastAuthEventAt = laterTime(lastAuthEventAt, opened.head.lastAuthEventAt);
+    await replayAuthEventJournal(opened.head.writtenAt);
+    const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
     if (caughtUp !== "complete")
       console.error(
         `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. The running process gave its state.`,
@@ -707,25 +735,30 @@ const restoreState = async (): Promise<void> => {
   }
   const sealed = stateDirectory ? await controlPlane.runPromise(readSnapshotFile(stateDirectory)) : null;
   if (!sealed) return;
-  const opened = openSnapshot(sealed, config.sessionSecret, config.signalId ?? "", Date.now());
+  const opened = await openSnapshotInTurns(sealed, config.sessionSecret, config.signalId ?? "", Date.now());
   if (!opened.ok) {
     console.error(`OpenBot Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
     return;
   }
-  signal.importRefusals(opened.payload.refusals);
-  const caughtUp = await catchUpAuthEvents(opened.payload.writtenAt);
+  await importRefusalsInTurns(opened.parts);
+  const replayed = await replayAuthEventJournal(opened.head.writtenAt);
+  const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
+  if (!replayed) {
+    console.error("OpenBot Signal did not restore its trusted sessions. Each session is checked again.");
+    return;
+  }
   if (caughtUp !== "complete") {
     console.error(
       `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. Each session is checked again.`,
     );
     return;
   }
-  tokens.importTrustedResumeTokens(opened.payload.trusted, (token) => signal.refusesTrust(token));
+  await importTrustedInTurns(opened.parts);
   signal.setCutoffs({
     ticket: signal.cutoffs.ticket,
-    route: Math.min(signal.cutoffs.route, opened.payload.routeCutoff),
+    route: Math.min(signal.cutoffs.route, opened.head.routeCutoff),
   });
-  lastAuthEventAt = laterTime(lastAuthEventAt, opened.payload.lastAuthEventAt);
+  lastAuthEventAt = laterTime(lastAuthEventAt, opened.head.lastAuthEventAt);
   console.log("OpenBot Signal restored its state snapshot.");
 };
 await restoreState();
@@ -750,6 +783,7 @@ const app = createRemoteApiApp(config, signal, signalRuntime, turnRelays, entry,
   authEventApplied: () => {
     lastAuthEventAt = Date.now();
   },
+  authEventStore: authEventJournal,
 });
 const listen = () => {
   app.listen({
@@ -893,6 +927,7 @@ function shutdown(): Promise<void> {
       for (const server of servers) void server.stop(true);
       servers.clear();
       if (app.server) await app.stop(true);
+      if (authEventJournal) await Effect.runPromise(authEventJournal.close());
     } finally {
       try {
         await entryRuntime.dispose();

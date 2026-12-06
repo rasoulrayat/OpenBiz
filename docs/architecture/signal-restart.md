@@ -11,7 +11,7 @@ with 1013. This page describes how a home now restarts with no gap, and what it 
 | --- | --- | --- |
 | single (default) | `remote-api` with a Docker port map | Cold. All sockets close. The snapshot keeps the refusals and the trust. |
 | slots | `remote-api-blue` and `remote-api-green`, profile `slots`, `network_mode: host` | Handoff with `remote/scripts/signal-handoff.sh`. No socket closes before the new process listens. |
-| extra worker | `remote-api-extra-blue` and `remote-api-extra-green`, profile `extra`, next to the slots | Handoff with `SIGNAL_HANDOFF_WORKER=extra`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#extra-workers). |
+| worker | `remote-api-worker-blue` and `remote-api-worker-green`, profile `worker`, in the compose project `openbot-remote-worker-<id>` | Handoff with `SIGNAL_HANDOFF_WORKER=<id>`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#workers). |
 
 The slots layout needs the Nginx proxy (`REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`, port 8081). The slots
 run as the image user `bun` and cannot bind port 443. Each slot listens on the same Signal port with
@@ -136,6 +136,15 @@ after a cursor `(attemptedAt, eventId)` with the signed route `POST /v2/remote/a
 not returned: no Signal saw it, and the outbox delivers it later.
 
 An account service with no route answers 404. Signal then takes the safe path below.
+
+### Auth event journal
+
+With `AUTH_EVENT_PUSH` `on`, the account service sends a session end directly and writes no D1 row
+for a Signal home that stored it. A Signal with a state directory appends each event that asks to be
+stored (`OpenBot-Auth-Event-Store: 1`) to `<REMOTE_STATE_DIR>/auth-events/` before it applies it,
+and answers `OpenBot-Auth-Event-Stored: 1`. At a restore, it reads the journal from the snapshot
+time minus 120 s before the catch-up. A crash restart that cannot read the journal takes the safe
+path. See [Auth event push](auth-event-push.md).
 
 ## Safety rules
 
@@ -366,3 +375,5 @@ Watch these on the health port of each slot. The counters start at 0 in a new pr
   new connections.
 - The script and the slots compose layout were not run on a real home before the first migration.
 - An old account service with no catch-up route makes each crash restart take the safe path.
+- A home with no state directory does not store pushed auth events. The account service then writes
+  the D1 row for it, as before.

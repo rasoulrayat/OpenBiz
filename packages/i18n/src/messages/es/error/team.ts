@@ -153,6 +153,8 @@ export const messages = {
   "error.team.promptCacheTtlUnsupported": "Esta conexión no admite la duración de la caché de prompts.",
   "error.team.claudeUserSetupUnsupported": "Esta conexión no admite el interruptor de configuración de Claude Code.",
   "error.team.claudeCompactWindowUnsupported": "Esta conexión no admite el tamaño de compactación de Claude.",
+  "error.team.contextCompactionSizesUnsupported":
+    "Esta conexión no admite el tamaño de compactación de este proveedor.",
   "error.team.cacheExpiryCompactionUnsupported": "Esta conexión no admite compactar antes de que caduque la caché.",
   "error.team.mediaApprovalCreditsUnsupported": "Esta conexión no admite el límite de aprobación de créditos.",
   "error.team.mediaApprovalCreditsInvalid": "Introduce un número entero de créditos entre 0 y 100.000.",
@@ -227,4 +229,6 @@ export const messages = {
   "error.team.remoteChatContentUnsupported":
     "Esta conexión no admite el ajuste de contenido remoto. Actualiza OpenBot en el servidor.",
   "error.team.remoteChatContentRequired": "El ajuste de contenido remoto debe estar activado o desactivado.",
+  "error.team.turnRetryUnsupported": "Este servidor no puede reintentar un turno. Actualiza OpenBot en el servidor.",
+  "error.team.retryModelInvalid": "El modelo del reintento no es válido.",
 } as const satisfies PartialTranslation<typeof source>;

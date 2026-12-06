@@ -151,6 +151,8 @@ export const messages = {
   "error.team.claudeUserSetupUnsupported":
     "Deze verbinding ondersteunt de schakelaar voor de Claude Code-instellingen niet.",
   "error.team.claudeCompactWindowUnsupported": "Deze verbinding ondersteunt de compressiegrootte van Claude niet.",
+  "error.team.contextCompactionSizesUnsupported":
+    "Deze verbinding ondersteunt de compressiegrootte voor deze provider niet.",
   "error.team.cacheExpiryCompactionUnsupported":
     "Deze verbinding ondersteunt comprimeren voordat de cache verloopt niet.",
   "error.team.mediaApprovalCreditsUnsupported": "Deze verbinding ondersteunt de creditgoedkeuringsgrens niet.",
@@ -233,4 +235,6 @@ export const messages = {
   "error.team.remoteChatContentUnsupported":
     "Deze verbinding ondersteunt de instelling voor externe inhoud niet. Werk OpenBot op de server bij.",
   "error.team.remoteChatContentRequired": "De instelling voor externe inhoud moet aan of uit staan.",
+  "error.team.turnRetryUnsupported": "Deze server kan een beurt niet opnieuw proberen. Werk OpenBot op de server bij.",
+  "error.team.retryModelInvalid": "Het model voor de nieuwe poging is ongeldig.",
 } as const satisfies PartialTranslation<typeof source>;

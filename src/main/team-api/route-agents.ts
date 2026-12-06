@@ -188,8 +188,9 @@ export async function routeAgents(
     const cursor = url.searchParams.get("cursor") ?? undefined;
     return json(
       200,
-      searchPageWithinFrame(
-        (limit) => agents.searchConversationMessages(query, agentId, cursor, limit, false, hiddenAgentIds),
+      await searchPageWithinFrame(
+        (limit, budget) =>
+          agents.searchConversationMessages(query, agentId, cursor, limit, false, hiddenAgentIds, budget),
         pageLimit(url),
       ),
     );
@@ -422,6 +423,7 @@ const CHAT_ACTIONS = new Set([
   "messages",
   "reactions",
   "interrupt",
+  "retry-turn",
   "failures/acknowledge",
   "queue/edit",
   "queue/cancel",

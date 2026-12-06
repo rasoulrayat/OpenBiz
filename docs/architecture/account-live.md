@@ -163,8 +163,8 @@ With `SESSION_TRUTH_MODE` set to `off`, no sync occurs, and so no push.
 
 A client can get a Signal session ticket over the live socket, so that a reconnect does not need a
 separate `POST /v2/remote/sessions/<id>/ticket` request. The Worker setting `ACCOUNT_LIVE_TICKETS`
-turns it on (`on`). When it is not `on`, the object sends no `features` and ignores ticket requests,
-and clients keep the HTTP route.
+turns it on (`on`). When it is not `on`, the `state` message does not list `tickets`, the object
+ignores ticket requests, and clients keep the HTTP route.
 
 Wire, in `packages/contracts/src/account-live.ts`:
 
@@ -240,6 +240,128 @@ Requests for one connect with a new session (`bun run test:session-start-ticket`
 `.openbot-build/session-start-ticket-e2e/report.json`): 2 with the setting `off` (start and ticket),
 1 with it `on`. Rollback: set `SESSION_START_TICKET` to `off`, or remove it. Clients then use the
 ticket route again. No data changes.
+
+## Server list
+
+A client can get its server list over the live socket, so that it does not send
+`GET /v2/remote/hosts/`. On 2026-12-04 that route was 11.1% of the Worker requests (about 1.7 M a
+day): the browser extension sent 68%, desktop 13%, iOS 12% and Android 5%.
+
+Switch and rollback:
+
+- The Worker setting `ACCOUNT_LIVE_HOSTS` turns it on (`on`). It is on in `env.test` and off in
+  production (not set).
+- To roll back, remove the setting or set it to `off` and deploy. The `state` message then does not
+  list `hosts`, the object ignores server list requests, and each client goes back to the HTTP route
+  at its next list. No data changes.
+
+Wire, in `packages/contracts/src/account-live.ts`:
+
+- The `state` message lists the feature `hosts` when the setting is on.
+- The client sends `{"type":"hosts-request","id","bookmark"}`. `bookmark` is the newest D1 bookmark
+  of the client, or `null`.
+- The object answers `{"type":"hosts","id","body","bookmark"}`. `body` is the same JSON as the HTTP
+  route body (`listHostsWithTransfers`, in `src/server/host-list-route.ts`). The other answer is
+  `{"type":"hosts-error","id","status","code"}`, with the codes of the HTTP route: `unauthorized`
+  (401), `rate_limited` (429), `too_large` (413), `service_unavailable` (503), and each
+  `RemoteControlPlaneError`.
+- A request that does not decode gets no reply. Released clients ignore the new messages.
+
+Limits:
+
+- Each request checks the sign-in in D1 again, so a revoked sign-in gets 401 on its next request.
+  A socket opened with an access token gets 401 after the token expires.
+- One object handles at most 4 server list requests at the same time; more get 429.
+- A reply is at most 1 MB (`ACCOUNT_LIVE_HOSTS_MAX_BYTES`). A larger list gets 413, and the client
+  uses HTTP. The E2E test lists 1500 servers in one message and gets 413 for 4000 servers with long
+  names.
+- The read uses the newer of the object bookmark and the request bookmark, so a list after a change
+  that the client made shows that change. The reply bookmark goes back to the client bookmark store.
+- A request writes no object row (E2E write-budget check). It does not reduce D1 reads.
+
+Clients:
+
+- Desktop, web and mobile ask the socket when it is live and its `state` lists `hosts`. They list
+  at the same times as before; only the transport changes.
+- `requestHosts` in `packages/team-client/src/account-live.ts` waits at most 5 s and sends at most
+  4 requests at the same time. A timeout, a closed socket, a `hosts-error` or a missing feature
+  gives `null`, and `RemoteTeamDirectoryClient` sends the same request to the HTTP route. So an error
+  keeps the HTTP meaning.
+
+Browser extension:
+
+- The extension has no live socket. Its panel connects to a server through an offscreen document,
+  and `background.ts` closes that document when the panel connects and when it is idle
+  (`closeOffscreenIfIdle`). A socket would open again in each cycle, and one WebSocket upgrade costs
+  about as much as one list request. So a socket does not reduce its requests.
+- Instead, the extension keeps the last list that is not empty in `chrome.storage.local`
+  (`openbot.host-list.v1`) for 15 minutes, for the same account. It loads the list again only when
+  the 15 minutes end, after a sign-in, or after a server error that can come from an old list
+  (`identity_changed` or `unavailable`). An offline server (`server_off`) and `update_required` keep
+  the list. Sign-out deletes it.
+- The side panel does not read this copy. Each time it opens or lists again, it loads the list,
+  so a new server shows at once, and it saves the new list for the offscreen document.
+- `scripts/browser-extension-retry-e2e.ts` checks it: the side panel sends 1 list request, 6 send
+  cycles inside the 15 minutes send 0, and 1 after the 15 minutes end.
+
+## Host list copy
+
+On 2026-12-04, at the peak, `GET /v2/remote/hosts/` made about 1,060 requests a minute. Each one
+read the host list in one D1 statement (`hostsWithIncomingTransfers` with the key handovers and the
+incoming owner transfers). The reads use a replica session, but about 40% still went to the primary.
+
+With `HOST_LIST_COPY_MODE` set to `on`, the route asks the `AccountLive` object of the user
+(`hostList(user, bookmark)` in `src/server/host-list-copy.ts`) and does not read D1 itself. The
+object keeps the last list of its user in memory. It reads D1 again only when:
+
+- it has no copy (a new or evicted object),
+- the copy is 45 s old or older (`HOST_LIST_COPY_MAX_AGE_MS`),
+- the request bookmark is newer than the bookmark of the copy, so a list after a change that the
+  client made shows that change,
+- the user ID or the email is different (the email selects the incoming owner transfers).
+
+Each `changed` call with the topic `servers` or `profile` deletes the copy. A read that started
+before the delete does not become the copy. Requests that arrive during a read wait for the same
+read.
+
+Changes that delete the copy:
+
+- The outbox events that already exist: a new host, an invitation, a membership change, an owner
+  transfer (to the recipient, the old owner and the new owner), a host deletion, a plan or license
+  change, and a profile change.
+- With the mode on, each `#hostChanged` of a whole host (not the `access` scope) also adds
+  `account-servers-changed` for each active member. This covers a key handover, a host
+  registration again and a credential revoke. A logo change, a plan change, a license change and a
+  host deletion already notify each active member, so they do not add this notice a second time. An
+  accepted owner transfer notifies the old and the new owner, and with the mode on also each other
+  active member in the same batch: the new auth epoch and the member limit of the new owner are in
+  their list. An invitation
+  accept, a join by company sign-in and a membership change notify only the member whose list
+  changes, so they do not notify each member of the host.
+
+Revoke rule: a removed member must lose the host in 60 s or less. A removal sends a notice, so the
+next list does not show the host. When the notice does not arrive, the copy is too old after 45 s
+and the next list reads D1.
+
+Failures: when the call to the object fails (for example, the binding is not there), the route reads
+D1 as before. When the D1 read in the object fails, the route returns the same error and does not
+read D1 again, so an overload does not double the reads. A `RemoteControlPlaneError` keeps its
+status and code. The object marks a failed reply as `overloaded` when its D1 had an overload that a
+retry did not fix. The route then records the overload in its own isolate, so the 500 answer gets
+`Retry-After`.
+
+The response body does not change. The socket `hosts-request` path and the browser route
+`/api/browser/v2/remote/hosts` do not use the copy yet.
+
+Switch and rollback: `HOST_LIST_COPY_MODE` is `off` in production, in `env.preview` and in
+`env.test`. It needs `ACCOUNT_LIVE_MODE` set to `on`. To roll back, set it to `off` and deploy. No
+data changes.
+
+E2E: `apps/auth-api/scripts/host-list-copy-e2e.ts` (`bun run test:host-list-copy`). With the mode
+off, each list reads D1. With the mode on, the body is the same, and 5 repeated lists make 0 D1
+queries in the Worker and in the object. A new host, a key handover, an owner transfer (new,
+cancelled and accepted) and a member removal each show in the next list. A removal with no notice
+shows in 60 s or less (46 s in the run). The report is in `.openbot-build/host-list-copy-e2e/`.
 
 ## Host presence
 

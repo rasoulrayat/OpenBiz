@@ -154,6 +154,7 @@ export function serverSupportsCapability(
       capability === "agent-notification-levels-v1" ||
       capability === "notification-rules-v1" ||
       capability === "sidebar-pins-v1" ||
+      capability === "sidebar-folder-pins-v1" ||
       capability === "agent-new-chat-v1" ||
       capability === "agent-folders-v1" ||
       capability === "agent-fast-mode-v1" ||
@@ -183,6 +184,7 @@ export function serverSupportsCapability(
       capability === "routine-run-command-v1" ||
       capability === "claude-user-setup-v1" ||
       capability === "claude-compact-window-v1" ||
+      capability === "context-compaction-sizes-v1" ||
       capability === "provider-environment-v1" ||
       capability === "agent-usage-limit-v1" ||
       capability === "hermes-import-v1" ||
@@ -191,7 +193,8 @@ export function serverSupportsCapability(
       capability === "workspace-directory-v1" ||
       capability === "agent-voices-v1" ||
       capability === "host-update-early-access-v1" ||
-      capability === "dashboard-v1") &&
+      capability === "dashboard-v1" ||
+      capability === "provider-accounts-events-v1") &&
     server?.kind === "remote"
   ) {
     return server.compatibility?.capabilities.includes(capability) === true;

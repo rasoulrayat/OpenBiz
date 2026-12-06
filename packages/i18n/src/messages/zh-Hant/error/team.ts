@@ -140,6 +140,7 @@ export const messages = {
   "error.team.promptCacheTtlUnsupported": "目前連線不支援提示快取時間。",
   "error.team.claudeUserSetupUnsupported": "目前連線不支援 Claude Code 配置開關。",
   "error.team.claudeCompactWindowUnsupported": "此連線不支援 Claude 壓縮大小。",
+  "error.team.contextCompactionSizesUnsupported": "此連線不支援此供應商的壓縮大小。",
   "error.team.cacheExpiryCompactionUnsupported": "此連線不支援在快取過期前壓縮。",
   "error.team.mediaApprovalCreditsUnsupported": "此連線不支援點數審批額度。",
   "error.team.mediaApprovalCreditsInvalid": "請輸入 0 到 100,000 之間的整數點數。",
@@ -213,4 +214,6 @@ export const messages = {
   "error.team.mediaApprovalChoiceInvalid": "媒體審批的選擇無效。",
   "error.team.remoteChatContentUnsupported": "此連線不支援遠端內容設定。請更新伺服器上的 OpenBot。",
   "error.team.remoteChatContentRequired": "遠端內容設定必須為開啟或關閉。",
+  "error.team.turnRetryUnsupported": "此伺服器無法重試一輪。請更新伺服器上的 OpenBot。",
+  "error.team.retryModelInvalid": "重試模型無效。",
 } as const satisfies PartialTranslation<typeof source>;

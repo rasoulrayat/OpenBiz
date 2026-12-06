@@ -54,6 +54,8 @@ curl -fsS https://signal2.openbot.run/health/live
 curl -fsS https://signal-us.openbot.run/health/live
 curl -fsS https://signal-au.openbot.run/health/live
 curl -fsS https://signal-sg.openbot.run/health/live
+curl -fsS https://signal-sfo.openbot.run/health/live
+curl -fsS https://signal-jp.openbot.run/health/live
 ```
 
 If `commit` is missing (a build from before this field) or `unknown` (built without
@@ -126,7 +128,7 @@ Signal closed hosts with 1013 for about 5 minutes.
 - When the tag adds a Signal call to the account service, deploy the Worker first and check the
   route (step 2, "Account service"). Signal from before the Worker route uses the old single route.
 - Restart the entry home last: the home whose `/metrics` shows `openbot_remote_signal_entry` with
-  the value 1. The entry can move between homes. Restart the other homes in this order: `signal-sg`, `signal-au`,
+  the value 1. The entry can move between homes. Restart the other homes in this order: `signal-sg`, `signal-au`, `signal-sfo`, `signal-jp`,
   `signal-us`, `signal2`, `signal1`.
 - Before each restart, check the memory of the home: `MemAvailable` in `/proc/meminfo`, and the old
   Nginx workers (`ps -eo pid,lstart,rss,args | grep 'shutting down$'`). On the 6 GB homes, old
@@ -182,7 +184,7 @@ until the restart: a host that connects to this home again gets go-away at once.
 locations to the `openbot_signal_ingress` upstream. Its backup server, `127.0.0.1:8082`, sends the
 request over TLS to another home when the local Signal refuses the connection or does not connect
 in 2 s. A request that the local Signal received is not sent again. Applying this needs developer
-approval. All five homes have it since 2026-12-04: `signal2` sends to `signal1`, and `signal1`,
+approval. All homes have it: `signal2` sends to `signal1`, and `signal1`, `signal-sfo`, `signal-jp`,
 `signal-us`, `signal-au` and `signal-sg` send to `signal2`. On each home:
 
 1. `cp /etc/nginx/conf.d/openbot-remote.conf /etc/nginx/conf.d/openbot-remote.conf.bak-<date>-ingress-backup`.
@@ -276,7 +278,8 @@ same Nginx change there. `https://signal2.openbot.run/health/ready` must succeed
 the tag commit.
 
 Then do the same on the regional machines `signal-us.openbot.run` (`root@23.106.44.143`),
-`signal-au.openbot.run` (`root@23.106.243.56`) and `signal-sg.openbot.run` (`root@172.255.212.149`),
+`signal-au.openbot.run` (`root@23.106.243.56`), `signal-sg.openbot.run` (`root@172.255.212.149`),
+`signal-sfo.openbot.run` (`root@108.62.160.3`) and `signal-jp.openbot.run` (`root@23.81.40.73`),
 see "Regional Signal machines" in the deployment document. Their Release, `runtime` and
 `node_modules` layout is the same as on `signal2`, and
 `remote-api` listens on `127.0.0.1:8081`. Each home in `REMOTE_SIGNAL_HOMES` must run the same commit.
@@ -296,7 +299,8 @@ cold restart, like a deploy today: the single `remote-api` publishes its port th
 slot cannot listen on the same port while it runs. After the move, each deploy of that home is a
 handoff.
 
-Move the homes in the deploy order (`signal-sg`, `signal-au`, `signal-us`, `signal2`, then `signal1`),
+Move the homes in the deploy order (`signal-sg`, `signal-au`, `signal-us`, `signal2`, then `signal1`;
+`signal-sfo` and `signal-jp` started with the slots),
 at most one home per hour, and the entry home last. Before the move:
 
 - Deploy a tag that has the slots to the home, in the single layout, and check it (steps 1 to 5).
@@ -330,22 +334,25 @@ The state volume `openbot-remote_remote-api-state` holds the signed snapshot
 session and host IDs), auth epochs and expiry times. It holds no ticket, token, secret or message,
 and it is not a backup. Do not copy it to another home: a snapshot of another `SIGNAL_ID` is refused.
 
-## 7. Extra workers
+## 7. Workers
 
-A home can have an extra worker: a second Signal process with its own `SIGNAL_ID` and public name,
-profile `extra`, `SIGNAL_ENTRY_ROLE=never`. The account service sees it as one more home. Setup,
-ports and the checks are in [Signal capacity](../../../docs/architecture/signal-capacity.md#extra-workers).
-Each setup step needs the approval of the developer.
+A machine can run workers: more Signal processes, each with its own `SIGNAL_ID` and public name,
+listed in the host env value `SIGNAL_WORKERS` (`id=name,id=name`). Each worker is its own compose
+project `openbot-remote-worker-<id>` with profile `worker` and `SIGNAL_ENTRY_ROLE=never`. The account
+service sees it as one more home. Setup, ports and the checks are in
+[Signal capacity](../../../docs/architecture/signal-capacity.md#workers). Each setup step needs the
+approval of the developer.
 
-In a deploy, an extra worker is one more home. Hand it off after the main worker of the same machine,
-not in the same minute:
+In a deploy, a worker is one more home. Hand off each worker after the main process of the same
+machine, one at a time, not in the same minute:
 
 ```sh
-SIGNAL_HANDOFF_WORKER=extra remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
+SIGNAL_HANDOFF_WORKER=<id> remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
   remote/scripts/signal-handoff.sh
 ```
 
-Read its metrics on health port 9652, or 9653 when `remote-api-extra-green` runs.
+Read the metrics of worker `n` (its position in `SIGNAL_WORKERS`, from 1) on health port
+`9650 + 2n`, or `9651 + 2n` when `remote-api-worker-green` runs.
 
 ## Report
 
