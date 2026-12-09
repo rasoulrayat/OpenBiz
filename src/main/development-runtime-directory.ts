@@ -14,12 +14,12 @@ export function devRuntimeDirectory(
   }
   if (platform === "win32") {
     const localAppData = environment.LOCALAPPDATA?.trim() || win32.join(homeDirectory, "AppData", "Local");
-    return win32.join(localAppData, "OpenBot", "openbot-dev-instances");
+    return win32.join(localAppData, "OpenBiz", "openbiz-dev-instances");
   }
-  if (platform === "darwin") return posix.join(homeDirectory, "Library", "Caches", "OpenBot", "dev");
+  if (platform === "darwin") return posix.join(homeDirectory, "Library", "Caches", "OpenBiz", "dev");
   const runtimeDirectory = environment.XDG_RUNTIME_DIR?.trim();
-  if (runtimeDirectory && posix.isAbsolute(runtimeDirectory)) return posix.join(runtimeDirectory, "openbot-dev");
-  return posix.join(homeDirectory, ".cache", "openbot", "dev");
+  if (runtimeDirectory && posix.isAbsolute(runtimeDirectory)) return posix.join(runtimeDirectory, "openbiz-dev");
+  return posix.join(homeDirectory, ".cache", "openbiz", "dev");
 }
 
 export function developmentRemoteConnectionPath(
