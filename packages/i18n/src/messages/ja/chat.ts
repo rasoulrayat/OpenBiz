@@ -543,13 +543,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "依頼をメッセージ欄に入れました。内容を仕上げてから送信してください。",
   "chat.feedbackSent.keep": "残す",
   "chat.feedbackSent.removing": "削除しています…",
-  "chat.feedbackSent.removeFailed": "OpenBiz は削除できませんでした。接続を確認して、もう一度お試しください。",
-  "chat.feedbackSent.removeSignedOut": "削除するには OpenBiz にサインインしてください。",
+  "chat.feedbackSent.removeFailed": "OpenBot は削除できませんでした。接続を確認して、もう一度お試しください。",
+  "chat.feedbackSent.removeSignedOut": "削除するには OpenBot にサインインしてください。",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz はこのレポートを削除できません。削除機能より前に、または別のアカウントで送信されました。",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz は現在レポートを削除できません。後でもう一度お試しください。",
+    "OpenBot はこのレポートを削除できません。削除機能より前に、または別のアカウントで送信されました。",
+  "chat.feedbackSent.removeUnavailable": "OpenBot は現在レポートを削除できません。後でもう一度お試しください。",
   "chat.feedbackSent.removeLimited": "試行回数が多すぎます。1 分待ってから、もう一度お試しください。",
-  "chat.feedbackSent.removeNotFound": "OpenBiz はチャット内にこのレポートを見つけられません。",
+  "chat.feedbackSent.removeNotFound": "OpenBot はチャット内にこのレポートを見つけられません。",
   "chat.feedbackSent.removeMoved":
     "OpenBot はこのレポートを削除できません。GitHub の別の場所に移動されました。OpenBot チームに削除を依頼してください。",
   "chat.feedbackWithdrawn.title": "レポートを削除しました",

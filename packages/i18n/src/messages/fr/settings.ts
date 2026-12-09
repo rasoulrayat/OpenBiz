@@ -170,9 +170,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} pour {agent}",
   "settings.agentDefaults.loadFailed": "Impossible de lire les agents.",
   "settings.commitCoAuthor.sectionTitle": "Commits Git",
-  "settings.commitCoAuthor.title": "Créditer OpenBiz dans les commits",
+  "settings.commitCoAuthor.title": "Créditer OpenBot dans les commits",
   "settings.commitCoAuthor.description":
-    "Les agents ajoutent OpenBiz comme coauteur de leurs commits. Vous restez l’auteur.",
+    "Les agents ajoutent OpenBot comme coauteur de leurs commits. Vous restez l’auteur.",
   "settings.planStart.title": "Démarrer le travail",
   "settings.planStart.wait": "Quand j’appuie sur Démarrer",
   "settings.planStart.after": "Après {time}",
@@ -409,9 +409,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Ce serveur n’a pas encore d’agents.",
   "settings.analytics.title": "Lier les données analytiques à mon compte",
   "settings.analytics.description":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBiz avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBot avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
   "settings.analytics.webDescription":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBiz avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBot avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
   "settings.tab.general.title": "Général",
   "settings.tab.general.description": "Choisir le fonctionnement des discussions et ce qu’OpenBiz partage.",
   "settings.tab.agents.title": "Agents",
@@ -620,7 +620,7 @@ export const messages = {
   "settings.profile.models.title": "Utilisation des modèles",
   "settings.profile.account.title": "Compte",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Utilisé pour vous connecter à OpenBiz.",
+  "settings.profile.email.description": "Utilisé pour vous connecter à OpenBot.",
   "settings.profile.sessions.title": "Sessions du compte",
   "settings.profile.sessions.description":
     "Les sessions restent connectées jusqu’à ce que vous vous déconnectiez ou que vous les déconnectiez. La déconnexion met aussi fin aux connexions distantes actives de ce compte.",

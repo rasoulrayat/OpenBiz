@@ -138,7 +138,7 @@ export const messages = {
   "vault.near.name": "Cryptowallet",
   "vault.near.open": "Cryptowallet openen",
   "vault.near.connect": "Verbinden",
-  "vault.near.signedOut": "Log in bij OpenBiz om de cryptowallet in te stellen.",
+  "vault.near.signedOut": "Log in bij OpenBot om de cryptowallet in te stellen.",
   "vault.near.paused": "Gepauzeerd",
   "vault.near.failed": "Kan de cryptowallet niet wijzigen.",
   "vault.near.waiting": "Wachten op je handtekening in de browser…",

@@ -161,9 +161,9 @@ export const messages = defineMessages("settings", {
   "settings.agentDefaults.agentLabel": "{setting} for {agent}",
   "settings.agentDefaults.loadFailed": "The agents could not be read.",
   "settings.commitCoAuthor.sectionTitle": "Git commits",
-  "settings.commitCoAuthor.title": "Credit OpenBiz in commits",
+  "settings.commitCoAuthor.title": "Credit OpenBot in commits",
   "settings.commitCoAuthor.description":
-    "Agents add OpenBiz as a co-author to the commits they make. You stay the author.",
+    "Agents add OpenBot as a co-author to the commits they make. You stay the author.",
   "settings.planStart.title": "Start the work",
   "settings.planStart.wait": "When I press Start",
   "settings.planStart.after": "After {time}",
@@ -199,7 +199,7 @@ export const messages = defineMessages("settings", {
   "settings.backgroundProcesses.stopFailed": "The process could not be stopped.",
   "settings.keepRemoteSessions.title": "Fast connection to servers",
   "settings.keepRemoteSessions.description":
-    "Keep the connection to your joined servers between launches. OpenBiz starts about a second faster. When you quit OpenBiz, the OpenBot service does not close the connection.",
+    "Keep the connection to your joined servers between launches. OpenBot starts about a second faster. When you quit OpenBot, the OpenBot service does not close the connection.",
   "settings.permissions.title": "Permissions",
   "settings.notifications.whatYouHear": "What you hear about",
   "settings.notifications.allDevices": "All my devices",
@@ -393,9 +393,9 @@ export const messages = defineMessages("settings", {
   "settings.agentDock.agents.empty": "This server has no agents yet.",
   "settings.analytics.title": "Link analytics to my account",
   "settings.analytics.description":
-    "On: usage and reliability metadata goes to OpenBiz’s self-hosted analytics with your account ID and email, with the websites that you and your agents visit, tool use and a daily summary of your setup. Off: only basic usage, such as turns and token counts, goes with a random install ID. Chats, files and prompts are never sent.",
+    "On: usage and reliability metadata goes to OpenBot’s self-hosted analytics with your account ID and email, with the websites that you and your agents visit, tool use and a daily summary of your setup. Off: only basic usage, such as turns and token counts, goes with a random install ID. Chats, files and prompts are never sent.",
   "settings.analytics.webDescription":
-    "On: usage and reliability metadata goes to OpenBiz’s self-hosted analytics with your account ID and email. Off: the same metadata goes with a random install ID only. Chats, files and prompts are never sent. This setting applies to this browser.",
+    "On: usage and reliability metadata goes to OpenBot’s self-hosted analytics with your account ID and email. Off: the same metadata goes with a random install ID only. Chats, files and prompts are never sent. This setting applies to this browser.",
   "settings.tab.general.title": "General",
   "settings.tab.general.description": "Choose how chats work and what OpenBiz shares.",
   "settings.tab.agents.title": "Agents",
@@ -596,7 +596,7 @@ export const messages = defineMessages("settings", {
   "settings.profile.models.title": "Model usage",
   "settings.profile.account.title": "Account",
   "settings.profile.email.title": "Email",
-  "settings.profile.email.description": "Used to sign in to OpenBiz.",
+  "settings.profile.email.description": "Used to sign in to OpenBot.",
   "settings.profile.sessions.title": "Account sessions",
   "settings.profile.sessions.description":
     "Sessions stay signed in until you log out or disconnect them. Disconnecting also ends this account's active remote connections.",

@@ -154,8 +154,8 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{agent}的{setting}",
   "settings.agentDefaults.loadFailed": "无法读取助手。",
   "settings.commitCoAuthor.sectionTitle": "Git 提交",
-  "settings.commitCoAuthor.title": "在提交中署名 OpenBiz",
-  "settings.commitCoAuthor.description": "助手会把 OpenBiz 添加为其提交的共同作者。作者仍然是你。",
+  "settings.commitCoAuthor.title": "在提交中署名 OpenBot",
+  "settings.commitCoAuthor.description": "助手会把 OpenBot 添加为其提交的共同作者。作者仍然是你。",
   "settings.planStart.title": "开始工作",
   "settings.planStart.wait": "我点按“开始”时",
   "settings.planStart.after": "{time}后",
@@ -378,9 +378,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "这台服务器还没有智能体。",
   "settings.analytics.title": "将分析数据关联到我的账号",
   "settings.analytics.description":
-    "开启：使用情况和可靠性元数据连同你的账号 ID 和邮箱发送到 OpenBiz 自托管的分析服务，包括你和你的助手访问的网站、工具使用情况和每日设置摘要。关闭：仅随一个随机安装 ID 发送基本使用情况，例如轮次和 token 数量。绝不发送聊天、文件和提示词。",
+    "开启：使用情况和可靠性元数据连同你的账号 ID 和邮箱发送到 OpenBot 自托管的分析服务，包括你和你的助手访问的网站、工具使用情况和每日设置摘要。关闭：仅随一个随机安装 ID 发送基本使用情况，例如轮次和 token 数量。绝不发送聊天、文件和提示词。",
   "settings.analytics.webDescription":
-    "开启：使用情况和可靠性元数据连同你的账号 ID 和邮箱发送到 OpenBiz 自托管的分析服务。关闭：相同的元数据仅随一个随机安装 ID 发送。绝不发送聊天、文件和提示词。该设置仅对该浏览器生效。",
+    "开启：使用情况和可靠性元数据连同你的账号 ID 和邮箱发送到 OpenBot 自托管的分析服务。关闭：相同的元数据仅随一个随机安装 ID 发送。绝不发送聊天、文件和提示词。该设置仅对该浏览器生效。",
   "settings.tab.general.title": "通用",
   "settings.tab.general.description": "选择聊天的工作方式以及 OpenBiz 共享的内容。",
   "settings.tab.agents.title": "助手",
@@ -567,7 +567,7 @@ export const messages = {
   "settings.profile.models.title": "模型用量",
   "settings.profile.account.title": "账号",
   "settings.profile.email.title": "邮箱",
-  "settings.profile.email.description": "用于登录 OpenBiz。",
+  "settings.profile.email.description": "用于登录 OpenBot。",
   "settings.profile.sessions.title": "账号会话",
   "settings.profile.sessions.description":
     "会话会一直保持登录，直到你退出或断开它们。断开连接也会终止该账号当前的远程连接。",

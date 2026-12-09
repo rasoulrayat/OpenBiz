@@ -165,8 +165,8 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting}: {agent}",
   "settings.agentDefaults.loadFailed": "Не удалось загрузить агентов.",
   "settings.commitCoAuthor.sectionTitle": "Коммиты Git",
-  "settings.commitCoAuthor.title": "Указывать OpenBiz в коммитах",
-  "settings.commitCoAuthor.description": "Агенты добавляют OpenBiz соавтором своих коммитов. Автором остаётесь вы.",
+  "settings.commitCoAuthor.title": "Указывать OpenBot в коммитах",
+  "settings.commitCoAuthor.description": "Агенты добавляют OpenBot соавтором своих коммитов. Автором остаётесь вы.",
   "settings.planStart.title": "Начало работы",
   "settings.planStart.wait": "Когда я нажму «Начать»",
   "settings.planStart.after": "Через {time}",
@@ -402,9 +402,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "На этом сервере пока нет агентов.",
   "settings.analytics.title": "Связывать аналитику с моим аккаунтом",
   "settings.analytics.description":
-    "Вкл.: метаданные об использовании и надёжности отправляются в собственную аналитику OpenBiz вместе с ID аккаунта и почтой, а также сайты, которые посещаете вы и ваши агенты, использование инструментов и ежедневная сводка настройки. Выкл.: отправляется только базовое использование, например ходы и число токенов, со случайным ID установки. Чаты, файлы и промпты никогда не отправляются.",
+    "Вкл.: метаданные об использовании и надёжности отправляются в собственную аналитику OpenBot вместе с ID аккаунта и почтой, а также сайты, которые посещаете вы и ваши агенты, использование инструментов и ежедневная сводка настройки. Выкл.: отправляется только базовое использование, например ходы и число токенов, со случайным ID установки. Чаты, файлы и промпты никогда не отправляются.",
   "settings.analytics.webDescription":
-    "Вкл.: метаданные об использовании и надёжности отправляются в собственную аналитику OpenBiz вместе с ID аккаунта и почтой. Выкл.: те же метаданные отправляются только со случайным ID установки. Чаты, файлы и промпты никогда не отправляются. Настройка действует для этого браузера.",
+    "Вкл.: метаданные об использовании и надёжности отправляются в собственную аналитику OpenBot вместе с ID аккаунта и почтой. Выкл.: те же метаданные отправляются только со случайным ID установки. Чаты, файлы и промпты никогда не отправляются. Настройка действует для этого браузера.",
   "settings.tab.general.title": "Основные",
   "settings.tab.general.description": "Как работают чаты и чем делится OpenBiz.",
   "settings.tab.agents.title": "Агенты",
@@ -618,7 +618,7 @@ export const messages = {
   "settings.profile.models.title": "Использование моделей",
   "settings.profile.account.title": "Аккаунт",
   "settings.profile.email.title": "Почта",
-  "settings.profile.email.description": "Используется для входа в OpenBiz.",
+  "settings.profile.email.description": "Используется для входа в OpenBot.",
   "settings.profile.sessions.title": "Сеансы аккаунта",
   "settings.profile.sessions.description":
     "Сеансы остаются активными, пока вы не выйдете или не отключите их. Отключение также завершает активные удалённые подключения этого аккаунта.",

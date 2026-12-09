@@ -163,9 +163,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{agent}의 {setting}",
   "settings.agentDefaults.loadFailed": "에이전트를 읽을 수 없어요.",
   "settings.commitCoAuthor.sectionTitle": "Git 커밋",
-  "settings.commitCoAuthor.title": "커밋에 OpenBiz 표시",
+  "settings.commitCoAuthor.title": "커밋에 OpenBot 표시",
   "settings.commitCoAuthor.description":
-    "에이전트가 만든 커밋에 OpenBiz을 공동 작성자로 추가해요. 커밋 작성자는 바뀌지 않아요.",
+    "에이전트가 만든 커밋에 OpenBot을 공동 작성자로 추가해요. 커밋 작성자는 바뀌지 않아요.",
   "settings.planStart.title": "작업 시작",
   "settings.planStart.wait": "시작을 누를 때",
   "settings.planStart.after": "{time} 후",
@@ -394,9 +394,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "이 서버에는 아직 에이전트가 없습니다.",
   "settings.analytics.title": "분석 데이터를 내 계정에 연결",
   "settings.analytics.description":
-    "켜짐: 사용 및 안정성 메타데이터를 계정 ID 및 이메일과 함께 OpenBiz의 자체 호스팅 분석 서비스로 보내요. 나와 에이전트가 방문한 웹사이트, 도구 사용 현황, 하루 단위 설정 요약도 함께 보내요. 꺼짐: 턴 수와 토큰 수 같은 기본 사용 현황만 임의의 설치 ID와 함께 보내요. 채팅, 파일, 프롬프트는 절대 보내지 않아요.",
+    "켜짐: 사용 및 안정성 메타데이터를 계정 ID 및 이메일과 함께 OpenBot의 자체 호스팅 분석 서비스로 보내요. 나와 에이전트가 방문한 웹사이트, 도구 사용 현황, 하루 단위 설정 요약도 함께 보내요. 꺼짐: 턴 수와 토큰 수 같은 기본 사용 현황만 임의의 설치 ID와 함께 보내요. 채팅, 파일, 프롬프트는 절대 보내지 않아요.",
   "settings.analytics.webDescription":
-    "켜짐: 사용 및 안정성 메타데이터를 계정 ID 및 이메일과 함께 OpenBiz의 자체 호스팅 분석 서비스로 보내요. 꺼짐: 같은 메타데이터를 임의의 설치 ID만 함께 보내요. 채팅, 파일, 프롬프트는 절대 보내지 않아요. 이 설정은 이 브라우저에 적용돼요.",
+    "켜짐: 사용 및 안정성 메타데이터를 계정 ID 및 이메일과 함께 OpenBot의 자체 호스팅 분석 서비스로 보내요. 꺼짐: 같은 메타데이터를 임의의 설치 ID만 함께 보내요. 채팅, 파일, 프롬프트는 절대 보내지 않아요. 이 설정은 이 브라우저에 적용돼요.",
   "settings.tab.general.title": "일반",
   "settings.tab.general.description": "채팅 동작과 OpenBiz이 공유하는 내용을 설정해요.",
   "settings.tab.agents.title": "에이전트",
@@ -593,7 +593,7 @@ export const messages = {
   "settings.profile.models.title": "모델 사용량",
   "settings.profile.account.title": "계정",
   "settings.profile.email.title": "이메일",
-  "settings.profile.email.description": "OpenBiz에 로그인할 때 사용해요.",
+  "settings.profile.email.description": "OpenBot에 로그인할 때 사용해요.",
   "settings.profile.sessions.title": "계정 세션",
   "settings.profile.sessions.description":
     "세션은 로그아웃하거나 연결을 해제할 때까지 로그인 상태로 유지돼요. 연결을 해제하면 이 계정의 활성 원격 연결도 종료돼요.",

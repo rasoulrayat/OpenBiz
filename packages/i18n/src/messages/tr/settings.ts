@@ -165,9 +165,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting}: {agent}",
   "settings.agentDefaults.loadFailed": "Ajanlar okunamadı.",
   "settings.commitCoAuthor.sectionTitle": "Git commit'leri",
-  "settings.commitCoAuthor.title": "Commit'lerde OpenBiz'u belirt",
+  "settings.commitCoAuthor.title": "Commit'lerde OpenBot'u belirt",
   "settings.commitCoAuthor.description":
-    "Ajanlar yaptıkları commit'lere OpenBiz'u ortak yazar olarak ekler. Yazar siz kalırsınız.",
+    "Ajanlar yaptıkları commit'lere OpenBot'u ortak yazar olarak ekler. Yazar siz kalırsınız.",
   "settings.planStart.title": "İşi başlat",
   "settings.planStart.wait": "Başlat'a bastığımda",
   "settings.planStart.after": "{time} sonra",
@@ -397,9 +397,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Bu sunucuda henüz ajan yok.",
   "settings.analytics.title": "Analizleri hesabıma bağla",
   "settings.analytics.description":
-    "Açık: kullanım ve güvenilirlik meta verileri, sizin ve ajanlarınızın ziyaret ettiği web siteleri, araç kullanımı ve günlük kurulum özetiyle birlikte hesap kimliğiniz ve e-postanızla OpenBiz'un kendi barındırdığı analizlerine gönderilir. Kapalı: yalnızca turlar ve token sayıları gibi temel kullanım, rastgele bir kurulum kimliğiyle gönderilir. Sohbetler, dosyalar ve istemler asla gönderilmez.",
+    "Açık: kullanım ve güvenilirlik meta verileri, sizin ve ajanlarınızın ziyaret ettiği web siteleri, araç kullanımı ve günlük kurulum özetiyle birlikte hesap kimliğiniz ve e-postanızla OpenBot'un kendi barındırdığı analizlerine gönderilir. Kapalı: yalnızca turlar ve token sayıları gibi temel kullanım, rastgele bir kurulum kimliğiyle gönderilir. Sohbetler, dosyalar ve istemler asla gönderilmez.",
   "settings.analytics.webDescription":
-    "Açık: kullanım ve güvenilirlik meta verileri hesap kimliğiniz ve e-postanızla birlikte OpenBiz'un kendi barındırdığı analizlerine gönderilir. Kapalı: aynı meta veriler yalnızca rastgele bir kurulum kimliğiyle gönderilir. Sohbetler, dosyalar ve istemler asla gönderilmez. Bu ayar bu tarayıcı için geçerlidir.",
+    "Açık: kullanım ve güvenilirlik meta verileri hesap kimliğiniz ve e-postanızla birlikte OpenBot'un kendi barındırdığı analizlerine gönderilir. Kapalı: aynı meta veriler yalnızca rastgele bir kurulum kimliğiyle gönderilir. Sohbetler, dosyalar ve istemler asla gönderilmez. Bu ayar bu tarayıcı için geçerlidir.",
   "settings.tab.general.title": "Genel",
   "settings.tab.general.description": "Sohbetlerin nasıl çalışacağını ve OpenBiz'un neyi paylaşacağını seçin.",
   "settings.tab.agents.title": "Ajanlar",
@@ -602,7 +602,7 @@ export const messages = {
   "settings.profile.models.title": "Model kullanımı",
   "settings.profile.account.title": "Hesap",
   "settings.profile.email.title": "E-posta",
-  "settings.profile.email.description": "OpenBiz'ta oturum açmak için kullanılır.",
+  "settings.profile.email.description": "OpenBot'ta oturum açmak için kullanılır.",
   "settings.profile.sessions.title": "Hesap oturumları",
   "settings.profile.sessions.description":
     "Oturumlar siz oturumu kapatana veya bağlantılarını kesene kadar açık kalır. Bağlantıyı kesmek bu hesabın etkin uzak bağlantılarını da sonlandırır.",

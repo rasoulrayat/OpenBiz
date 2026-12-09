@@ -53,12 +53,23 @@ export const OWNED_AGENT_PROFILE_EDIT_TOOLS: readonly ToolPattern[] = [
   { namespace: "openbot", tool: "create_agent" },
   { namespace: "openbot", tool: "delete_agent" },
   { namespace: "openbot", tool: "set_backdrop" },
+  { namespace: "openbot", tool: "channel_set_instructions" },
+  { namespace: "openbot", tool: "channel_*_routine" },
+  { namespace: "openbot", tool: "channel_remove_member" },
+  { namespace: "openbot", tool: "channel_transfer" },
+  { namespace: "openbot", tool: "assign_agent_section" },
+  { namespace: "openbot", tool: "set_memory_inclusion" },
+  { namespace: "openbot", tool: "set_environment" },
+  { namespace: "openbot", tool: "save_vault_item" },
+  { namespace: "openbot_browser", tool: "save_vault_item" },
   { namespace: "*", tool: "edit_agent_*" },
 ];
 
 export const OWNED_AGENT_OUTBOUND_SEND_TOOLS: readonly ToolPattern[] = [
   { namespace: "openbot_browser", tool: "*" },
   { namespace: "openbot", tool: "messaging_post" },
+  { namespace: "openbot", tool: "send_to_channel" },
+  { namespace: "openbot", tool: "channel_reply" },
   { namespace: "openbot", tool: "send_gmail_draft" },
   { namespace: "openbot", tool: "publish_site" },
   { namespace: "openbot", tool: "replace_site" },
@@ -103,6 +114,7 @@ export const OWNED_AGENT_RAW_DATA_TOOLS: readonly ToolPattern[] = [
 export const OWNED_AGENT_DESTRUCTIVE_TOOLS: readonly ToolPattern[] = [
   { namespace: "*", tool: "delete_*" },
   { namespace: "*", tool: "*_delete" },
+  { namespace: "*", tool: "*_delete_*" },
   { namespace: "*", tool: "drop_*" },
   { namespace: "*", tool: "purge_*" },
 ];

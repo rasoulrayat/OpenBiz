@@ -165,9 +165,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting}: {agent}",
   "settings.agentDefaults.loadFailed": "Nie udało się odczytać agentów.",
   "settings.commitCoAuthor.sectionTitle": "Commity Git",
-  "settings.commitCoAuthor.title": "Wymieniaj OpenBiz w commitach",
+  "settings.commitCoAuthor.title": "Wymieniaj OpenBot w commitach",
   "settings.commitCoAuthor.description":
-    "Agenci dodają OpenBiz jako współautora swoich commitów. Ty pozostajesz autorem.",
+    "Agenci dodają OpenBot jako współautora swoich commitów. Ty pozostajesz autorem.",
   "settings.planStart.title": "Rozpoczęcie pracy",
   "settings.planStart.wait": "Gdy nacisnę Start",
   "settings.planStart.after": "Po {time}",
@@ -403,9 +403,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Ten serwer nie ma jeszcze agentów.",
   "settings.analytics.title": "Łącz analitykę z moim kontem",
   "settings.analytics.description":
-    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBiz wraz z ID konta i adresem e-mail, a także strony odwiedzane przez Ciebie i Twoich agentów, użycie narzędzi i dzienne podsumowanie konfiguracji. Wyłączone: trafia tylko podstawowe użycie, takie jak tury i liczba tokenów, z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane.",
+    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBot wraz z ID konta i adresem e-mail, a także strony odwiedzane przez Ciebie i Twoich agentów, użycie narzędzi i dzienne podsumowanie konfiguracji. Wyłączone: trafia tylko podstawowe użycie, takie jak tury i liczba tokenów, z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane.",
   "settings.analytics.webDescription":
-    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBiz wraz z ID konta i adresem e-mail. Wyłączone: te same metadane trafiają tylko z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane. To ustawienie dotyczy tej przeglądarki.",
+    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBot wraz z ID konta i adresem e-mail. Wyłączone: te same metadane trafiają tylko z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane. To ustawienie dotyczy tej przeglądarki.",
   "settings.tab.general.title": "Ogólne",
   "settings.tab.general.description": "Określ, jak działają czaty i co udostępnia OpenBiz.",
   "settings.tab.agents.title": "Agenci",
@@ -620,7 +620,7 @@ export const messages = {
   "settings.profile.models.title": "Użycie modeli",
   "settings.profile.account.title": "Konto",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Służy do logowania w OpenBiz.",
+  "settings.profile.email.description": "Służy do logowania w OpenBot.",
   "settings.profile.sessions.title": "Sesje konta",
   "settings.profile.sessions.description":
     "Sesje pozostają zalogowane, dopóki się nie wylogujesz lub ich nie odłączysz. Odłączenie kończy też aktywne zdalne połączenia tego konta.",

@@ -162,7 +162,7 @@ export const messages = {
   "vault.near.name": "Carteira cripto",
   "vault.near.open": "Abrir carteira cripto",
   "vault.near.connect": "Conectar",
-  "vault.near.signedOut": "Entre no OpenBiz para configurar a carteira cripto.",
+  "vault.near.signedOut": "Entre no OpenBot para configurar a carteira cripto.",
   "vault.near.paused": "Pausado",
   "vault.near.failed": "Não foi possível alterar a carteira cripto.",
   "vault.near.waiting": "Aguardando sua assinatura no navegador…",

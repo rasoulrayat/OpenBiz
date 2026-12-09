@@ -140,7 +140,7 @@ export const messages = {
   "import.hermes.reason.unsafeFile": "มีไฟล์ลับ คีย์ส่วนตัว หรือไฟล์บีบอัด OpenBiz ไม่คัดลอกไฟล์เหล่านี้",
   "import.hermes.reason.invalidSkill": "SKILL.md ไม่มีชื่อและคำอธิบายที่ถูกต้อง",
   "import.hermes.reason.duplicateSkill": "มีสกิลอื่นในโปรไฟล์นี้ที่ใช้ชื่อเดียวกัน",
-  "import.hermes.reason.builtIn": "สกิลเหล่านี้มากับ Hermes ส่วน OpenBiz มีสกิลของตัวเอง",
+  "import.hermes.reason.builtIn": "สกิลเหล่านี้มากับ Hermes ส่วน OpenBot มีสกิลของตัวเอง",
   "import.hermes.reason.mcpOff": "เพิ่มไว้โดยปิดอยู่ ตรวจสอบแล้วเปิดใช้ใน มาร์เก็ตเพลส > แอป",
   "import.hermes.reason.mcpNameTaken": "มีเซิร์ฟเวอร์ชื่อนี้อยู่แล้ว",
   "import.hermes.reason.routineSchedule": "OpenBiz เรียกใช้ตามกำหนดเวลานี้ไม่ได้ หรือเวลานั้นผ่านไปแล้ว",

@@ -161,9 +161,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} لـ {agent}",
   "settings.agentDefaults.loadFailed": "تعذّرت قراءة الوكلاء.",
   "settings.commitCoAuthor.sectionTitle": "إيداعات Git",
-  "settings.commitCoAuthor.title": "ذكر OpenBiz في الإيداعات",
+  "settings.commitCoAuthor.title": "ذكر OpenBot في الإيداعات",
   "settings.commitCoAuthor.description":
-    "يضيف الوكلاء OpenBiz كمؤلف مشارك في الإيداعات التي يُنشئونها. وتبقى أنت المؤلف.",
+    "يضيف الوكلاء OpenBot كمؤلف مشارك في الإيداعات التي يُنشئونها. وتبقى أنت المؤلف.",
   "settings.planStart.title": "بدء العمل",
   "settings.planStart.wait": "عند الضغط على «بدء»",
   "settings.planStart.after": "بعد {time}",
@@ -398,9 +398,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "لا يوجد وكلاء على هذا الخادم بعد.",
   "settings.analytics.title": "ربط التحليلات بحسابي",
   "settings.analytics.description":
-    "مفعّل: تُرسل بيانات الاستخدام والموثوقية الوصفية إلى تحليلات OpenBiz المستضافة ذاتيًا مع معرّف حسابك وبريدك الإلكتروني، ومع المواقع التي تزورها أنت ووكلاؤك، واستخدام الأدوات وملخص يومي لإعدادك. متوقف: يُرسل الاستخدام الأساسي فقط، مثل الأدوار وأعداد الرموز، مع معرّف تثبيت عشوائي. لا تُرسل الدردشات والملفات والموجّهات أبدًا.",
+    "مفعّل: تُرسل بيانات الاستخدام والموثوقية الوصفية إلى تحليلات OpenBot المستضافة ذاتيًا مع معرّف حسابك وبريدك الإلكتروني، ومع المواقع التي تزورها أنت ووكلاؤك، واستخدام الأدوات وملخص يومي لإعدادك. متوقف: يُرسل الاستخدام الأساسي فقط، مثل الأدوار وأعداد الرموز، مع معرّف تثبيت عشوائي. لا تُرسل الدردشات والملفات والموجّهات أبدًا.",
   "settings.analytics.webDescription":
-    "مفعّل: تُرسل بيانات الاستخدام والموثوقية الوصفية إلى تحليلات OpenBiz المستضافة ذاتيًا مع معرّف حسابك وبريدك الإلكتروني. متوقف: تُرسل البيانات الوصفية نفسها مع معرّف تثبيت عشوائي فقط. لا تُرسل الدردشات والملفات والموجّهات أبدًا. ينطبق هذا الإعداد على هذا المتصفح.",
+    "مفعّل: تُرسل بيانات الاستخدام والموثوقية الوصفية إلى تحليلات OpenBot المستضافة ذاتيًا مع معرّف حسابك وبريدك الإلكتروني. متوقف: تُرسل البيانات الوصفية نفسها مع معرّف تثبيت عشوائي فقط. لا تُرسل الدردشات والملفات والموجّهات أبدًا. ينطبق هذا الإعداد على هذا المتصفح.",
   "settings.tab.general.title": "عام",
   "settings.tab.general.description": "اختر كيف تعمل المحادثات وما يشاركه OpenBiz.",
   "settings.tab.agents.title": "الوكلاء",
@@ -617,7 +617,7 @@ export const messages = {
   "settings.profile.models.title": "استخدام النماذج",
   "settings.profile.account.title": "الحساب",
   "settings.profile.email.title": "البريد الإلكتروني",
-  "settings.profile.email.description": "يُستخدم لتسجيل الدخول إلى OpenBiz.",
+  "settings.profile.email.description": "يُستخدم لتسجيل الدخول إلى OpenBot.",
   "settings.profile.sessions.title": "جلسات الحساب",
   "settings.profile.sessions.description":
     "تبقى الجلسات مسجّلة الدخول حتى تسجّل الخروج أو تقطع اتصالها. يُنهي قطع الاتصال أيضًا الاتصالات البعيدة النشطة لهذا الحساب.",

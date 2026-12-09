@@ -658,13 +658,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "Prośba jest w polu wiadomości. Uzupełnij ją, a potem wyślij.",
   "chat.feedbackSent.keep": "Zostaw",
   "chat.feedbackSent.removing": "Usuwanie…",
-  "chat.feedbackSent.removeFailed": "OpenBiz nie mógł go usunąć. Sprawdź połączenie i spróbuj ponownie.",
-  "chat.feedbackSent.removeSignedOut": "Zaloguj się do OpenBiz, aby je usunąć.",
+  "chat.feedbackSent.removeFailed": "OpenBot nie mógł go usunąć. Sprawdź połączenie i spróbuj ponownie.",
+  "chat.feedbackSent.removeSignedOut": "Zaloguj się do OpenBot, aby je usunąć.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz nie może usunąć tego zgłoszenia. Wysłano je, zanim można było usuwać zgłoszenia, albo z innego konta.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz nie może teraz usuwać zgłoszeń. Spróbuj później.",
+    "OpenBot nie może usunąć tego zgłoszenia. Wysłano je, zanim można było usuwać zgłoszenia, albo z innego konta.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot nie może teraz usuwać zgłoszeń. Spróbuj później.",
   "chat.feedbackSent.removeLimited": "Za dużo prób. Poczekaj minutę i spróbuj ponownie.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz nie może znaleźć tego zgłoszenia w czacie.",
+  "chat.feedbackSent.removeNotFound": "OpenBot nie może znaleźć tego zgłoszenia w czacie.",
   "chat.feedbackSent.removeMoved":
     "OpenBot nie może usunąć tego zgłoszenia. Zostało przeniesione w inne miejsce na GitHubie. Poproś zespół OpenBot o jego usunięcie.",
   "chat.feedbackWithdrawn.title": "Zgłoszenie usunięte",

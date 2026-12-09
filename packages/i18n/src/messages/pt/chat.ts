@@ -558,13 +558,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "O pedido está na sua caixa de mensagem. Complete-o e depois envie.",
   "chat.feedbackSent.keep": "Manter",
   "chat.feedbackSent.removing": "Removendo…",
-  "chat.feedbackSent.removeFailed": "O OpenBiz não conseguiu removê-lo. Verifique sua conexão e tente novamente.",
-  "chat.feedbackSent.removeSignedOut": "Entre no OpenBiz para removê-lo.",
+  "chat.feedbackSent.removeFailed": "O OpenBot não conseguiu removê-lo. Verifique sua conexão e tente novamente.",
+  "chat.feedbackSent.removeSignedOut": "Entre no OpenBot para removê-lo.",
   "chat.feedbackSent.removeNotYours":
-    "O OpenBiz não pode remover este relato. Ele foi enviado antes de ser possível remover relatos, ou com outra conta.",
-  "chat.feedbackSent.removeUnavailable": "O OpenBiz não pode remover relatos agora. Tente novamente mais tarde.",
+    "O OpenBot não pode remover este relato. Ele foi enviado antes de ser possível remover relatos, ou com outra conta.",
+  "chat.feedbackSent.removeUnavailable": "O OpenBot não pode remover relatos agora. Tente novamente mais tarde.",
   "chat.feedbackSent.removeLimited": "Tentativas demais. Aguarde um minuto e tente novamente.",
-  "chat.feedbackSent.removeNotFound": "O OpenBiz não encontra este relato no chat.",
+  "chat.feedbackSent.removeNotFound": "O OpenBot não encontra este relato no chat.",
   "chat.feedbackSent.removeMoved":
     "O OpenBot não pode remover este relato. Ele foi movido para outro lugar no GitHub. Peça à equipe do OpenBot para removê-lo.",
   "chat.feedbackWithdrawn.title": "Relato removido",

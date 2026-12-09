@@ -155,8 +155,8 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{agent}的{setting}",
   "settings.agentDefaults.loadFailed": "無法讀取助手。",
   "settings.commitCoAuthor.sectionTitle": "Git 提交",
-  "settings.commitCoAuthor.title": "在提交中署名 OpenBiz",
-  "settings.commitCoAuthor.description": "助手會把 OpenBiz 新增為其提交的共同作者。作者仍然是你。",
+  "settings.commitCoAuthor.title": "在提交中署名 OpenBot",
+  "settings.commitCoAuthor.description": "助手會把 OpenBot 新增為其提交的共同作者。作者仍然是你。",
   "settings.planStart.title": "開始工作",
   "settings.planStart.wait": "我點按「開始」時",
   "settings.planStart.after": "{time}後",
@@ -379,9 +379,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "這台伺服器還沒有智慧體。",
   "settings.analytics.title": "將分析資料關聯到我的帳號",
   "settings.analytics.description":
-    "開啟：使用情況和可靠性後設資料連同你的帳號 ID 和電子郵件傳送到 OpenBiz 自託管的分析服務，包括你和你的助手訪問的網站、工具使用情況和每日設定摘要。關閉：僅隨一個隨機安裝 ID 傳送基本使用情況，例如輪次和 token 數量。絕不傳送聊天、檔案和提示詞。",
+    "開啟：使用情況和可靠性後設資料連同你的帳號 ID 和電子郵件傳送到 OpenBot 自託管的分析服務，包括你和你的助手訪問的網站、工具使用情況和每日設定摘要。關閉：僅隨一個隨機安裝 ID 傳送基本使用情況，例如輪次和 token 數量。絕不傳送聊天、檔案和提示詞。",
   "settings.analytics.webDescription":
-    "開啟：使用情況和可靠性後設資料連同你的帳號 ID 和電子郵件傳送到 OpenBiz 自託管的分析服務。關閉：相同的後設資料僅隨一個隨機安裝 ID 傳送。絕不傳送聊天、檔案和提示詞。該設定僅對該瀏覽器生效。",
+    "開啟：使用情況和可靠性後設資料連同你的帳號 ID 和電子郵件傳送到 OpenBot 自託管的分析服務。關閉：相同的後設資料僅隨一個隨機安裝 ID 傳送。絕不傳送聊天、檔案和提示詞。該設定僅對該瀏覽器生效。",
   "settings.tab.general.title": "通用",
   "settings.tab.general.description": "選擇聊天的工作方式以及 OpenBiz 共享的內容。",
   "settings.tab.agents.title": "助手",
@@ -568,7 +568,7 @@ export const messages = {
   "settings.profile.models.title": "模型用量",
   "settings.profile.account.title": "帳號",
   "settings.profile.email.title": "電子郵件",
-  "settings.profile.email.description": "用於登入 OpenBiz。",
+  "settings.profile.email.description": "用於登入 OpenBot。",
   "settings.profile.sessions.title": "帳號會話",
   "settings.profile.sessions.description":
     "會話會一直保持登入，直到你登出或斷開它們。斷開連線也會終止該帳號目前的遠端連線。",

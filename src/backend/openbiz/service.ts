@@ -37,7 +37,7 @@ export interface OpenBizService extends OpenBizRuntime {
   readonly gate: ToolGate;
   readonly now: () => Date;
   decideToolCallWithEvidence(call: OpenBizToolCall): ToolGateVerdict;
-  turnHold(agentId: string, senderMemberId: string | null): OpenBizHold | null;
+  turnHold(agentId: string, senderMemberId: string | null, senderAgentId?: string | null): OpenBizHold | null;
   close(): void;
 }
 
@@ -66,7 +66,11 @@ export function createOpenBizRuntime(options: OpenBizRuntimeOptions): OpenBizSer
     audit.append({ actorKind: "system", agentId, memberId, action, target: agentId, decision: "deny", detail });
   };
 
-  const resolveHold = (agentId: string, senderMemberId: string | null): OpenBizHold | null => {
+  const resolveHold = (
+    agentId: string,
+    senderMemberId: string | null,
+    senderAgentId: string | null = null,
+  ): OpenBizHold | null => {
     const stop = policy.stopFor(agentId, senderMemberId);
     if (stop !== null) {
       auditRepeatedDenial(agentId, senderMemberId, "turn.hold", OPENBIZ_HOLD_STOPPED, {
@@ -83,6 +87,17 @@ export function createOpenBizRuntime(options: OpenBizRuntimeOptions): OpenBizSer
         auditRepeatedDenial(agentId, senderMemberId, "turn.hold", OPENBIZ_HOLD_NO_ACCESS, {
           hold: OPENBIZ_HOLD_NO_ACCESS,
           knownMember: sender !== null,
+        });
+        return OPENBIZ_HOLD_NO_ACCESS;
+      }
+    }
+    if (senderAgentId !== null && senderAgentId !== agentId && policy.ownerOf(agentId) !== null) {
+      const senderOwnerId = policy.ownerOf(senderAgentId);
+      const senderOwner = senderOwnerId === null ? null : policy.member(senderOwnerId);
+      if (senderOwner === null || !policy.mayMemberUseAgent(senderOwner, agentId).allow) {
+        auditRepeatedDenial(agentId, senderOwnerId, "turn.hold", OPENBIZ_HOLD_NO_ACCESS, {
+          hold: OPENBIZ_HOLD_NO_ACCESS,
+          senderAgentId,
         });
         return OPENBIZ_HOLD_NO_ACCESS;
       }

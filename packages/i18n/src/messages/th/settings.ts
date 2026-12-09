@@ -155,8 +155,8 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} สำหรับ {agent}",
   "settings.agentDefaults.loadFailed": "ไม่สามารถอ่านข้อมูลเอเจนต์",
   "settings.commitCoAuthor.sectionTitle": "Git commit",
-  "settings.commitCoAuthor.title": "ให้เครดิต OpenBiz ใน commit",
-  "settings.commitCoAuthor.description": "เอเจนต์จะเพิ่ม OpenBiz เป็นผู้เขียนร่วมใน commit ที่สร้าง คุณยังคงเป็นผู้เขียน",
+  "settings.commitCoAuthor.title": "ให้เครดิต OpenBot ใน commit",
+  "settings.commitCoAuthor.description": "เอเจนต์จะเพิ่ม OpenBot เป็นผู้เขียนร่วมใน commit ที่สร้าง คุณยังคงเป็นผู้เขียน",
   "settings.planStart.title": "เริ่มงาน",
   "settings.planStart.wait": "เมื่อฉันกด “เริ่ม”",
   "settings.planStart.after": "หลังจาก {time}",
@@ -376,9 +376,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "เซิร์ฟเวอร์นี้ยังไม่มีเอเจนต์",
   "settings.analytics.title": "ลิงก์ข้อมูลวิเคราะห์กับบัญชีของฉัน",
   "settings.analytics.description":
-    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBiz โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ เว็บไซต์ที่คุณและเอเจนต์เข้าชม การใช้เครื่องมือ และสรุปการตั้งค่ารายวัน ปิด: จะส่งเฉพาะการใช้งานพื้นฐาน เช่น จำนวนรอบและจำนวนโทเค็น พร้อม ID การติดตั้งแบบสุ่ม แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย",
+    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBot โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ เว็บไซต์ที่คุณและเอเจนต์เข้าชม การใช้เครื่องมือ และสรุปการตั้งค่ารายวัน ปิด: จะส่งเฉพาะการใช้งานพื้นฐาน เช่น จำนวนรอบและจำนวนโทเค็น พร้อม ID การติดตั้งแบบสุ่ม แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย",
   "settings.analytics.webDescription":
-    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBiz โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ ปิด: ข้อมูลเมตาเดียวกันจะส่งพร้อม ID การติดตั้งแบบสุ่มเท่านั้น แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย การตั้งค่านี้มีผลกับเบราว์เซอร์นี้",
+    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBot โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ ปิด: ข้อมูลเมตาเดียวกันจะส่งพร้อม ID การติดตั้งแบบสุ่มเท่านั้น แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย การตั้งค่านี้มีผลกับเบราว์เซอร์นี้",
   "settings.tab.general.title": "ทั่วไป",
   "settings.tab.general.description": "เลือกวิธีการทำงานของแชทและสิ่งที่ OpenBiz แชร์",
   "settings.tab.agents.title": "เอเจนต์",
@@ -569,7 +569,7 @@ export const messages = {
   "settings.profile.models.title": "การใช้โมเดล",
   "settings.profile.account.title": "บัญชี",
   "settings.profile.email.title": "อีเมล",
-  "settings.profile.email.description": "ใช้สำหรับลงชื่อเข้าใช้ OpenBiz",
+  "settings.profile.email.description": "ใช้สำหรับลงชื่อเข้าใช้ OpenBot",
   "settings.profile.sessions.title": "เซสชันของบัญชี",
   "settings.profile.sessions.description":
     "เซสชันจะยังลงชื่อเข้าใช้อยู่จนกว่าคุณจะออกจากระบบหรือยกเลิกการเชื่อมต่อ การยกเลิกการเชื่อมต่อจะสิ้นสุดการเชื่อมต่อระยะไกลที่ใช้งานอยู่ของบัญชีนี้ด้วย",

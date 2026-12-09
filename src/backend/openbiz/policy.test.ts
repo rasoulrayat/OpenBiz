@@ -3,6 +3,7 @@ import { OPENBIZ_HOLD_LIMIT, OPENBIZ_HOLD_STOPPED } from "./contract";
 import { OPENBIZ_HOLD_NO_ACCESS, type OpenBizService } from "./service";
 import {
   createSeededTestRuntime,
+  TEST_AGENT_MANAGER,
   TEST_AGENT_REP_1,
   TEST_AGENT_REP_2,
   TEST_MANAGER,
@@ -62,6 +63,14 @@ describe("openbiz access grid", () => {
     expect(runtime.turnHold(TEST_AGENT_REP_2, "member-unknown")).toBe(OPENBIZ_HOLD_NO_ACCESS);
     expect(runtime.turnHold(TEST_AGENT_REP_2, TEST_REP_2)).toBeNull();
     expect(runtime.turnHold(TEST_AGENT_REP_2, null)).toBeNull();
+  });
+
+  it("holds a message that another owner's agent sends to an owned agent", () => {
+    const { runtime } = seeded();
+    expect(runtime.turnHold(TEST_AGENT_REP_2, null, TEST_AGENT_REP_1)).toBe(OPENBIZ_HOLD_NO_ACCESS);
+    expect(runtime.turnHold(TEST_AGENT_REP_2, null, "agent-without-owner")).toBe(OPENBIZ_HOLD_NO_ACCESS);
+    expect(runtime.turnHold(TEST_AGENT_REP_2, null, TEST_AGENT_REP_2)).toBeNull();
+    expect(runtime.turnHold(TEST_AGENT_REP_2, null, TEST_AGENT_MANAGER)).toBeNull();
   });
 
   it("writes one hold audit row per agent and reason each minute", () => {

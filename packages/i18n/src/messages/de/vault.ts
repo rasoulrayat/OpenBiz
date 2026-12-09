@@ -6,7 +6,7 @@ export const messages = {
   "vault.near.name": "Krypto-Wallet",
   "vault.near.open": "Krypto-Wallet öffnen",
   "vault.near.connect": "Verbinden",
-  "vault.near.signedOut": "Melde dich bei OpenBiz an, um die Krypto-Wallet einzurichten.",
+  "vault.near.signedOut": "Melde dich bei OpenBot an, um die Krypto-Wallet einzurichten.",
   "vault.near.paused": "Pausiert",
   "vault.near.failed": "Die Krypto-Wallet konnte nicht geändert werden.",
   "vault.near.waiting": "Warte auf deine Signatur im Browser…",

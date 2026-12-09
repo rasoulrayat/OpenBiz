@@ -478,6 +478,7 @@ export class DrainScheduler {
     const openBizHold = openBizTurnHold(
       agentId,
       openBizHead?.sender.kind === "user" ? (this.#mailbox.senderMember(openBizHead.messageId)?.id ?? null) : null,
+      openBizHead?.sender.kind === "agent" ? openBizHead.sender.agentId : null,
     );
     if (openBizHold) return openBizHold;
     return null;

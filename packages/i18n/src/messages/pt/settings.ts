@@ -167,9 +167,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} para {agent}",
   "settings.agentDefaults.loadFailed": "Não foi possível ler os agentes.",
   "settings.commitCoAuthor.sectionTitle": "Commits do Git",
-  "settings.commitCoAuthor.title": "Creditar o OpenBiz nos commits",
+  "settings.commitCoAuthor.title": "Creditar o OpenBot nos commits",
   "settings.commitCoAuthor.description":
-    "Os agentes adicionam o OpenBiz como coautor dos commits que fazem. Você continua sendo o autor.",
+    "Os agentes adicionam o OpenBot como coautor dos commits que fazem. Você continua sendo o autor.",
   "settings.planStart.title": "Iniciar o trabalho",
   "settings.planStart.wait": "Quando eu tocar em Iniciar",
   "settings.planStart.after": "Após {time}",
@@ -403,9 +403,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Este servidor ainda não tem agentes.",
   "settings.analytics.title": "Vincular a análise à minha conta",
   "settings.analytics.description":
-    "Ativado: os metadados de uso e confiabilidade vão para o serviço de análise hospedado pelo próprio OpenBiz com o ID e o e-mail da sua conta, junto com os sites que você e seus agentes visitam, o uso de ferramentas e um resumo diário da sua configuração. Desativado: só o uso básico, como turnos e contagens de tokens, vai com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados.",
+    "Ativado: os metadados de uso e confiabilidade vão para o serviço de análise hospedado pelo próprio OpenBot com o ID e o e-mail da sua conta, junto com os sites que você e seus agentes visitam, o uso de ferramentas e um resumo diário da sua configuração. Desativado: só o uso básico, como turnos e contagens de tokens, vai com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados.",
   "settings.analytics.webDescription":
-    "Ativado: os metadados de uso e confiabilidade vão para o serviço de análise hospedado pelo próprio OpenBiz com o ID e o e-mail da sua conta. Desativado: os mesmos metadados vão só com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados. Esta configuração se aplica a este navegador.",
+    "Ativado: os metadados de uso e confiabilidade vão para o serviço de análise hospedado pelo próprio OpenBot com o ID e o e-mail da sua conta. Desativado: os mesmos metadados vão só com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados. Esta configuração se aplica a este navegador.",
   "settings.tab.general.title": "Geral",
   "settings.tab.general.description": "Escolha como os chats funcionam e o que o OpenBiz compartilha.",
   "settings.tab.agents.title": "Agentes",
@@ -611,7 +611,7 @@ export const messages = {
   "settings.profile.models.title": "Uso de modelos",
   "settings.profile.account.title": "Conta",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Usado para entrar no OpenBiz.",
+  "settings.profile.email.description": "Usado para entrar no OpenBot.",
   "settings.profile.sessions.title": "Sessões da conta",
   "settings.profile.sessions.description":
     "As sessões permanecem conectadas até você sair ou desconectá-las. Desconectar também encerra as conexões remotas ativas desta conta.",

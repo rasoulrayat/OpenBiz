@@ -570,13 +570,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "הבקשה נמצאת בתיבת ההודעה. השלימו אותה ושלחו.",
   "chat.feedbackSent.keep": "להשאיר",
   "chat.feedbackSent.removing": "מסיר…",
-  "chat.feedbackSent.removeFailed": "OpenBiz לא הצליח להסיר אותו. בדקו את החיבור ונסו שוב.",
+  "chat.feedbackSent.removeFailed": "OpenBot לא הצליח להסיר אותו. בדקו את החיבור ונסו שוב.",
   "chat.feedbackSent.removeSignedOut": "התחברו ל-OpenBot כדי להסיר אותו.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz לא יכול להסיר את הדיווח הזה. הוא נשלח לפני שאפשר היה להסיר דיווחים, או מחשבון אחר.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz לא יכול להסיר דיווחים כרגע. נסו שוב מאוחר יותר.",
+    "OpenBot לא יכול להסיר את הדיווח הזה. הוא נשלח לפני שאפשר היה להסיר דיווחים, או מחשבון אחר.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot לא יכול להסיר דיווחים כרגע. נסו שוב מאוחר יותר.",
   "chat.feedbackSent.removeLimited": "יותר מדי ניסיונות. המתינו דקה ונסו שוב.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz לא מוצא את הדיווח הזה בצ'אט.",
+  "chat.feedbackSent.removeNotFound": "OpenBot לא מוצא את הדיווח הזה בצ'אט.",
   "chat.feedbackSent.removeMoved":
     "OpenBot לא יכול להסיר את הדיווח הזה. הוא הועבר למקום אחר ב-GitHub. בקשו מצוות OpenBot להסיר אותו.",
   "chat.feedbackWithdrawn.title": "הדיווח הוסר",

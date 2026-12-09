@@ -150,3 +150,12 @@ bun scripts/openbiz-break-tests-e2e.ts
 ## Everything else
 
 Each other OpenBot file is taken as it comes. Git merges it. If Git cannot merge a file that is in no list, the script stops and reports the file.
+
+## Known limits of the test
+
+- The data gate checks OpenBiz tools. The built-in tools of an AI provider (shell, files, web) and MCP servers that a user adds do not go through the gate.
+- All agents run as the same Windows user. The gate is a rule in the app, not a wall in the operating system.
+- Access follows the owner of the agent, not the person who writes to it. A member with access to the agent of another member sees the rows of that agent's owner.
+- An agent can send a message to the agent of another owner only when its own owner has access to that agent.
+- The dashboard token gives full owner rights. Keep it on the server.
+- The commit step of the sync script skips the pre-commit hook, because `typecheck:extension` of OpenBot fails at `v0.87.0`. The script runs its own tests before the commit.

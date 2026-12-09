@@ -52,7 +52,7 @@ export interface OpenBizRuntime {
   ownerOf(agentId: string): string | null;
   decideToolCall(call: OpenBizToolCall): OpenBizDecision;
   runNamedTool(call: OpenBizToolCall): OpenBizNamedToolResult | null;
-  turnHold(agentId: string, senderMemberId: string | null): string | null;
+  turnHold(agentId: string, senderMemberId: string | null, senderAgentId?: string | null): string | null;
   mayMemberUseAgent(member: OpenBizMember, agentId: string): OpenBizDecision;
   runStarted(run: OpenBizRunStart): void;
   runEnded(run: OpenBizRunEnd): void;

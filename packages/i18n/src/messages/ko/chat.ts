@@ -551,13 +551,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "요청을 메시지 입력란에 넣었어요. 내용을 완성한 뒤 보내세요.",
   "chat.feedbackSent.keep": "유지",
   "chat.feedbackSent.removing": "삭제하는 중…",
-  "chat.feedbackSent.removeFailed": "OpenBiz이 삭제하지 못했어요. 연결을 확인한 뒤 다시 시도하세요.",
-  "chat.feedbackSent.removeSignedOut": "삭제하려면 OpenBiz에 로그인하세요.",
+  "chat.feedbackSent.removeFailed": "OpenBot이 삭제하지 못했어요. 연결을 확인한 뒤 다시 시도하세요.",
+  "chat.feedbackSent.removeSignedOut": "삭제하려면 OpenBot에 로그인하세요.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz이 이 보고서를 삭제할 수 없어요. 삭제 기능이 생기기 전에 또는 다른 계정으로 보낸 보고서예요.",
-  "chat.feedbackSent.removeUnavailable": "지금은 OpenBiz이 보고서를 삭제할 수 없어요. 나중에 다시 시도하세요.",
+    "OpenBot이 이 보고서를 삭제할 수 없어요. 삭제 기능이 생기기 전에 또는 다른 계정으로 보낸 보고서예요.",
+  "chat.feedbackSent.removeUnavailable": "지금은 OpenBot이 보고서를 삭제할 수 없어요. 나중에 다시 시도하세요.",
   "chat.feedbackSent.removeLimited": "시도 횟수가 너무 많아요. 1분 기다린 뒤 다시 시도하세요.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz이 채팅에서 이 보고서를 찾을 수 없어요.",
+  "chat.feedbackSent.removeNotFound": "OpenBot이 채팅에서 이 보고서를 찾을 수 없어요.",
   "chat.feedbackSent.removeMoved":
     "OpenBot이 이 보고서를 삭제할 수 없습니다. GitHub의 다른 위치로 옮겨졌습니다. OpenBot 팀에 삭제를 요청하세요.",
   "chat.feedbackWithdrawn.title": "보고서 삭제됨",

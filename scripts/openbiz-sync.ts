@@ -145,9 +145,12 @@ function solveByRule(rules: Rules): string[] {
 function startMerge(tag: string, rules: Rules): void {
   if (existsSync(resolve(ROOT, gitLines("rev-parse", "--git-path", "MERGE_HEAD")[0] ?? ".git/MERGE_HEAD")))
     throw new SyncStop("A merge is in progress. Use `--continue` or `git merge --abort`.", EXIT_PROBLEM);
-  const dirty = gitLines("status", "--porcelain", "--untracked-files=no");
+  const dirty = gitLines("status", "--porcelain");
   if (dirty.length > 0)
-    throw new SyncStop(`The working tree has changes. Commit them first:\n${dirty.join("\n")}`, EXIT_PROBLEM);
+    throw new SyncStop(
+      `The working tree has changes or new files. Commit or remove them first:\n${dirty.join("\n")}`,
+      EXIT_PROBLEM,
+    );
   if (git("rev-parse", "--verify", "--quiet", `refs/tags/${tag}`).status !== 0) {
     const fetched = git("fetch", "upstream", "tag", tag, "--no-tags");
     if (fetched.status !== 0)
@@ -212,7 +215,26 @@ function noticeLines(source: string | null): string[] {
   return gitLines(...args, "--", ".", ":!README.md", `:!${RULES_FILE}`, ":!scripts/openbiz-sync.ts").sort();
 }
 
+function conflictMarkerFiles(tag: string): string[] {
+  const pattern = "^(<<<<<<<|>>>>>>>) ";
+  const upstream = new Set(gitLines("grep", "-l", "-E", pattern, tag).map((line) => line.slice(tag.length + 1)));
+  return gitLines("grep", "--cached", "-l", "-E", pattern).filter((path) => !upstream.has(path));
+}
+
+function noticeCount(text: string): number {
+  return text.split(NOTICE_TEXT).length - 1;
+}
+
 function checkRules(tag: string, rules: Rules): void {
+  const markers = conflictMarkerFiles(tag);
+  record("No file has a conflict marker left", markers.length === 0, markers.join("\n"));
+  const readmeNotices = noticeCount(readFileSync(resolve(ROOT, "README.md"), "utf8"));
+  const upstreamReadmeNotices = noticeCount(git("show", `${tag}:README.md`).output);
+  record(
+    `The README has at most one more \`${NOTICE_TEXT}\` line than OpenBot ${tag}`,
+    readmeNotices >= upstreamReadmeNotices && readmeNotices <= upstreamReadmeNotices + 1,
+    `${upstreamReadmeNotices} in OpenBot, ${readmeNotices} in OpenBiz`,
+  );
   for (const file of rules.identical) {
     const same = git("diff", "--quiet", tag, "--", file).status === 0;
     record(`${file} is the same as in OpenBot ${tag}`, same);
@@ -265,8 +287,6 @@ function runTests(rules: Rules): void {
 }
 
 function commitMerge(tag: string): void {
-  const added = git("add", "-A");
-  if (added.status !== 0) throw new SyncStop(`\`git add\` failed:\n${added.output}`, EXIT_PROBLEM);
   const message = [
     `Merge OpenBot ${tag} into OpenBiz`,
     "",
@@ -320,6 +340,12 @@ function main(): number {
         record("Conflicts that a person must solve", false, left.join("\n"));
         throw new SyncStop("These files still have conflicts.", EXIT_NEEDS_PERSON);
       }
+      const untracked = gitLines("ls-files", "--others", "--exclude-standard");
+      if (untracked.length > 0)
+        throw new SyncStop(
+          `These new files are not part of the merge. Remove them or run \`git add\` on them:\n${untracked.join("\n")}`,
+          EXIT_PROBLEM,
+        );
       record(`Continue the merge of ${tag}`, true);
     } else {
       tag = argument("tag");
@@ -329,7 +355,7 @@ function main(): number {
     installIfNeeded(tag);
     applyRebrand();
     updateReadmeTag(tag);
-    const added = git("add", "-A");
+    const added = git("add", "-u");
     if (added.status !== 0) throw new SyncStop(`\`git add\` failed:\n${added.output}`, EXIT_PROBLEM);
     checkRules(tag, rules);
     runTests(rules);

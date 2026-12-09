@@ -144,7 +144,7 @@ export const messages = {
     "비밀 파일, 개인 키 또는 압축 파일이 있어요. OpenBiz은 이런 파일을 복사하지 않아요.",
   "import.hermes.reason.invalidSkill": "SKILL.md에 올바른 이름과 설명이 없어요.",
   "import.hermes.reason.duplicateSkill": "이 프로필의 다른 스킬과 이름이 같아요.",
-  "import.hermes.reason.builtIn": "Hermes에 기본 제공되는 스킬이에요. OpenBiz에는 자체 스킬이 있어요.",
+  "import.hermes.reason.builtIn": "Hermes에 기본 제공되는 스킬이에요. OpenBot에는 자체 스킬이 있어요.",
   "import.hermes.reason.mcpOff": "꺼진 상태로 추가돼요. 확인한 후 마켓플레이스, 앱에서 켜세요.",
   "import.hermes.reason.mcpNameTaken": "같은 이름의 서버가 이미 있어요.",
   "import.hermes.reason.routineSchedule": "OpenBiz이 일정을 실행할 수 없거나 시간이 지났어요.",

@@ -653,13 +653,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "Запрос в поле сообщения. Дополните его и отправьте.",
   "chat.feedbackSent.keep": "Оставить",
   "chat.feedbackSent.removing": "Удаление…",
-  "chat.feedbackSent.removeFailed": "OpenBiz не удалось его удалить. Проверьте подключение и попробуйте снова.",
-  "chat.feedbackSent.removeSignedOut": "Войдите в OpenBiz, чтобы удалить его.",
+  "chat.feedbackSent.removeFailed": "OpenBot не удалось его удалить. Проверьте подключение и попробуйте снова.",
+  "chat.feedbackSent.removeSignedOut": "Войдите в OpenBot, чтобы удалить его.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz не может удалить этот отчёт. Он был отправлен до того, как появилась возможность удалять отчёты, или с другого аккаунта.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz сейчас не может удалять отчёты. Попробуйте позже.",
+    "OpenBot не может удалить этот отчёт. Он был отправлен до того, как появилась возможность удалять отчёты, или с другого аккаунта.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot сейчас не может удалять отчёты. Попробуйте позже.",
   "chat.feedbackSent.removeLimited": "Слишком много попыток. Подождите минуту и попробуйте снова.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz не может найти этот отчёт в чате.",
+  "chat.feedbackSent.removeNotFound": "OpenBot не может найти этот отчёт в чате.",
   "chat.feedbackSent.removeMoved":
     "OpenBot не может удалить этот отчёт. Он перемещён в другое место на GitHub. Попросите команду OpenBot удалить его.",
   "chat.feedbackWithdrawn.title": "Отчёт удалён",

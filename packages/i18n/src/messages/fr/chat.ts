@@ -563,14 +563,14 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "La demande est dans votre zone de message. Complétez-la, puis envoyez-la.",
   "chat.feedbackSent.keep": "Le garder",
   "chat.feedbackSent.removing": "Suppression…",
-  "chat.feedbackSent.removeFailed": "OpenBiz n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
-  "chat.feedbackSent.removeSignedOut": "Connectez-vous à OpenBiz pour le supprimer.",
+  "chat.feedbackSent.removeFailed": "OpenBot n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
+  "chat.feedbackSent.removeSignedOut": "Connectez-vous à OpenBot pour le supprimer.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
+    "OpenBot ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
   "chat.feedbackSent.removeUnavailable":
-    "OpenBiz ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
+    "OpenBot ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
   "chat.feedbackSent.removeLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz ne trouve pas ce rapport dans la conversation.",
+  "chat.feedbackSent.removeNotFound": "OpenBot ne trouve pas ce rapport dans la conversation.",
   "chat.feedbackSent.removeMoved":
     "OpenBot ne peut pas supprimer ce rapport. Il a été déplacé ailleurs sur GitHub. Demandez à l'équipe OpenBot de le supprimer.",
   "chat.feedbackWithdrawn.title": "Rapport supprimé",

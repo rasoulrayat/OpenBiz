@@ -160,7 +160,7 @@ export const messages = defineMessages("vault", {
   "vault.near.name": "Crypto wallet",
   "vault.near.open": "Open crypto wallet",
   "vault.near.connect": "Connect",
-  "vault.near.signedOut": "Sign in to OpenBiz to set up the crypto wallet.",
+  "vault.near.signedOut": "Sign in to OpenBot to set up the crypto wallet.",
   "vault.near.paused": "Paused",
   "vault.near.failed": "Could not change the crypto wallet.",
   "vault.near.waiting": "Waiting for your signature in the browser…",

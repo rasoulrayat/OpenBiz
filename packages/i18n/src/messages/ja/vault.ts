@@ -6,7 +6,7 @@ export const messages = {
   "vault.near.name": "暗号資産ウォレット",
   "vault.near.open": "暗号資産ウォレットを開く",
   "vault.near.connect": "接続",
-  "vault.near.signedOut": "暗号資産ウォレットを設定するには OpenBiz にサインインしてください。",
+  "vault.near.signedOut": "暗号資産ウォレットを設定するには OpenBot にサインインしてください。",
   "vault.near.paused": "一時停止中",
   "vault.near.failed": "暗号資産ウォレットを変更できませんでした。",
   "vault.near.waiting": "ブラウザーで署名を待っています…",

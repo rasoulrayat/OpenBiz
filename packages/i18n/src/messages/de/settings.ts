@@ -168,9 +168,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} für {agent}",
   "settings.agentDefaults.loadFailed": "Die Agenten konnten nicht gelesen werden.",
   "settings.commitCoAuthor.sectionTitle": "Git-Commits",
-  "settings.commitCoAuthor.title": "OpenBiz in Commits nennen",
+  "settings.commitCoAuthor.title": "OpenBot in Commits nennen",
   "settings.commitCoAuthor.description":
-    "Agenten tragen OpenBiz als Mitautor in ihre Commits ein. Du bleibst der Autor.",
+    "Agenten tragen OpenBot als Mitautor in ihre Commits ein. Du bleibst der Autor.",
   "settings.planStart.title": "Arbeit starten",
   "settings.planStart.wait": "Wenn ich auf Start drücke",
   "settings.planStart.after": "Nach {time}",
@@ -406,9 +406,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Dieser Server hat noch keine Agenten.",
   "settings.analytics.title": "Analysedaten mit meinem Konto verknüpfen",
   "settings.analytics.description":
-    "An: Nutzungs- und Zuverlässigkeitsmetadaten gehen mit deiner Konto-ID und E-Mail-Adresse an das von OpenBiz selbst betriebene Analysesystem, mit den Websites, die du und deine Agenten besuchen, der Tool-Nutzung und einer täglichen Übersicht deiner Einrichtung. Aus: Nur die grundlegende Nutzung, etwa Durchläufe und Token-Zahlen, geht mit einer zufälligen Installations-ID. Chats, Dateien und Prompts werden nie gesendet.",
+    "An: Nutzungs- und Zuverlässigkeitsmetadaten gehen mit deiner Konto-ID und E-Mail-Adresse an das von OpenBot selbst betriebene Analysesystem, mit den Websites, die du und deine Agenten besuchen, der Tool-Nutzung und einer täglichen Übersicht deiner Einrichtung. Aus: Nur die grundlegende Nutzung, etwa Durchläufe und Token-Zahlen, geht mit einer zufälligen Installations-ID. Chats, Dateien und Prompts werden nie gesendet.",
   "settings.analytics.webDescription":
-    "An: Nutzungs- und Zuverlässigkeitsmetadaten gehen mit deiner Konto-ID und E-Mail-Adresse an das von OpenBiz selbst betriebene Analysesystem. Aus: Dieselben Metadaten gehen nur mit einer zufälligen Installations-ID. Chats, Dateien und Prompts werden nie gesendet. Diese Einstellung gilt für diesen Browser.",
+    "An: Nutzungs- und Zuverlässigkeitsmetadaten gehen mit deiner Konto-ID und E-Mail-Adresse an das von OpenBot selbst betriebene Analysesystem. Aus: Dieselben Metadaten gehen nur mit einer zufälligen Installations-ID. Chats, Dateien und Prompts werden nie gesendet. Diese Einstellung gilt für diesen Browser.",
   "settings.tab.general.title": "Allgemein",
   "settings.tab.general.description": "Lege fest, wie Chats funktionieren und was OpenBiz teilt.",
   "settings.tab.agents.title": "Agenten",
@@ -613,7 +613,7 @@ export const messages = {
   "settings.profile.models.title": "Modellnutzung",
   "settings.profile.account.title": "Konto",
   "settings.profile.email.title": "E-Mail",
-  "settings.profile.email.description": "Wird zur Anmeldung bei OpenBiz verwendet.",
+  "settings.profile.email.description": "Wird zur Anmeldung bei OpenBot verwendet.",
   "settings.profile.sessions.title": "Kontositzungen",
   "settings.profile.sessions.description":
     "Sitzungen bleiben angemeldet, bis du dich abmeldest oder sie trennst. Das Trennen beendet auch die aktiven Remote-Verbindungen dieses Kontos.",

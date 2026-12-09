@@ -132,7 +132,7 @@ export const messages = {
   "vault.near.name": "加密钱包",
   "vault.near.open": "打开加密钱包",
   "vault.near.connect": "连接",
-  "vault.near.signedOut": "请登录 OpenBiz 以设置加密钱包。",
+  "vault.near.signedOut": "请登录 OpenBot 以设置加密钱包。",
   "vault.near.paused": "已暂停",
   "vault.near.failed": "无法更改加密钱包。",
   "vault.near.waiting": "正在等待你在浏览器中签名…",

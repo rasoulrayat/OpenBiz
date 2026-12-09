@@ -168,9 +168,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} per {agent}",
   "settings.agentDefaults.loadFailed": "Impossibile leggere gli agenti.",
   "settings.commitCoAuthor.sectionTitle": "Commit Git",
-  "settings.commitCoAuthor.title": "Cita OpenBiz nei commit",
+  "settings.commitCoAuthor.title": "Cita OpenBot nei commit",
   "settings.commitCoAuthor.description":
-    "Gli agenti aggiungono OpenBiz come coautore dei loro commit. L’autore resti tu.",
+    "Gli agenti aggiungono OpenBot come coautore dei loro commit. L’autore resti tu.",
   "settings.planStart.title": "Avvia il lavoro",
   "settings.planStart.wait": "Quando premo Avvia",
   "settings.planStart.after": "Dopo {time}",
@@ -406,9 +406,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Questo server non ha ancora agenti.",
   "settings.analytics.title": "Collega le analisi al mio account",
   "settings.analytics.description":
-    "Attivo: i metadati di utilizzo e affidabilità vanno alle analisi self-hosted di OpenBiz con l'ID del tuo account e l'email, insieme ai siti web che visitate tu e i tuoi agenti, all'uso degli strumenti e a un riepilogo giornaliero della tua configurazione. Disattivo: va solo l'uso di base, come turni e conteggi dei token, con un ID di installazione casuale. Chat, file e prompt non vengono mai inviati.",
+    "Attivo: i metadati di utilizzo e affidabilità vanno alle analisi self-hosted di OpenBot con l'ID del tuo account e l'email, insieme ai siti web che visitate tu e i tuoi agenti, all'uso degli strumenti e a un riepilogo giornaliero della tua configurazione. Disattivo: va solo l'uso di base, come turni e conteggi dei token, con un ID di installazione casuale. Chat, file e prompt non vengono mai inviati.",
   "settings.analytics.webDescription":
-    "Attivo: i metadati di utilizzo e affidabilità vanno alle analisi self-hosted di OpenBiz con l'ID del tuo account e l'email. Disattivo: gli stessi metadati vanno solo con un ID di installazione casuale. Chat, file e prompt non vengono mai inviati. Questa impostazione vale per questo browser.",
+    "Attivo: i metadati di utilizzo e affidabilità vanno alle analisi self-hosted di OpenBot con l'ID del tuo account e l'email. Disattivo: gli stessi metadati vanno solo con un ID di installazione casuale. Chat, file e prompt non vengono mai inviati. Questa impostazione vale per questo browser.",
   "settings.tab.general.title": "Generali",
   "settings.tab.general.description": "Scegli come funzionano le chat e cosa condivide OpenBiz.",
   "settings.tab.agents.title": "Agenti",
@@ -612,7 +612,7 @@ export const messages = {
   "settings.profile.models.title": "Utilizzo dei modelli",
   "settings.profile.account.title": "Account",
   "settings.profile.email.title": "Email",
-  "settings.profile.email.description": "Usata per accedere a OpenBiz.",
+  "settings.profile.email.description": "Usata per accedere a OpenBot.",
   "settings.profile.sessions.title": "Sessioni dell'account",
   "settings.profile.sessions.description":
     "Le sessioni restano attive finché non esci o non le disconnetti. Disconnettere una sessione termina anche le connessioni remote attive di questo account.",

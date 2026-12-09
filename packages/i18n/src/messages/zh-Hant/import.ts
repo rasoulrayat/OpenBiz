@@ -142,7 +142,7 @@ export const messages = {
   "import.hermes.reason.unsafeFile": "其中有機密檔案、私鑰或壓縮檔。OpenBiz 從不複製這些內容。",
   "import.hermes.reason.invalidSkill": "它的 SKILL.md 沒有有效的名稱和描述。",
   "import.hermes.reason.duplicateSkill": "該設定檔中的另一個技能有相同的名稱。",
-  "import.hermes.reason.builtIn": "它們隨 Hermes 一起提供。OpenBiz 有自己的技能。",
+  "import.hermes.reason.builtIn": "它們隨 Hermes 一起提供。OpenBot 有自己的技能。",
   "import.hermes.reason.mcpOff": "它會以關閉狀態新增。檢查後，在 市場、應用 中開啟。",
   "import.hermes.reason.mcpNameTaken": "這裡已有同名的伺服器。",
   "import.hermes.reason.routineSchedule": "OpenBiz 無法執行它的計劃，或其時間已過。",

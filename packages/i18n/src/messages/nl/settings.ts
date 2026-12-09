@@ -166,9 +166,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} voor {agent}",
   "settings.agentDefaults.loadFailed": "De agents konden niet worden gelezen.",
   "settings.commitCoAuthor.sectionTitle": "Git-commits",
-  "settings.commitCoAuthor.title": "OpenBiz vermelden in commits",
+  "settings.commitCoAuthor.title": "OpenBot vermelden in commits",
   "settings.commitCoAuthor.description":
-    "Agents voegen OpenBiz toe als co-auteur van hun commits. Jij blijft de auteur.",
+    "Agents voegen OpenBot toe als co-auteur van hun commits. Jij blijft de auteur.",
   "settings.planStart.title": "Het werk starten",
   "settings.planStart.wait": "Als ik op Starten druk",
   "settings.planStart.after": "Na {time}",
@@ -402,9 +402,9 @@ export const messages = {
   "settings.agentDock.agents.empty": "Deze server heeft nog geen agents.",
   "settings.analytics.title": "Analyse aan mijn account koppelen",
   "settings.analytics.description":
-    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBiz, met de websites die jij en je agents bezoeken, het gebruik van tools en een dagelijks overzicht van je installatie. Uit: alleen basisgebruik, zoals beurten en aantallen tokens, gaat met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd.",
+    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBot, met de websites die jij en je agents bezoeken, het gebruik van tools en een dagelijks overzicht van je installatie. Uit: alleen basisgebruik, zoals beurten en aantallen tokens, gaat met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd.",
   "settings.analytics.webDescription":
-    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBiz. Uit: dezelfde metadata gaat alleen met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd. Deze instelling geldt voor deze browser.",
+    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBot. Uit: dezelfde metadata gaat alleen met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd. Deze instelling geldt voor deze browser.",
   "settings.tab.general.title": "Algemeen",
   "settings.tab.general.description": "Bepaal hoe chats werken en wat OpenBiz deelt.",
   "settings.tab.agents.title": "Agents",
@@ -608,7 +608,7 @@ export const messages = {
   "settings.profile.models.title": "Modelgebruik",
   "settings.profile.account.title": "Account",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Gebruikt om in te loggen bij OpenBiz.",
+  "settings.profile.email.description": "Gebruikt om in te loggen bij OpenBot.",
   "settings.profile.sessions.title": "Accountsessies",
   "settings.profile.sessions.description":
     "Sessies blijven ingelogd tot je uitlogt of ze verbreekt. Verbreken beëindigt ook de actieve externe verbindingen van dit account.",

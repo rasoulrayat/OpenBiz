@@ -152,7 +152,7 @@ export const messages = {
   "vault.near.name": "กระเป๋าคริปโต",
   "vault.near.open": "เปิดกระเป๋าคริปโต",
   "vault.near.connect": "เชื่อมต่อ",
-  "vault.near.signedOut": "ลงชื่อเข้าใช้ OpenBiz เพื่อตั้งค่ากระเป๋าคริปโต",
+  "vault.near.signedOut": "ลงชื่อเข้าใช้ OpenBot เพื่อตั้งค่ากระเป๋าคริปโต",
   "vault.near.paused": "หยุดชั่วคราว",
   "vault.near.failed": "ไม่สามารถเปลี่ยนแปลงกระเป๋าคริปโต",
   "vault.near.waiting": "กำลังรอลายเซ็นของคุณในเบราว์เซอร์…",

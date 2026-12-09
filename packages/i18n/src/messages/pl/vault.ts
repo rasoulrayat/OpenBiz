@@ -167,7 +167,7 @@ export const messages = {
   "vault.near.name": "Portfel kryptowalut",
   "vault.near.open": "Otwórz portfel kryptowalut",
   "vault.near.connect": "Połącz",
-  "vault.near.signedOut": "Zaloguj się do OpenBiz, aby skonfigurować portfel kryptowalut.",
+  "vault.near.signedOut": "Zaloguj się do OpenBot, aby skonfigurować portfel kryptowalut.",
   "vault.near.paused": "Wstrzymane",
   "vault.near.failed": "Nie udało się zmienić portfela kryptowalut.",
   "vault.near.waiting": "Czekam na twój podpis w przeglądarce…",

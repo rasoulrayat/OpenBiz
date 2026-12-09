@@ -151,7 +151,7 @@ export const messages = {
     "Het bevat een geheim bestand, een privésleutel of een archief. OpenBiz kopieert die nooit.",
   "import.hermes.reason.invalidSkill": "De SKILL.md heeft geen geldige naam en beschrijving.",
   "import.hermes.reason.duplicateSkill": "Een andere vaardigheid in dit profiel heeft dezelfde naam.",
-  "import.hermes.reason.builtIn": "Deze horen bij Hermes. OpenBiz heeft eigen vaardigheden.",
+  "import.hermes.reason.builtIn": "Deze horen bij Hermes. OpenBot heeft eigen vaardigheden.",
   "import.hermes.reason.mcpOff":
     "Wordt uitgeschakeld toegevoegd. Controleer het en zet het daarna aan in Marktplaats, Apps.",
   "import.hermes.reason.mcpNameTaken": "Hier staat al een server met deze naam.",

@@ -572,13 +572,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "La solicitud está en tu cuadro de mensaje. Complétala y luego envíala.",
   "chat.feedbackSent.keep": "Conservar",
   "chat.feedbackSent.removing": "Eliminando…",
-  "chat.feedbackSent.removeFailed": "OpenBiz no pudo eliminarlo. Comprueba tu conexión y vuelve a intentarlo.",
-  "chat.feedbackSent.removeSignedOut": "Inicia sesión en OpenBiz para eliminarlo.",
+  "chat.feedbackSent.removeFailed": "OpenBot no pudo eliminarlo. Comprueba tu conexión y vuelve a intentarlo.",
+  "chat.feedbackSent.removeSignedOut": "Inicia sesión en OpenBot para eliminarlo.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz no puede eliminar este informe. Se envió antes de que se pudieran eliminar informes, o con otra cuenta.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz no puede eliminar informes ahora. Inténtalo más tarde.",
+    "OpenBot no puede eliminar este informe. Se envió antes de que se pudieran eliminar informes, o con otra cuenta.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot no puede eliminar informes ahora. Inténtalo más tarde.",
   "chat.feedbackSent.removeLimited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz no encuentra este informe en el chat.",
+  "chat.feedbackSent.removeNotFound": "OpenBot no encuentra este informe en el chat.",
   "chat.feedbackSent.removeMoved":
     "OpenBot no puede eliminar este informe. Se movió a otro lugar de GitHub. Pide al equipo de OpenBot que lo elimine.",
   "chat.feedbackWithdrawn.title": "Informe eliminado",

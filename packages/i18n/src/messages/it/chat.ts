@@ -568,13 +568,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "La richiesta è nella casella del messaggio. Completala, poi inviala.",
   "chat.feedbackSent.keep": "Tienila",
   "chat.feedbackSent.removing": "Rimozione…",
-  "chat.feedbackSent.removeFailed": "OpenBiz non è riuscito a rimuoverla. Controlla la connessione e riprova.",
-  "chat.feedbackSent.removeSignedOut": "Accedi a OpenBiz per rimuoverla.",
+  "chat.feedbackSent.removeFailed": "OpenBot non è riuscito a rimuoverla. Controlla la connessione e riprova.",
+  "chat.feedbackSent.removeSignedOut": "Accedi a OpenBot per rimuoverla.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz non può rimuovere questa segnalazione. È stata inviata prima che fosse possibile rimuoverle, o con un altro account.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz non può rimuovere segnalazioni ora. Riprova più tardi.",
+    "OpenBot non può rimuovere questa segnalazione. È stata inviata prima che fosse possibile rimuoverle, o con un altro account.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot non può rimuovere segnalazioni ora. Riprova più tardi.",
   "chat.feedbackSent.removeLimited": "Troppi tentativi. Attendi un minuto, poi riprova.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz non trova questa segnalazione nella chat.",
+  "chat.feedbackSent.removeNotFound": "OpenBot non trova questa segnalazione nella chat.",
   "chat.feedbackSent.removeMoved":
     "OpenBot non può rimuovere questa segnalazione. È stata spostata in un'altra posizione su GitHub. Chiedi al team di OpenBot di rimuoverla.",
   "chat.feedbackWithdrawn.title": "Segnalazione rimossa",

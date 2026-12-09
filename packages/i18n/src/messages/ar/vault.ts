@@ -168,7 +168,7 @@ export const messages = {
   "vault.near.name": "محفظة العملات المشفرة",
   "vault.near.open": "فتح محفظة العملات المشفرة",
   "vault.near.connect": "ربط",
-  "vault.near.signedOut": "سجّل الدخول إلى OpenBiz لإعداد محفظة العملات المشفرة.",
+  "vault.near.signedOut": "سجّل الدخول إلى OpenBot لإعداد محفظة العملات المشفرة.",
   "vault.near.paused": "متوقفة مؤقتًا",
   "vault.near.failed": "تعذّر تغيير محفظة العملات المشفرة.",
   "vault.near.waiting": "في انتظار توقيعك في المتصفح…",

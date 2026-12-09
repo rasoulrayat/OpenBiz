@@ -565,13 +565,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "İstek mesaj kutunuzda. Tamamlayıp gönderin.",
   "chat.feedbackSent.keep": "Kalsın",
   "chat.feedbackSent.removing": "Kaldırılıyor…",
-  "chat.feedbackSent.removeFailed": "OpenBiz raporu kaldıramadı. Bağlantınızı kontrol edip tekrar deneyin.",
-  "chat.feedbackSent.removeSignedOut": "Kaldırmak için OpenBiz'a giriş yapın.",
+  "chat.feedbackSent.removeFailed": "OpenBot raporu kaldıramadı. Bağlantınızı kontrol edip tekrar deneyin.",
+  "chat.feedbackSent.removeSignedOut": "Kaldırmak için OpenBot'a giriş yapın.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz bu raporu kaldıramıyor. Rapor, kaldırma özelliğinden önce veya başka bir hesapla gönderildi.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz şu anda rapor kaldıramıyor. Daha sonra tekrar deneyin.",
+    "OpenBot bu raporu kaldıramıyor. Rapor, kaldırma özelliğinden önce veya başka bir hesapla gönderildi.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot şu anda rapor kaldıramıyor. Daha sonra tekrar deneyin.",
   "chat.feedbackSent.removeLimited": "Çok fazla deneme. Bir dakika bekleyip tekrar deneyin.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz bu raporu sohbette bulamıyor.",
+  "chat.feedbackSent.removeNotFound": "OpenBot bu raporu sohbette bulamıyor.",
   "chat.feedbackSent.removeMoved":
     "OpenBot bu raporu kaldıramıyor. Rapor GitHub'da başka bir yere taşındı. OpenBot ekibinden kaldırmasını isteyin.",
   "chat.feedbackWithdrawn.title": "Rapor kaldırıldı",

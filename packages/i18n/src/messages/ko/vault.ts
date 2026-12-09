@@ -6,7 +6,7 @@ export const messages = {
   "vault.near.name": "암호화폐 지갑",
   "vault.near.open": "암호화폐 지갑 열기",
   "vault.near.connect": "연결",
-  "vault.near.signedOut": "암호화폐 지갑을 설정하려면 OpenBiz에 로그인하세요.",
+  "vault.near.signedOut": "암호화폐 지갑을 설정하려면 OpenBot에 로그인하세요.",
   "vault.near.paused": "일시 중지됨",
   "vault.near.failed": "암호화폐 지갑을 변경하지 못했어요.",
   "vault.near.waiting": "브라우저에서 서명을 기다리는 중…",

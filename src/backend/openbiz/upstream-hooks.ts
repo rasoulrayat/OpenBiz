@@ -41,8 +41,12 @@ export function openBizHiddenToolName(argumentsValue: unknown): string {
   return typeof name === "string" && name.length > 0 ? name.slice(0, 200) : "unknown";
 }
 
-export function openBizTurnHold(agentId: string, senderMemberId: string | null): string | null {
-  return openBizRuntime()?.turnHold(agentId, senderMemberId) ?? null;
+export function openBizTurnHold(
+  agentId: string,
+  senderMemberId: string | null,
+  senderAgentId: string | null = null,
+): string | null {
+  return openBizRuntime()?.turnHold(agentId, senderMemberId, senderAgentId) ?? null;
 }
 
 export function openBizRunStarted(

@@ -719,13 +719,13 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "الطلب في مربع الرسالة. أكمله، ثم أرسله.",
   "chat.feedbackSent.keep": "الإبقاء عليه",
   "chat.feedbackSent.removing": "جارٍ الإزالة…",
-  "chat.feedbackSent.removeFailed": "تعذّر على OpenBiz إزالته. تحقّق من اتصالك، ثم حاول مرة أخرى.",
-  "chat.feedbackSent.removeSignedOut": "سجّل الدخول إلى OpenBiz لإزالته.",
+  "chat.feedbackSent.removeFailed": "تعذّر على OpenBot إزالته. تحقّق من اتصالك، ثم حاول مرة أخرى.",
+  "chat.feedbackSent.removeSignedOut": "سجّل الدخول إلى OpenBot لإزالته.",
   "chat.feedbackSent.removeNotYours":
-    "لا يمكن لـ OpenBiz إزالة هذا البلاغ. أُرسل قبل إتاحة إزالة البلاغات، أو من حساب آخر.",
-  "chat.feedbackSent.removeUnavailable": "لا يمكن لـ OpenBiz إزالة البلاغات الآن. حاول لاحقًا.",
+    "لا يمكن لـ OpenBot إزالة هذا البلاغ. أُرسل قبل إتاحة إزالة البلاغات، أو من حساب آخر.",
+  "chat.feedbackSent.removeUnavailable": "لا يمكن لـ OpenBot إزالة البلاغات الآن. حاول لاحقًا.",
   "chat.feedbackSent.removeLimited": "محاولات كثيرة جدًا. انتظر دقيقة، ثم حاول مرة أخرى.",
-  "chat.feedbackSent.removeNotFound": "لا يجد OpenBiz هذا البلاغ في الدردشة.",
+  "chat.feedbackSent.removeNotFound": "لا يجد OpenBot هذا البلاغ في الدردشة.",
   "chat.feedbackSent.removeMoved":
     "لا يستطيع OpenBot إزالة هذا البلاغ. لقد نُقل إلى مكان آخر على GitHub. اطلب من فريق OpenBot إزالته.",
   "chat.feedbackWithdrawn.title": "أُزيل البلاغ",

@@ -17,7 +17,7 @@ export interface DemoSeedSummary {
 }
 
 const DEMO_COMPANY_NAMES = [
-  "Northwind Textiles Test Co",
+  "Nordwick Textiles Test Co",
   "Bluefen Robotics Test Co",
   "Copperleaf Bakery Test Co",
   "Glasswing Optics Test Co",

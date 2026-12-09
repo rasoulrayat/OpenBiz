@@ -6,7 +6,7 @@ export const messages = {
   "vault.near.name": "Kripto cüzdan",
   "vault.near.open": "Kripto cüzdanı aç",
   "vault.near.connect": "Bağla",
-  "vault.near.signedOut": "Kripto cüzdanı kurmak için OpenBiz'ta oturum açın.",
+  "vault.near.signedOut": "Kripto cüzdanı kurmak için OpenBot'ta oturum açın.",
   "vault.near.paused": "Duraklatıldı",
   "vault.near.failed": "Kripto cüzdan değiştirilemedi.",
   "vault.near.waiting": "Tarayıcıda imzanız bekleniyor…",

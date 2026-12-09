@@ -569,13 +569,13 @@ export const messages = {
   "chat.feedbackSent.keep": "Bewaren",
   "chat.feedbackSent.removing": "Verwijderen…",
   "chat.feedbackSent.removeFailed":
-    "OpenBiz kon hem niet verwijderen. Controleer je verbinding en probeer het opnieuw.",
-  "chat.feedbackSent.removeSignedOut": "Log in bij OpenBiz om hem te verwijderen.",
+    "OpenBot kon hem niet verwijderen. Controleer je verbinding en probeer het opnieuw.",
+  "chat.feedbackSent.removeSignedOut": "Log in bij OpenBot om hem te verwijderen.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBiz kan deze melding niet verwijderen. Hij is verstuurd voordat meldingen verwijderd konden worden, of met een ander account.",
-  "chat.feedbackSent.removeUnavailable": "OpenBiz kan nu geen meldingen verwijderen. Probeer het later opnieuw.",
+    "OpenBot kan deze melding niet verwijderen. Hij is verstuurd voordat meldingen verwijderd konden worden, of met een ander account.",
+  "chat.feedbackSent.removeUnavailable": "OpenBot kan nu geen meldingen verwijderen. Probeer het later opnieuw.",
   "chat.feedbackSent.removeLimited": "Te veel pogingen. Wacht een minuut en probeer het dan opnieuw.",
-  "chat.feedbackSent.removeNotFound": "OpenBiz kan deze melding niet vinden in de chat.",
+  "chat.feedbackSent.removeNotFound": "OpenBot kan deze melding niet vinden in de chat.",
   "chat.feedbackSent.removeMoved":
     "OpenBot kan deze melding niet verwijderen. Hij is naar een andere plek op GitHub verplaatst. Vraag het OpenBot-team om hem te verwijderen.",
   "chat.feedbackWithdrawn.title": "Melding verwijderd",
