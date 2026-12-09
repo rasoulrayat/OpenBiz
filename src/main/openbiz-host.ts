@@ -40,6 +40,7 @@ export interface OpenBizHostOptions extends OpenBizAgentCallbacks {
   readonly logger: OpenBizDashboardLogger;
   readonly dashboardPort?: number;
   readonly allowDemoSeed?: boolean;
+  readonly createInvite?: ((role: "admin" | "member") => Promise<string>) | undefined;
   readonly now?: () => Date;
 }
 
@@ -154,7 +155,7 @@ export async function startOpenBizHost(options: OpenBizHostOptions): Promise<Ope
       stateDirectory,
       port,
       allowDemoSeed: options.allowDemoSeed ?? process.env.OPENBIZ_ALLOW_DEMO_SEED === "1",
-      hooks: { actor, refresh: mirror, stopSet, policyChanged },
+      hooks: { actor, refresh: mirror, stopSet, policyChanged, createInvite: options.createInvite },
       logger,
     });
   }
