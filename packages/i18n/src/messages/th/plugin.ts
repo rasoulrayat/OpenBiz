@@ -18,7 +18,7 @@ export const messages = {
   "plugin.uninstallDialog.confirm": "ยกเลิกการเชื่อมต่อ",
   "plugin.uninstallDialog.appsLabel": "แอปที่จะลบ {number} รายการ",
   "plugin.uninstallDialog.appsTitle": "แอปที่ลบออกจากโฮสต์นี้",
-  "plugin.uninstallDialog.appsNote": "เครื่องมือของแอปเหล่านี้จะใช้ไม่ได้อีก และ OpenBot จะลืมข้อมูลการลงชื่อเข้าใช้ที่เก็บไว้ให้แอปเหล่านี้",
+  "plugin.uninstallDialog.appsNote": "เครื่องมือของแอปเหล่านี้จะใช้ไม่ได้อีก และ OpenBiz จะลืมข้อมูลการลงชื่อเข้าใช้ที่เก็บไว้ให้แอปเหล่านี้",
   "plugin.uninstallDialog.skillsLabel": "สกิลที่จะลบ {number} รายการ",
   "plugin.uninstallDialog.skillsTitle": "สกิลที่ลบออกจาก {agentName}",
 } as const satisfies PartialTranslation<typeof source>;

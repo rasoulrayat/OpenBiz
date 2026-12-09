@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "OpenBot נטען",
+  "app.loading": "OpenBiz נטען",
   "app.leftPanel.resize": "שינוי גודל סרגל הצד השמאלי",
   "app.host.thisMac": "ה-Mac הזה",
   "app.host.thisComputer": "המחשב הזה",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "הקוד של {name} פג תוקף",
   "app.provider.codeExpiredDescription": "אף אחד לא הזין אותו בזמן. הקוד הזה כבר לא תקף.",
   "app.provider.connectFailed": "לא ניתן להתחבר אל {name}",
-  "app.provider.connectFailedRetry": "OpenBot לא הצליח להתחבר אל {name}. יש לנסות שוב.",
+  "app.provider.connectFailedRetry": "OpenBiz לא הצליח להתחבר אל {name}. יש לנסות שוב.",
   "app.provider.restartFailed": "לא ניתן להפעיל מחדש את {name}",
   "app.provider.included": "{name} כלול ב-OpenBot.",
   "app.clipboard.copyFailed": "לא ניתן להעתיק את הטקסט.",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "יש לבחור תמונת PNG, JPEG, GIF או WebP.",
   "app.avatar.size": "יש לבחור תמונה קטנה מ-10 MB.",
   "app.avatar.processingUnavailable": "עיבוד תמונות אינו זמין.",
-  "app.avatar.tooLarge": "OpenBot לא הצליח להקטין את התמונה מספיק. יש לבחור תמונה פשוטה יותר.",
-  "app.avatar.processFailed": "OpenBot לא הצליח לעבד את התמונה הזו.",
+  "app.avatar.tooLarge": "OpenBiz לא הצליח להקטין את התמונה מספיק. יש לבחור תמונה פשוטה יותר.",
+  "app.avatar.processFailed": "OpenBiz לא הצליח לעבד את התמונה הזו.",
   "app.chart.total": "סך הכול",
   "app.modelVariant.default": "ברירת מחדל",
   "app.qrCode.label": "קוד QR",

@@ -38,7 +38,7 @@ export const messages = {
     other: "{count} запроса",
   },
   "prompt.approval.cut":
-    "На этой карточке только начало запроса, поэтому его можно только отклонить. Если кнопка «Разрешить» скоро не появится, обновите OpenBot на сервере.",
+    "На этой карточке только начало запроса, поэтому его можно только отклонить. Если кнопка «Разрешить» скоро не появится, обновите OpenBiz на сервере.",
   "prompt.approval.report.bugHeadline": "Нашли ошибку? Давайте исправим.",
   "prompt.approval.report.ideaHeadline": "Есть идея? Давайте воплотим.",
   "prompt.approval.report.dontSend": "Не сейчас",
@@ -61,7 +61,7 @@ export const messages = {
   "prompt.browser.title.pending": "Выполните шаг на {host}",
   "prompt.browser.cancelled": "Отменено",
   "prompt.browser.reload":
-    "OpenBot не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз и пройдите проверку на странице, если она есть. Завершите вход, затем перезагрузите страницу в браузере, прежде чем нажимать «Готово». Пока страница не перезагружена, её проверка заблокирована.",
+    "OpenBiz не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз и пройдите проверку на странице, если она есть. Завершите вход, затем перезагрузите страницу в браузере, прежде чем нажимать «Готово». Пока страница не перезагружена, её проверка заблокирована.",
   "prompt.browser.continuing": "{name} продолжает работу.",
   "prompt.browser.cancelledBody": "Шаг в браузере отменён.",
   "prompt.browser.pendingBody":
@@ -74,9 +74,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} заблокировал вход с {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Вход в {host} отменён",
   "prompt.browser.signInBlocked.body":
-    "Войдите на этом компьютере. OpenBot отправит на {server} только вход в {host}, и {name} продолжит работу.",
+    "Войдите на этом компьютере. OpenBiz отправит на {server} только вход в {host}, и {name} продолжит работу.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} не принимает вход с сервера. Откройте этот чат в приложении OpenBot для компьютера и войдите там. Затем {name} продолжит работу.",
+    "{host} не принимает вход с сервера. Откройте этот чат в приложении OpenBiz для компьютера и войдите там. Затем {name} продолжит работу.",
   "prompt.browser.signInBlocked.cancelledBody": "Вход отменён.",
   "prompt.browser.signInBlocked.waiting": "Ожидание входа",
   "prompt.browser.signInBlocked.waitingButton": "Ожидание входа…",

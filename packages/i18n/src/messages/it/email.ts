@@ -34,7 +34,7 @@ export const messages = {
   "email.scope.removedHint": "La posta resta sul server di posta.",
   "email.scope.removeTitle": "Rimuovere {address}?",
   "email.scope.removeBody":
-    "OpenBot smette di leggere questa casella. Agenti e membri di questo server perdono l’accesso. La posta resta sul server di posta.",
+    "OpenBiz smette di leggere questa casella. Agenti e membri di questo server perdono l’accesso. La posta resta sul server di posta.",
   "email.scope.removeConfirm": "Rimuovi casella",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias di {address}",
@@ -165,7 +165,7 @@ export const messages = {
   "email.toast.syncTitle": "Caricamento della posta di {address}",
   "email.toast.syncProgress": "{loaded} di {total}",
   "email.toast.limitedTitle": "Il server di posta limita {address}",
-  "email.toast.limitedRetry": "OpenBot riprova alle {time}",
+  "email.toast.limitedRetry": "OpenBiz riprova alle {time}",
 
   "email.compose.new": "Nuova email",
   "email.compose.from": "Da",
@@ -283,7 +283,7 @@ export const messages = {
   "email.connect.appPassword": "Password per le app",
   "email.connect.found": "Impostazioni per {provider} trovate.",
   "email.connect.foundServer": "Impostazioni del server trovate.",
-  "email.connect.notFound": "OpenBot non ha trovato le impostazioni del server. Inseriscile qui sotto.",
+  "email.connect.notFound": "OpenBiz non ha trovato le impostazioni del server. Inseriscile qui sotto.",
   "email.connect.appPasswordNeeded": "Questo account richiede una password per le app.",
   "email.connect.appPasswordLink": "Crea una password per le app",
   "email.connect.servers": "Impostazioni del server",

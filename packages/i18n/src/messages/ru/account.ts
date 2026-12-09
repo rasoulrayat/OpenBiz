@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Отправить отзыв",
   "account.menu.signOut": "Выйти",
   "account.menu.signingOut": "Выходим…",
-  "account.menu.updateFailed": "Не удалось обновить OpenBot.",
+  "account.menu.updateFailed": "Не удалось обновить OpenBiz.",
   "account.menu.signOutFailed": "Не удалось выйти.",
   "account.usage.title": "Использование",
   "account.usage.refresh": "Обновить",
@@ -134,9 +134,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Число не совпало, поэтому никто не вошёл.",
   "account.extensionSignIn.snoozedTitle": "Запросы на вход отложены",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
+    "OpenBiz отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
+    "OpenBiz отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
   "account.extensionSignIn.expiredTitle": "Срок запроса истёк",
   "account.extensionSignIn.expiredBody": "Расширение перестало ждать. Начните заново в расширении.",
   "account.extensionSignIn.failed": "Не удалось ответить на запрос на вход.",

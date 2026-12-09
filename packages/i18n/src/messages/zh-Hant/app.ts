@@ -3,7 +3,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "正在載入 OpenBot",
+  "app.loading": "正在載入 OpenBiz",
   "app.leftPanel.resize": "調整左側欄寬度",
   "app.host.thisMac": "這台 Mac",
   "app.host.thisComputer": "這台電腦",
@@ -29,7 +29,7 @@ export const messages = {
   "app.provider.codeExpired": "{name} 驗證碼已過期",
   "app.provider.codeExpiredDescription": "沒在有效期內輸入，驗證碼已失效。",
   "app.provider.connectFailed": "無法連線 {name}",
-  "app.provider.connectFailedRetry": "OpenBot 無法連線 {name}，請重試。",
+  "app.provider.connectFailedRetry": "OpenBiz 無法連線 {name}，請重試。",
   "app.provider.restartFailed": "無法重新啟動 {name}",
   "app.provider.included": "{name} 已包含在 OpenBot 中。",
   "app.clipboard.copyFailed": "無法複製文字。",
@@ -37,8 +37,8 @@ export const messages = {
   "app.avatar.type": "請選擇 PNG、JPEG、GIF 或 WebP 圖片。",
   "app.avatar.size": "請選擇小於 10 MB 的圖片。",
   "app.avatar.processingUnavailable": "圖片處理不可用。",
-  "app.avatar.tooLarge": "OpenBot 無法把這張圖壓縮到足夠小，請換一張更簡單的圖片。",
-  "app.avatar.processFailed": "OpenBot 無法處理這張圖片。",
+  "app.avatar.tooLarge": "OpenBiz 無法把這張圖壓縮到足夠小，請換一張更簡單的圖片。",
+  "app.avatar.processFailed": "OpenBiz 無法處理這張圖片。",
   "app.chart.total": "合計",
   "app.modelVariant.default": "預設",
   "app.qrCode.label": "QR 碼",

@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Enviar comentarios",
   "account.menu.signOut": "Cerrar sesión",
   "account.menu.signingOut": "Cerrando sesión…",
-  "account.menu.updateFailed": "No se pudo actualizar OpenBot.",
+  "account.menu.updateFailed": "No se pudo actualizar OpenBiz.",
   "account.menu.signOutFailed": "No se pudo cerrar sesión.",
   "account.usage.title": "Uso",
   "account.usage.refresh": "Actualizar",
@@ -132,9 +132,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "El número no coincidía, así que nadie inició sesión.",
   "account.extensionSignIn.snoozedTitle": "Solicitudes de inicio de sesión pospuestas",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot rechazó esta solicitud. Las nuevas solicitudes de inicio de sesión de la extensión quedan ocultas hasta {time}.",
+    "OpenBiz rechazó esta solicitud. Las nuevas solicitudes de inicio de sesión de la extensión quedan ocultas hasta {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot rechazó esta solicitud. Las nuevas solicitudes de inicio de sesión de la extensión quedan ocultas hasta que las vuelvas a activar en Ajustes > Perfil.",
+    "OpenBiz rechazó esta solicitud. Las nuevas solicitudes de inicio de sesión de la extensión quedan ocultas hasta que las vuelvas a activar en Ajustes > Perfil.",
   "account.extensionSignIn.expiredTitle": "Solicitud caducada",
   "account.extensionSignIn.expiredBody": "La extensión dejó de esperar. Vuelve a empezar en la extensión.",
   "account.extensionSignIn.failed": "No se pudo responder a la solicitud de inicio de sesión.",

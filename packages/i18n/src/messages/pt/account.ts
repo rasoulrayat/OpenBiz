@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Enviar comentários",
   "account.menu.signOut": "Sair",
   "account.menu.signingOut": "Saindo…",
-  "account.menu.updateFailed": "Não foi possível atualizar o OpenBot.",
+  "account.menu.updateFailed": "Não foi possível atualizar o OpenBiz.",
   "account.menu.signOutFailed": "Não foi possível sair.",
   "account.usage.title": "Uso",
   "account.usage.refresh": "Atualizar",
@@ -129,9 +129,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "O número não correspondeu, então ninguém entrou.",
   "account.extensionSignIn.snoozedTitle": "Pedidos de entrada pausados",
   "account.extensionSignIn.snoozedBody":
-    "O OpenBot negou este pedido. Novos pedidos de entrada da extensão ficam ocultos até {time}.",
+    "O OpenBiz negou este pedido. Novos pedidos de entrada da extensão ficam ocultos até {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "O OpenBot negou este pedido. Novos pedidos de entrada da extensão ficam ocultos até você reativá-los em Configurações > Perfil.",
+    "O OpenBiz negou este pedido. Novos pedidos de entrada da extensão ficam ocultos até você reativá-los em Configurações > Perfil.",
   "account.extensionSignIn.expiredTitle": "Pedido expirado",
   "account.extensionSignIn.expiredBody": "A extensão parou de esperar. Comece de novo na extensão.",
   "account.extensionSignIn.failed": "Não foi possível responder ao pedido de entrada.",

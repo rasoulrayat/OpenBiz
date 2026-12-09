@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 wählen · Leertaste markieren · Enter senden · Esc zurück",
   "prompt.inbox.count": { one: "{count} Anfrage", other: "{count} Anfragen" },
   "prompt.approval.cut":
-    "Diese Karte zeigt nur den Anfang der Anfrage und bietet daher nur Ablehnen an. Wenn Erlauben nicht bald erscheint, aktualisiere OpenBot auf dem Server.",
+    "Diese Karte zeigt nur den Anfang der Anfrage und bietet daher nur Ablehnen an. Wenn Erlauben nicht bald erscheint, aktualisiere OpenBiz auf dem Server.",
   "prompt.approval.report.bugHeadline": "Einen Fehler gefunden? Lass ihn uns beheben.",
   "prompt.approval.report.ideaHeadline": "Eine Idee? Lass sie uns umsetzen.",
   "prompt.approval.report.dontSend": "Nicht jetzt",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "Schließe den Schritt auf {host} ab",
   "prompt.browser.cancelled": "Abgebrochen",
   "prompt.browser.reload":
-    "OpenBot konnte das Passwort oder den Code nicht vollständig eingeben. Die Felder können wieder leer sein. Gib alle Werte erneut ein und schließe jede Prüfung auf der Seite ab. Schließe die Anmeldung ab und lade die Browserseite neu, bevor du „Fertig“ wählst. Die Seitenprüfung bleibt gesperrt, bis die Seite neu geladen wurde.",
+    "OpenBiz konnte das Passwort oder den Code nicht vollständig eingeben. Die Felder können wieder leer sein. Gib alle Werte erneut ein und schließe jede Prüfung auf der Seite ab. Schließe die Anmeldung ab und lade die Browserseite neu, bevor du „Fertig“ wählst. Die Seitenprüfung bleibt gesperrt, bis die Seite neu geladen wurde.",
   "prompt.browser.continuing": "{name} fährt fort.",
   "prompt.browser.cancelledBody": "Der Browserschritt wurde abgebrochen.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} hat die Anmeldung von {server} blockiert",
   "prompt.browser.signInBlocked.cancelledTitle": "Anmeldung bei {host} abgebrochen",
   "prompt.browser.signInBlocked.body":
-    "Melde dich auf diesem Computer an. OpenBot sendet nur die Anmeldung für {host} an {server}, und {name} fährt fort.",
+    "Melde dich auf diesem Computer an. OpenBiz sendet nur die Anmeldung für {host} an {server}, und {name} fährt fort.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der OpenBot-Desktop-App auf deinem Computer und melde dich dort an. Dann fährt {name} fort.",
+    "{host} akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der OpenBiz-Desktop-App auf deinem Computer und melde dich dort an. Dann fährt {name} fort.",
   "prompt.browser.signInBlocked.cancelledBody": "Die Anmeldung wurde abgebrochen.",
   "prompt.browser.signInBlocked.waiting": "Warten auf die Anmeldung",
   "prompt.browser.signInBlocked.waitingButton": "Warten auf die Anmeldung…",

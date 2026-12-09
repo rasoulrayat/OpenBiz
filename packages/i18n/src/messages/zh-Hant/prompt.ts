@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.enter": "在空訊息中按 ↑ 即可用按鍵回答",
   "prompt.inbox.hint.keys": "1–9 選擇 · 空格 勾選 · Enter 傳送 · Esc 返回",
   "prompt.inbox.count": { other: "{count} 個請求" },
-  "prompt.approval.cut": "此卡片只顯示請求的開頭，因此只能拒絕。如果「允許」沒有很快出現，請更新伺服器上的 OpenBot。",
+  "prompt.approval.cut": "此卡片只顯示請求的開頭，因此只能拒絕。如果「允許」沒有很快出現，請更新伺服器上的 OpenBiz。",
   "prompt.approval.report.bugHeadline": "發現了問題？我們來修復它。",
   "prompt.approval.report.ideaHeadline": "有想法？我們來實現它。",
   "prompt.approval.report.dontSend": "暫不",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "請在 {host} 上完成該步驟",
   "prompt.browser.cancelled": "已取消",
   "prompt.browser.reload":
-    "OpenBot 未能完成輸入密碼或驗證碼。輸入框可能已再次變空。請重新輸入所有內容，並完成頁面上的驗證。完成登入後，先重新整理瀏覽器頁面，再選擇「我已完成」。在頁面重新整理之前，頁面檢查會一直處於阻斷狀態。",
+    "OpenBiz 未能完成輸入密碼或驗證碼。輸入框可能已再次變空。請重新輸入所有內容，並完成頁面上的驗證。完成登入後，先重新整理瀏覽器頁面，再選擇「我已完成」。在頁面重新整理之前，頁面檢查會一直處於阻斷狀態。",
   "prompt.browser.continuing": "{name} 正在繼續。",
   "prompt.browser.cancelledBody": "瀏覽器步驟已取消。",
   "prompt.browser.pendingBody": "請開啟頁面完成登入、驗證或授權，然後讓 {name} 繼續。",
@@ -68,9 +68,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} 攔截了來自 {server} 的登入",
   "prompt.browser.signInBlocked.cancelledTitle": "已取消登入 {host}",
   "prompt.browser.signInBlocked.body":
-    "請在這台電腦上登入。OpenBot 只會把 {host} 的登入狀態傳送給 {server}，{name} 隨後繼續工作。",
+    "請在這台電腦上登入。OpenBiz 只會把 {host} 的登入狀態傳送給 {server}，{name} 隨後繼續工作。",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} 不接受來自伺服器的登入。請在你電腦上的 OpenBot 桌面應用中開啟此聊天，並在那裡登入。之後 {name} 會繼續。",
+    "{host} 不接受來自伺服器的登入。請在你電腦上的 OpenBiz 桌面應用中開啟此聊天，並在那裡登入。之後 {name} 會繼續。",
   "prompt.browser.signInBlocked.cancelledBody": "登入已取消。",
   "prompt.browser.signInBlocked.waiting": "正在等待登入",
   "prompt.browser.signInBlocked.waitingButton": "正在等待登入…",

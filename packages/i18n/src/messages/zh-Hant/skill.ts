@@ -14,7 +14,7 @@ export const messages = {
   "skill.loadingDetails": "正在載入詳情…",
   "skill.emptyEnabled": "該助手沒有已啟用的技能。",
   "skill.emptyAssigned": "該助手還沒有分配技能。",
-  "skill.folderSkill": "該技能不是由 OpenBot 安裝的，請在 {location} 中編輯或移除。",
+  "skill.folderSkill": "該技能不是由 OpenBiz 安裝的，請在 {location} 中編輯或移除。",
   "skill.moreFor": "{name} 的更多",
   "skill.update": "更新",
   "skill.updateName": "更新 {name}",
@@ -35,7 +35,7 @@ export const messages = {
   "skill.confirm.removeTitle": "移除該技能？",
   "skill.confirm.replaceBody": "更新會用最新的技能包替換本機檔案，你在該技能資料夾中的修改將會丟失。",
   "skill.confirm.removeModifiedBody": "該技能在助手工作區中有本機修改。移除會刪除這些檔案，原有對話訊息會保留。",
-  "skill.confirm.removeBody": "OpenBot 會從助手中移除該技能，對話記錄會保留。",
+  "skill.confirm.removeBody": "OpenBiz 會從助手中移除該技能，對話記錄會保留。",
   "skill.confirm.replace": "替換技能",
   "skill.confirm.remove": "移除技能",
 
@@ -73,5 +73,5 @@ export const messages = {
   "skill.marketplace.undone": "已撤銷對 {name} 的更改。",
   "skill.marketplace.confirmAgents": "助手：{agents}。",
   "skill.marketplace.limitReason": "每個助手最多可以有 {limit} 個技能。",
-  "skill.marketplace.cannotRemove": "OpenBot 無法移除內建技能，也無法移除不是它安裝的技能。",
+  "skill.marketplace.cannotRemove": "OpenBiz 無法移除內建技能，也無法移除不是它安裝的技能。",
 } as const satisfies PartialTranslation<typeof source>;

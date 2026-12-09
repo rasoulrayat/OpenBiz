@@ -46,7 +46,7 @@ export const messages = {
   "marketplace.agents.source.pending": "尚未審核",
 
   "marketplace.skill.loading": "正在載入技能",
-  "marketplace.try.readFailed": "OpenBot 無法讀取該助手的技能，請重試。",
+  "marketplace.try.readFailed": "OpenBiz 無法讀取該助手的技能，請重試。",
   "marketplace.try.enable": "請在助手設定中啟用該技能後再試用。",
   "marketplace.try.repair": "請在助手設定中修復該技能後再試用。",
   "marketplace.try.update": "請更新該技能後再試用該版本。",
@@ -167,24 +167,24 @@ export const messages = {
   "marketplace.app.setup.account": "在瀏覽器中使用你的 {name} 帳號登入。",
   "marketplace.app.setup.key": "需要你的 {name} 帳號中的 API 金鑰。",
   "marketplace.app.setup.keySaved": "{field} 已儲存在 {host} 上。",
-  "marketplace.app.account.removeDescription": "OpenBot 會刪除 {host} 上該帳號的登入憑據。",
+  "marketplace.app.account.removeDescription": "OpenBiz 會刪除 {host} 上該帳號的登入憑據。",
   "marketplace.app.setup.desktop": "在 {name} 桌面應用中執行，地址為 {address}。",
   "marketplace.app.setup.desktopConnected": "已連線到 {address}。",
   "marketplace.app.setup.open": "無需登入或金鑰。",
   "marketplace.app.blocked.update":
-    "{host} 執行的 OpenBot 版本較舊，無法連線應用。請更新 {host} 上的 OpenBot，或請其所有者更新。",
+    "{host} 執行的 OpenBiz 版本較舊，無法連線應用。請更新 {host} 上的 OpenBiz，或請其所有者更新。",
   "marketplace.app.blocked.member":
-    "只有 {host} 的所有者或管理員可以在那裡連線應用。請他們連線 {name}，或更新 {host} 上的 OpenBot，以便成員也能連線應用。",
-  "marketplace.app.blocked.mac": "{name} 僅在執行 OpenBot 的 Mac 上可用。",
+    "只有 {host} 的所有者或管理員可以在那裡連線應用。請他們連線 {name}，或更新 {host} 上的 OpenBiz，以便成員也能連線應用。",
+  "marketplace.app.blocked.mac": "{name} 僅在執行 OpenBiz 的 Mac 上可用。",
   "marketplace.app.connectAgain": "再次連線",
   "marketplace.app.automation.askOnInstall": "安裝時向 macOS 請求存取權限",
   "marketplace.app.automation.title": "Apple 應用存取權限",
   "marketplace.app.automation.description": "macOS 會為每個應用顯示一次提示。已關閉的應用會短暫開啟，然後退出。",
   "marketplace.app.automation.request": "請求訪問",
-  "marketplace.app.automation.allowed": "OpenBot 現在可以控制所有 Apple 應用。",
+  "marketplace.app.automation.allowed": "OpenBiz 現在可以控制所有 Apple 應用。",
   "marketplace.app.automation.refused":
-    "macOS 沒有授予對 {apps} 的存取權限。在系統設定 › 隱私與安全性 › 自動化中允許 OpenBot。",
-  "marketplace.app.automation.failed": "OpenBot 無法就 {apps} 詢問 macOS。請重試。",
+    "macOS 沒有授予對 {apps} 的存取權限。在系統設定 › 隱私與安全性 › 自動化中允許 OpenBiz。",
+  "marketplace.app.automation.failed": "OpenBiz 無法就 {apps} 詢問 macOS。請重試。",
   "marketplace.app.automation.app.calendar": "日曆",
   "marketplace.app.automation.app.contacts": "通訊錄",
   "marketplace.app.automation.app.mail": "郵件",
@@ -233,7 +233,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "在 Cobrain 中儲存一條筆記，記下我們今天做了什麼、還剩什麼。",
   "marketplace.plugin.honcho.tagline": "跨 AI 工具的個人記憶",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs 的 Honcho 為智慧體提供關於你的長期記憶，你連線的其他 AI 工具也可以共享。智慧體儲存所學內容，Honcho 據此推理，建置你的偏好、目標和工作方式的模型。智慧體在開始前會向它提問。OpenBot 智慧體也有自己的記憶；Honcho 是跟隨你到其他工具的記憶。智慧體儲存的訊息會發送到你的 Honcho 帳戶。",
+    "Plastic Labs 的 Honcho 為智慧體提供關於你的長期記憶，你連線的其他 AI 工具也可以共享。智慧體儲存所學內容，Honcho 據此推理，建置你的偏好、目標和工作方式的模型。智慧體在開始前會向它提問。OpenBiz 智慧體也有自己的記憶；Honcho 是跟隨你到其他工具的記憶。智慧體儲存的訊息會發送到你的 Honcho 帳戶。",
   "marketplace.plugin.honcho.app": "透過一個 MCP 伺服器，在 Honcho 工作區中儲存和查詢長期記憶。",
   "marketplace.plugin.honcho.prompt.recall": "開始之前，問問 Honcho 它對我喜歡的工作方式瞭解多少。",
   "marketplace.plugin.honcho.prompt.save": "把這個對話中的決定儲存到 Honcho。",
@@ -241,7 +241,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "在 app.honcho.dev 建立金鑰。",
   "marketplace.plugin.hindsight.tagline": "隨時間學習的記憶",
   "marketplace.plugin.hindsight.description":
-    "Vectorize 的 Hindsight 為智慧體提供 Hindsight Cloud 中的長期記憶。智慧體保留事實和事件，按含義、時間和實體回憶它們，並對其進行反思以形成心智模型。記憶儲存在記憶庫中，智慧體可以為每個專案或每個人建立一個記憶庫。OpenBot 智慧體也有自己的記憶；Hindsight 是你連線的其他 AI 工具可以共享的記憶。智慧體保留的內容會發送到你的 Hindsight Cloud 帳戶。",
+    "Vectorize 的 Hindsight 為智慧體提供 Hindsight Cloud 中的長期記憶。智慧體保留事實和事件，按含義、時間和實體回憶它們，並對其進行反思以形成心智模型。記憶儲存在記憶庫中，智慧體可以為每個專案或每個人建立一個記憶庫。OpenBiz 智慧體也有自己的記憶；Hindsight 是你連線的其他 AI 工具可以共享的記憶。智慧體保留的內容會發送到你的 Hindsight Cloud 帳戶。",
   "marketplace.plugin.hindsight.app": "透過一個 MCP 伺服器，在 Hindsight Cloud 記憶庫中保留、回憶和反思記憶。",
   "marketplace.plugin.hindsight.prompt.recall": "開始之前，從 Hindsight 中回憶我們對這個專案的瞭解。",
   "marketplace.plugin.hindsight.prompt.retain": "把這個對話中的決定和未解決的問題保留到 Hindsight。",
@@ -257,7 +257,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "把營銷圖示按 2 倍匯出，用於應用打包。",
   "marketplace.plugin.paper.tagline": "基於 HTML 與 CSS 的設計畫布",
   "marketplace.plugin.paper.description":
-    "Paper 讓助手讀寫 Paper Desktop 中開啟的設計檔案：檢查畫板、選區、計算樣式、JSX 與 token，並建立或修改畫框、文字和樣式。請先安裝 Paper Desktop，開啟一次，並在開始前開啟一個檔案。OpenBot 會啟動 Paper Desktop 安裝的 Paper CLI。Paper 不需要金鑰。寫入類工具會改動目前檔案，因此每次批准前請先核對。",
+    "Paper 讓助手讀寫 Paper Desktop 中開啟的設計檔案：檢查畫板、選區、計算樣式、JSX 與 token，並建立或修改畫框、文字和樣式。請先安裝 Paper Desktop，開啟一次，並在開始前開啟一個檔案。OpenBiz 會啟動 Paper Desktop 安裝的 Paper CLI。Paper 不需要金鑰。寫入類工具會改動目前檔案，因此每次批准前請先核對。",
   "marketplace.plugin.paper.app":
     "透過 Paper CLI 轉發的本機 MCP 伺服器讀寫已開啟的 Paper Desktop 檔案。需要 Paper Desktop，並開啟一個檔案。",
   "marketplace.plugin.paper.prompt.implement": "按我們的程式碼規範，在這個程式碼庫裡實現選中的 Paper 畫框。",
@@ -288,7 +288,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "總結我的客服語音智慧體最近十次對話。",
   "marketplace.plugin.appleApps.tagline": "Mac 上的郵件、日曆等",
   "marketplace.plugin.appleApps.description":
-    "Apple apps 讓助手使用這台 Mac 上的郵件、日曆、通訊錄、提醒事項、備忘錄、資訊和 Safari。它僅適用於 macOS。OpenBot 會啟動 mcp-icloud，這是一個社群伺服器，不是 Apple 或 OpenBot 製作的。該伺服器在這台電腦上透過 AppleScript 控制這些應用，不需要帳號和金鑰。安裝時，OpenBot 可以一次性向 macOS 請求訪問所有這些應用，每個應用顯示一次提示。如果不這樣做，macOS 會在助手第一次使用某個應用時詢問。如需之後更改，開啟系統設定 › 隱私與安全性 › 自動化。助手可以傳送郵件和 iMessage，並修改或刪除日程、聯絡人和提醒事項，因此請在批准前檢查每次寫入。工具讀取的內容（例如郵件正文）會發送給助手的模型供應商。",
+    "Apple apps 讓助手使用這台 Mac 上的郵件、日曆、通訊錄、提醒事項、備忘錄、資訊和 Safari。它僅適用於 macOS。OpenBiz 會啟動 mcp-icloud，這是一個社群伺服器，不是 Apple 或 OpenBiz 製作的。該伺服器在這台電腦上透過 AppleScript 控制這些應用，不需要帳號和金鑰。安裝時，OpenBiz 可以一次性向 macOS 請求訪問所有這些應用，每個應用顯示一次提示。如果不這樣做，macOS 會在助手第一次使用某個應用時詢問。如需之後更改，開啟系統設定 › 隱私與安全性 › 自動化。助手可以傳送郵件和 iMessage，並修改或刪除日程、聯絡人和提醒事項，因此請在批准前檢查每次寫入。工具讀取的內容（例如郵件正文）會發送給助手的模型供應商。",
   "marketplace.plugin.appleApps.app":
     "透過本機 mcp-icloud 伺服器使用郵件、日曆、通訊錄、提醒事項、備忘錄、資訊和 Safari。需要 macOS 和自動化權限。",
   "marketplace.plugin.appleApps.prompt.unread": "總結我今天在 Apple 郵件中的未讀郵件。",
@@ -561,7 +561,7 @@ export const messages = {
   "marketplace.skills.origin.github": "來自 GitHub · {repository}",
   "marketplace.skills.github.search": "搜尋，或貼上 GitHub 連結",
   "marketplace.skills.github.reading": "正在儲存庫中查詢技能",
-  "marketplace.skills.github.trust": "OpenBot 未審核來自 GitHub 的技能。新增前請先閱讀技能內容。",
+  "marketplace.skills.github.trust": "OpenBiz 未審核來自 GitHub 的技能。新增前請先閱讀技能內容。",
   "marketplace.skills.github.source": "GitHub · {repository}，提交 {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "在 GitHub 上開啟 {repository}",

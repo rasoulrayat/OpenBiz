@@ -18,8 +18,8 @@ export const messages = {
   "notification.channelMessage": "發來一條訊息。",
   "notification.usageLimit.title": "{provider} 帳號已達上限",
   "notification.usageLimit.body": {
-    one: "{count} 個助手在等待，OpenBot 稍後會重試。",
-    other: "{count} 個助手在等待，OpenBot 稍後會重試。",
+    one: "{count} 個助手在等待，OpenBiz 稍後會重試。",
+    other: "{count} 個助手在等待，OpenBiz 稍後會重試。",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} 個助手在等待，{reset} 重置。",
@@ -30,7 +30,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}：CPU 佔用 {percent}",
   "notification.machineAlert.body": "已超過 {level} 的警報閾值。請檢視「伺服器設定 > 儲存」。",
   "notification.test": "通知功能正常。",
-  "notification.welcome": "當助手需要你時，OpenBot 會在這裡通知你。",
+  "notification.welcome": "當助手需要你時，OpenBiz 會在這裡通知你。",
   "notification.toast.region": "通知",
   "notification.toast.close": "關閉通知",
 } as const satisfies PartialTranslation<typeof source>;

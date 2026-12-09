@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 선택 · Space 표시 · Enter 보내기 · Esc 돌아가기",
   "prompt.inbox.count": { other: "요청 {count}개" },
   "prompt.approval.cut":
-    "이 카드에는 요청의 앞부분만 표시되어 거부만 할 수 있어요. 허용 버튼이 곧 나타나지 않으면 서버의 OpenBot을 업데이트해 주세요.",
+    "이 카드에는 요청의 앞부분만 표시되어 거부만 할 수 있어요. 허용 버튼이 곧 나타나지 않으면 서버의 OpenBiz을 업데이트해 주세요.",
   "prompt.approval.report.bugHeadline": "버그를 찾으셨나요? 고쳐 봅시다.",
   "prompt.approval.report.ideaHeadline": "아이디어가 있나요? 실현해 봅시다.",
   "prompt.approval.report.dontSend": "나중에",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "{host}에서 단계를 완료해 주세요",
   "prompt.browser.cancelled": "취소됨",
   "prompt.browser.reload":
-    "OpenBot이 비밀번호 또는 코드를 끝까지 입력하지 못했어요. 입력란이 다시 비어 있을 수 있어요. 모든 값을 다시 입력하고 페이지의 확인 단계를 마쳐 주세요. 로그인을 마친 다음 “완료했어요”를 선택하기 전에 브라우저 페이지를 새로 고쳐 주세요. 페이지를 새로 고칠 때까지 페이지 검사가 차단돼요.",
+    "OpenBiz이 비밀번호 또는 코드를 끝까지 입력하지 못했어요. 입력란이 다시 비어 있을 수 있어요. 모든 값을 다시 입력하고 페이지의 확인 단계를 마쳐 주세요. 로그인을 마친 다음 “완료했어요”를 선택하기 전에 브라우저 페이지를 새로 고쳐 주세요. 페이지를 새로 고칠 때까지 페이지 검사가 차단돼요.",
   "prompt.browser.continuing": "{name}이(가) 이어서 진행하는 중이에요.",
   "prompt.browser.cancelledBody": "브라우저 단계가 취소되었어요.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host}에서 {server}의 로그인을 차단했어요",
   "prompt.browser.signInBlocked.cancelledTitle": "{host} 로그인이 취소되었어요",
   "prompt.browser.signInBlocked.body":
-    "이 컴퓨터에서 로그인해 주세요. OpenBot은 {host} 로그인 정보만 {server}에 보내고, {name}이(가) 이어서 진행해요.",
+    "이 컴퓨터에서 로그인해 주세요. OpenBiz은 {host} 로그인 정보만 {server}에 보내고, {name}이(가) 이어서 진행해요.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host}은(는) 서버에서의 로그인을 받지 않아요. 내 컴퓨터의 OpenBot 데스크톱 앱에서 이 채팅을 열고 그곳에서 로그인해 주세요. 그러면 {name}이(가) 이어서 진행해요.",
+    "{host}은(는) 서버에서의 로그인을 받지 않아요. 내 컴퓨터의 OpenBiz 데스크톱 앱에서 이 채팅을 열고 그곳에서 로그인해 주세요. 그러면 {name}이(가) 이어서 진행해요.",
   "prompt.browser.signInBlocked.cancelledBody": "로그인이 취소되었어요.",
   "prompt.browser.signInBlocked.waiting": "로그인을 기다리는 중",
   "prompt.browser.signInBlocked.waitingButton": "로그인을 기다리는 중…",

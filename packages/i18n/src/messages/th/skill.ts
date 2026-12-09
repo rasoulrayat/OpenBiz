@@ -13,7 +13,7 @@ export const messages = {
   "skill.loadingDetails": "กำลังโหลดรายละเอียด…",
   "skill.emptyEnabled": "เอเจนต์นี้ไม่มีสกิลที่เปิดใช้",
   "skill.emptyAssigned": "เอเจนต์นี้ยังไม่มีสกิลที่กำหนด",
-  "skill.folderSkill": "OpenBot ไม่ได้ติดตั้งสกิลนี้ แก้ไขหรือนำออกได้ที่ {location}",
+  "skill.folderSkill": "OpenBiz ไม่ได้ติดตั้งสกิลนี้ แก้ไขหรือนำออกได้ที่ {location}",
   "skill.moreFor": "เพิ่มเติมสำหรับ {name}",
   "skill.update": "อัปเดต",
   "skill.updateName": "อัปเดต {name}",
@@ -35,7 +35,7 @@ export const messages = {
   "skill.confirm.replaceBody": "การอัปเดตสกิลนี้จะแทนที่ไฟล์ในเครื่องด้วยแพ็กเกจสกิลล่าสุด การแก้ไขของคุณในโฟลเดอร์สกิลนี้จะหายไป",
   "skill.confirm.removeModifiedBody":
     "สกิลนี้มีการเปลี่ยนแปลงในเครื่องอยู่ในเวิร์กสเปซของเอเจนต์ การนำออกจะลบไฟล์เหล่านั้น ข้อความแชทเดิมยังอยู่",
-  "skill.confirm.removeBody": "OpenBot จะนำสกิลนี้ออกจากเอเจนต์ ประวัติแชทยังอยู่",
+  "skill.confirm.removeBody": "OpenBiz จะนำสกิลนี้ออกจากเอเจนต์ ประวัติแชทยังอยู่",
   "skill.confirm.replace": "แทนที่สกิล",
   "skill.confirm.remove": "นำสกิลออก",
 
@@ -73,5 +73,5 @@ export const messages = {
   "skill.marketplace.undone": "ยกเลิกการเปลี่ยนแปลงของ {name} แล้ว",
   "skill.marketplace.confirmAgents": "เอเจนต์: {agents}",
   "skill.marketplace.limitReason": "เอเจนต์หนึ่งตัวมีสกิลได้สูงสุด {limit} รายการ",
-  "skill.marketplace.cannotRemove": "OpenBot นำสกิลในตัวหรือสกิลที่ไม่ได้ติดตั้งโดย OpenBot ออกไม่ได้",
+  "skill.marketplace.cannotRemove": "OpenBiz นำสกิลในตัวหรือสกิลที่ไม่ได้ติดตั้งโดย OpenBiz ออกไม่ได้",
 } as const satisfies PartialTranslation<typeof source>;

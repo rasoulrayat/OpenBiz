@@ -3,7 +3,7 @@ import type { messages as source } from "../en/settings";
 
 export const messages = {
   "settings.language.title": "Langue",
-  "settings.language.description": "OpenBot affiche les menus, les boutons et les messages dans cette langue.",
+  "settings.language.description": "OpenBiz affiche les menus, les boutons et les messages dans cette langue.",
   "settings.language.system": "Langue du système",
   "settings.appearance.title": "Apparence",
   "settings.appearance.theme.title": "Thème",
@@ -16,7 +16,7 @@ export const messages = {
   "settings.appearance.transparentWindow.description":
     "Affiche le bureau flouté derrière la fenêtre. Les sites et les menus suivent alors le thème de l’app.",
   "settings.interfaceSize.title": "Taille de l’interface",
-  "settings.interfaceSize.description": "La taille du texte et des commandes dans OpenBot.",
+  "settings.interfaceSize.description": "La taille du texte et des commandes dans OpenBiz.",
   "settings.interfaceFont.title": "Police de l’interface",
   "settings.interfaceFont.description": "La police des menus, des discussions et des réglages.",
   "settings.interfaceFont.default": "Par défaut (Inter)",
@@ -32,7 +32,7 @@ export const messages = {
   "settings.movingFaces.description":
     "Les visages des agents clignent et bougent. Immobiles au départ sur un ordinateur sans GPU.",
   "settings.startupAnimation.title": "Animation de démarrage",
-  "settings.startupAnimation.description": "Affiche l’animation des agents pendant l’ouverture d’OpenBot.",
+  "settings.startupAnimation.description": "Affiche l’animation des agents pendant l’ouverture d’OpenBiz.",
   "settings.logoColor.title": "Couleur du logo",
   "settings.logoColor.description": "Affichée dans le Dock, la barre des tâches et l’îlot dynamique.",
   "settings.logoColor.buildNote":
@@ -95,12 +95,12 @@ export const messages = {
   "settings.bubbleStyle.classic": "Classique",
   "settings.appBehavior.title": "Comportement de l’application",
   "settings.conversations.title": "Conversations",
-  "settings.launchAtLogin.title": "Lancer OpenBot à l’ouverture de session",
+  "settings.launchAtLogin.title": "Lancer OpenBiz à l’ouverture de session",
   "settings.launchAtLogin.description": "Ouvrir l’application lorsque vous vous connectez à cet ordinateur.",
-  "settings.keepRunning.title": "Garder OpenBot actif en arrière-plan",
+  "settings.keepRunning.title": "Garder OpenBiz actif en arrière-plan",
   "settings.keepRunning.description": "Poursuivre les tâches en cours après la fermeture de la fenêtre.",
-  "settings.menuBar.title": "Afficher OpenBot dans la barre des menus",
-  "settings.menuBar.description": "Ouvrir ou quitter OpenBot depuis une icône dans la barre des menus.",
+  "settings.menuBar.title": "Afficher OpenBiz dans la barre des menus",
+  "settings.menuBar.description": "Ouvrir ou quitter OpenBiz depuis une icône dans la barre des menus.",
   "settings.keepAwake.title": "Empêcher la mise en veille",
   "settings.keepAwake.description":
     "Les routines s’exécutent à l’heure tant que l’ordinateur est branché. L’écran peut quand même s’éteindre.",
@@ -120,13 +120,13 @@ export const messages = {
     "Désactivez-la si l’îlot dynamique ou le dock des agents affiche des taches noires. Les animations sont moins fluides sans elle.",
   "settings.useGpu.restartTitle": "Redémarrage nécessaire",
   "settings.useGpu.restartDescription":
-    "OpenBot applique ce choix après un redémarrage. Il redémarre quand les agents sont inactifs.",
-  "settings.useGpu.restart": "Redémarrer OpenBot",
+    "OpenBiz applique ce choix après un redémarrage. Il redémarre quand les agents sont inactifs.",
+  "settings.useGpu.restart": "Redémarrer OpenBiz",
   "settings.externalLinks.title": "Ouvrir les liens externes dans",
   "settings.externalLinks.description":
-    "Les liens des discussions, des pages de connexion et de facturation s’ouvrent ici. Avec OpenBot, seuls les liens des discussions de la fenêtre principale avec des agents de cet ordinateur s’ouvrent dans OpenBot. Les autres liens s’ouvrent dans le navigateur par défaut.",
+    "Les liens des discussions, des pages de connexion et de facturation s’ouvrent ici. Avec OpenBiz, seuls les liens des discussions de la fenêtre principale avec des agents de cet ordinateur s’ouvrent dans OpenBiz. Les autres liens s’ouvrent dans le navigateur par défaut.",
   "settings.externalLinks.defaultBrowser": "Navigateur par défaut",
-  "settings.externalLinks.openbot": "OpenBot",
+  "settings.externalLinks.openbot": "OpenBiz",
   "settings.externalLinks.defaultBrowserNamed": "Navigateur par défaut ({name})",
   "settings.externalLinks.otherApp": "Autre app…",
   "settings.externalLinks.command": "Commande…",
@@ -170,9 +170,9 @@ export const messages = {
   "settings.agentDefaults.agentLabel": "{setting} pour {agent}",
   "settings.agentDefaults.loadFailed": "Impossible de lire les agents.",
   "settings.commitCoAuthor.sectionTitle": "Commits Git",
-  "settings.commitCoAuthor.title": "Créditer OpenBot dans les commits",
+  "settings.commitCoAuthor.title": "Créditer OpenBiz dans les commits",
   "settings.commitCoAuthor.description":
-    "Les agents ajoutent OpenBot comme coauteur de leurs commits. Vous restez l’auteur.",
+    "Les agents ajoutent OpenBiz comme coauteur de leurs commits. Vous restez l’auteur.",
   "settings.planStart.title": "Démarrer le travail",
   "settings.planStart.wait": "Quand j’appuie sur Démarrer",
   "settings.planStart.after": "Après {time}",
@@ -197,7 +197,7 @@ export const messages = {
     "Le nombre maximal de messages et d’exécutions de routines que les scripts locaux peuvent envoyer à chaque agent en une heure.",
   "settings.backgroundProcesses.title": "Processus en arrière-plan",
   "settings.backgroundProcesses.description":
-    "Programmes que les agents ont lancés et laissés en marche, comme des serveurs de développement. Ils continuent après la fin du chat et quand vous quittez OpenBot.",
+    "Programmes que les agents ont lancés et laissés en marche, comme des serveurs de développement. Ils continuent après la fin du chat et quand vous quittez OpenBiz.",
   "settings.backgroundProcesses.empty": "Aucun programme d’agent n’est en marche.",
   "settings.backgroundProcesses.loadFailed": "Impossible de lire les processus en arrière-plan.",
   "settings.backgroundProcesses.noAgent": "Aucun agent",
@@ -225,7 +225,7 @@ export const messages = {
   "settings.notificationMatrix.offline": "Hors ligne",
   "settings.notificationMatrix.thisComputerOnly": "Cet ordinateur uniquement",
   "settings.notificationMatrix.thisBrowserOnly": "Ce navigateur uniquement",
-  "settings.notificationMatrix.updateServer": "Mettez à jour OpenBot sur ce serveur pour choisir des agents",
+  "settings.notificationMatrix.updateServer": "Mettez à jour OpenBiz sur ce serveur pour choisir des agents",
   "settings.notificationMatrix.loading": "Chargement des agents…",
   "settings.notificationMatrix.loadFailed": "Impossible de charger les agents de ce serveur.",
   "settings.notificationRules.defaultsDescription":
@@ -266,7 +266,7 @@ export const messages = {
   "settings.notificationRules.betweenDevices": "Entre appareils",
   "settings.notificationRules.phoneWhenAway": "Envoyer à mon téléphone seulement quand je suis absent",
   "settings.notificationRules.phoneWhenAwayDetail":
-    "Quand vous utilisez OpenBot sur un ordinateur, votre téléphone et votre montre restent silencieux. Ils reçoivent la notification quand vous êtes absent.",
+    "Quand vous utilisez OpenBiz sur un ordinateur, votre téléphone et votre montre restent silencieux. Ils reçoivent la notification quand vous êtes absent.",
   "settings.notificationRules.awayAfter": "Absent après",
   "settings.notificationRules.awayAfterDetail": "Temps sans clavier ni souris sur l'ordinateur.",
   "settings.notificationRules.awaySeconds": "{seconds} s",
@@ -308,7 +308,7 @@ export const messages = {
   "settings.notificationRules.noteAgent": "Aussi dans les réglages de l'agent.",
   "settings.notificationRules.removeException": "Supprimer l'exception",
   "settings.notificationRules.olderServers":
-    "Ces serveurs ont besoin d'une mise à jour d'OpenBot pour les choix ci-dessus.",
+    "Ces serveurs ont besoin d'une mise à jour d'OpenBiz pour les choix ci-dessus.",
   "settings.desktopNotifications.title": "Notifications de bureau",
   "settings.desktopNotifications.description": "Afficher une notification lorsqu’un agent a besoin de votre attention.",
   "settings.notificationPreview.title": "Afficher l’aperçu du message",
@@ -316,7 +316,7 @@ export const messages = {
     "Afficher dans les notifications le début de la réponse ou de la question de l’agent.",
   "settings.testNotification.title": "Notification de test",
   "settings.testNotification.description":
-    "En afficher une maintenant. Si elle n’apparaît pas, autorisez les notifications d’OpenBot dans les réglages du système.",
+    "En afficher une maintenant. Si elle n’apparaît pas, autorisez les notifications d’OpenBiz dans les réglages du système.",
   "settings.testNotification.action": "Envoyer un test",
   "settings.testNotification.failed": "Impossible d’afficher une notification.",
   "settings.testNotification.openSettings": "Ouvrir les réglages du système",
@@ -340,12 +340,12 @@ export const messages = {
     "Afficher l’activité des agents et les éléments nécessitant votre attention en haut de chaque écran.",
   "settings.notch.xwayland.title": "Redémarrage requis",
   "settings.notch.xwayland.description":
-    "Sous Wayland, OpenBot doit utiliser XWayland pour afficher l’îlot dynamique au-dessus des autres apps. D’ici là, l’îlot ne s’affiche pas.",
+    "Sous Wayland, OpenBiz doit utiliser XWayland pour afficher l’îlot dynamique au-dessus des autres apps. D’ici là, l’îlot ne s’affiche pas.",
   "settings.notch.xwayland.unsupported":
     "Sur ce bureau Wayland, l’îlot dynamique ne peut pas s’afficher au-dessus des autres apps.",
   "settings.notch.xwayland.restart": "Redémarrer",
   "settings.notch.idle.title": "Afficher l’îlot au repos",
-  "settings.notch.idle.description": "Afficher le logo OpenBot et un message d’accueil lorsqu’aucun état n’est actif.",
+  "settings.notch.idle.description": "Afficher le logo OpenBiz et un message d’accueil lorsqu’aucun état n’est actif.",
   "settings.notch.displays.title": "Afficher sur les écrans supplémentaires",
   "settings.notch.displays.description": "Afficher l’îlot dynamique sur les écrans externes connectés.",
   "settings.notch.haptics.title": "Retour haptique",
@@ -366,22 +366,22 @@ export const messages = {
   "settings.agentDock.show.description": "Affiche vos agents sur le bord de l’écran, prêts pour une discussion rapide.",
   "settings.agentDock.placement.title": "Position",
   "settings.agentDock.placement.description":
-    "« Au-dessus des autres apps » garde le dock à l’écran quand OpenBot est en arrière-plan.",
+    "« Au-dessus des autres apps » garde le dock à l’écran quand OpenBiz est en arrière-plan.",
   "settings.agentDock.placement.screen": "Au-dessus des autres apps",
-  "settings.agentDock.placement.window": "Dans la fenêtre OpenBot",
+  "settings.agentDock.placement.window": "Dans la fenêtre OpenBiz",
   "settings.agentDock.xwayland.title": "Redémarrage requis",
   "settings.agentDock.xwayland.description":
-    "Sous Wayland, OpenBot doit utiliser XWayland pour afficher le dock au-dessus des autres apps. D’ici là, le dock s’affiche dans la fenêtre OpenBot.",
+    "Sous Wayland, OpenBiz doit utiliser XWayland pour afficher le dock au-dessus des autres apps. D’ici là, le dock s’affiche dans la fenêtre OpenBiz.",
   "settings.agentDock.xwayland.unsupported":
-    "Sur ce bureau Wayland, le dock ne peut pas s’afficher au-dessus des autres apps. Il s’affiche dans la fenêtre OpenBot.",
+    "Sur ce bureau Wayland, le dock ne peut pas s’afficher au-dessus des autres apps. Il s’affiche dans la fenêtre OpenBiz.",
   "settings.agentDock.xwayland.restart": "Redémarrer",
-  "settings.agentDock.noCompositor.title": "Dans la fenêtre OpenBot",
+  "settings.agentDock.noCompositor.title": "Dans la fenêtre OpenBiz",
   "settings.agentDock.noCompositor.description":
-    "Votre bureau ne peut pas afficher de fenêtres transparentes : le dock s’affiche donc dans la fenêtre OpenBot. Pour l’afficher au-dessus des autres apps, activez les effets de bureau (un compositeur) dans les réglages du système, puis redémarrez OpenBot.",
+    "Votre bureau ne peut pas afficher de fenêtres transparentes : le dock s’affiche donc dans la fenêtre OpenBiz. Pour l’afficher au-dessus des autres apps, activez les effets de bureau (un compositeur) dans les réglages du système, puis redémarrez OpenBiz.",
   "settings.agentDock.display.title": "Écran",
   "settings.agentDock.display.description":
-    "Si cet écran n’est pas connecté, le dock passe sur l’écran de la fenêtre OpenBot.",
-  "settings.agentDock.display.window": "Avec la fenêtre OpenBot",
+    "Si cet écran n’est pas connecté, le dock passe sur l’écran de la fenêtre OpenBiz.",
+  "settings.agentDock.display.window": "Avec la fenêtre OpenBiz",
   "settings.agentDock.display.primary": "Écran principal",
   "settings.agentDock.display.all": "Tous les écrans",
   "settings.agentDock.display.unnamed": "Écran {number}",
@@ -409,24 +409,24 @@ export const messages = {
   "settings.agentDock.agents.empty": "Ce serveur n’a pas encore d’agents.",
   "settings.analytics.title": "Lier les données analytiques à mon compte",
   "settings.analytics.description":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBot avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBiz avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
   "settings.analytics.webDescription":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBot avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’OpenBiz avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
   "settings.tab.general.title": "Général",
-  "settings.tab.general.description": "Choisir le fonctionnement des discussions et ce qu’OpenBot partage.",
+  "settings.tab.general.description": "Choisir le fonctionnement des discussions et ce qu’OpenBiz partage.",
   "settings.tab.agents.title": "Agents",
   "settings.tab.agents.description":
     "Choisir ce que les agents de cet ordinateur peuvent faire quand vous ne le réglez pas pour un agent.",
   "settings.tab.notifications.title": "Notifications",
-  "settings.tab.notifications.description": "Choisir comment OpenBot vous alerte.",
+  "settings.tab.notifications.description": "Choisir comment OpenBiz vous alerte.",
   "settings.tab.voice.title": "Voix",
   "settings.tab.voice.description":
     "Dictée dans la zone de message. Les modèles locaux s’exécutent sur cet ordinateur ; ElevenLabs et Groq s’exécutent dans le cloud.",
   "settings.tab.computerUse.title": "Computer Use",
   "settings.tab.computerUse.description":
-    "Autoriser les agents de l'OpenBot de cet ordinateur à voir et utiliser ses apps. Les agents d'un autre serveur utilisent l'ordinateur de ce serveur.",
+    "Autoriser les agents de l'OpenBiz de cet ordinateur à voir et utiliser ses apps. Les agents d'un autre serveur utilisent l'ordinateur de ce serveur.",
   "settings.tab.profile.title": "Profil",
-  "settings.tab.profile.description": "Gérer votre apparence dans OpenBot.",
+  "settings.tab.profile.description": "Gérer votre apparence dans OpenBiz.",
   "settings.tab.mobileConnect.title": "Appli mobile",
   "settings.tab.mobileConnect.description": "Se connecter en toute sécurité depuis votre téléphone.",
   "settings.tab.dynamicIsland.title": "Îlot dynamique",
@@ -434,14 +434,14 @@ export const messages = {
   "settings.tab.agentDock.title": "Dock des agents",
   "settings.tab.agentDock.description": "Choisissez où le dock s’affiche et quels agents il contient.",
   "settings.tab.updates.title": "Mises à jour",
-  "settings.tab.updates.description": "Garder OpenBot à jour sur cet ordinateur.",
+  "settings.tab.updates.description": "Garder OpenBiz à jour sur cet ordinateur.",
   "settings.tab.billing.title": "Facturation",
   "settings.tab.billing.description": "Licence, offres des serveurs, moyen de paiement et factures.",
   "settings.tab.hostedServers.title": "Serveurs hébergés",
   "settings.tab.hostedServers.description":
     "Créer des serveurs OpenBot qui fonctionnent quand cet ordinateur est éteint.",
   "settings.tab.appearance.description": "Choisir le thème, les couleurs, la langue et les polices.",
-  "settings.tab.appBehavior.description": "Choisir comment OpenBot démarre et fonctionne sur cet ordinateur.",
+  "settings.tab.appBehavior.description": "Choisir comment OpenBiz démarre et fonctionne sur cet ordinateur.",
   "settings.appearance.colorsTitle": "Couleurs",
   "settings.appearance.textTitle": "Langue et texte",
   "settings.appBehavior.startTitle": "Démarrage et sortie",
@@ -574,14 +574,14 @@ export const messages = {
   "settings.profile.edit.title": "Modifier le profil",
   "settings.profile.share.action": "Partager",
   "settings.profile.share.title": "Partager votre activité",
-  "settings.profile.share.imageAlt": "Votre activité OpenBot des six derniers mois",
+  "settings.profile.share.imageAlt": "Votre activité OpenBiz des six derniers mois",
   "settings.profile.share.copy": "Copier l’image",
   "settings.profile.share.save": "Enregistrer l’image",
   "settings.profile.share.copied": "Image copiée",
   "settings.profile.share.copyFailed": "Impossible de copier l’image.",
   "settings.profile.share.createFailed": "Impossible de créer l’image.",
   "settings.profile.share.fileName": "openbot-activity.png",
-  "settings.profile.share.caption": "Mes six derniers mois avec OpenBot",
+  "settings.profile.share.caption": "Mes six derniers mois avec OpenBiz",
   "settings.profile.activity.title": "Activité sur cet ordinateur",
   "settings.profile.activity.activeDays": {
     one: "{count} jour actif sur un an",
@@ -619,7 +619,7 @@ export const messages = {
   "settings.profile.models.title": "Utilisation des modèles",
   "settings.profile.account.title": "Compte",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Utilisé pour vous connecter à OpenBot.",
+  "settings.profile.email.description": "Utilisé pour vous connecter à OpenBiz.",
   "settings.profile.sessions.title": "Sessions du compte",
   "settings.profile.sessions.description":
     "Les sessions restent connectées jusqu’à ce que vous vous déconnectiez ou que vous les déconnectiez. La déconnexion met aussi fin aux connexions distantes actives de ce compte.",
@@ -638,10 +638,10 @@ export const messages = {
   "settings.profile.sessions.disconnectConfirm.title": "Déconnecter cette session ?",
   "settings.profile.sessions.disconnectConfirm.description":
     "Cet appareil est déconnecté de votre compte. Il doit se connecter à nouveau pour accéder au compte.",
-  "settings.updates.title": "Mises à jour d’OpenBot",
+  "settings.updates.title": "Mises à jour d’OpenBiz",
   "settings.updates.earlyAccess.title": "Accès anticipé",
   "settings.updates.earlyAccess.description":
-    "OpenBot reçoit chaque version pendant son déploiement, avant la plupart des ordinateurs.",
+    "OpenBiz reçoit chaque version pendant son déploiement, avant la plupart des ordinateurs.",
   "settings.updates.version": "Version {version}",
   "settings.updates.versionUnknown": "Inconnue",
   "settings.updates.earlyAccess.unstable": "Peut être instable",
@@ -653,7 +653,7 @@ export const messages = {
   "settings.updates.managed.title": "Géré par Host Manager",
   "settings.updates.managed.description":
     "Les mises à jour de ce Mac sont gérées automatiquement par OpenBot Host Manager. Tous les utilisateurs partagent la même application OpenBot et sont mis à jour ensemble lorsque les utilisateurs enregistrés sont inactifs.",
-  "settings.updates.target.latest": "La dernière mise à jour d’OpenBot",
+  "settings.updates.target.latest": "La dernière mise à jour d’OpenBiz",
   "settings.updates.host.upToDate": "À jour. OpenBot Host Manager maintient ce Mac à jour.",
   "settings.updates.host.ready":
     "{target} est téléchargée. En attente de l’inactivité des autres utilisateurs de ce Mac.",
@@ -669,21 +669,21 @@ export const messages = {
   "settings.updates.status.downloadingProgress": "Téléchargement de {target} · {progress}",
   "settings.updates.status.ready": "{target} est prête. Redémarrez pour l’appliquer.",
   "settings.updates.status.installing": "Redémarrage pour appliquer {target}…",
-  "settings.updates.status.upToDate": "OpenBot est à jour sur le canal Stable.",
-  "settings.updates.status.upToDateEarlyAccess": "OpenBot est à jour sur le canal Accès anticipé.",
+  "settings.updates.status.upToDate": "OpenBiz est à jour sur le canal Stable.",
+  "settings.updates.status.upToDateEarlyAccess": "OpenBiz est à jour sur le canal Accès anticipé.",
   "settings.updates.status.staged":
     "{target} est déployé progressivement. Recherchez les mises à jour pour l'obtenir maintenant.",
-  "settings.updates.status.checkFailed": "OpenBot n’a pas pu rechercher les mises à jour. Réessayez.",
+  "settings.updates.status.checkFailed": "OpenBiz n’a pas pu rechercher les mises à jour. Réessayez.",
   "settings.updates.status.unsupported": "Les mises à jour ne sont pas disponibles dans cette version.",
-  "settings.updates.actionFailed": "Impossible de mettre à jour OpenBot.",
+  "settings.updates.actionFailed": "Impossible de mettre à jour OpenBiz.",
   "settings.updates.autoInstall.title": "Installer les mises à jour automatiquement",
   "settings.updates.autoInstall.description":
-    "OpenBot redémarre sur une mise à jour téléchargée quand les agents sont inactifs. Les membres de vos serveurs sont déconnectés brièvement.",
-  "settings.updates.idleRestart.title": "Redémarrer OpenBot",
+    "OpenBiz redémarre sur une mise à jour téléchargée quand les agents sont inactifs. Les membres de vos serveurs sont déconnectés brièvement.",
+  "settings.updates.idleRestart.title": "Redémarrer OpenBiz",
   "settings.updates.idleRestart.relaunchDescription":
-    "OpenBot redémarre quand aucun agent ne travaille. Les nouvelles exécutions de routines attendent jusque-là.",
+    "OpenBiz redémarre quand aucun agent ne travaille. Les nouvelles exécutions de routines attendent jusque-là.",
   "settings.updates.idleRestart.updateDescription":
-    "OpenBot installe {target} quand aucun agent ne travaille. Les nouvelles exécutions de routines attendent jusque-là.",
+    "OpenBiz installe {target} quand aucun agent ne travaille. Les nouvelles exécutions de routines attendent jusque-là.",
   "settings.updates.idleRestart.relaunch": "Redémarrer si inactif",
   "settings.updates.idleRestart.update": "Installer si inactif",
   "settings.updates.allowRemote.title": "Autoriser les mises à jour par les membres du serveur",
@@ -804,7 +804,7 @@ export const messages = {
   "settings.voice.language.automatic": "Automatique",
   "settings.voice.pause.title": "Pause avant l’envoi",
   "settings.voice.pause.description":
-    "Dans une conversation vocale, OpenBot envoie vos mots quand vous arrêtez de parler pendant cette durée. Choisissez une pause plus longue si vous parlez lentement ou vous arrêtez pour réfléchir. La voix en direct Codex détecte la fin elle-même.",
+    "Dans une conversation vocale, OpenBiz envoie vos mots quand vous arrêtez de parler pendant cette durée. Choisissez une pause plus longue si vous parlez lentement ou vous arrêtez pour réfléchir. La voix en direct Codex détecte la fin elle-même.",
   "settings.voice.pause.seconds": "{seconds} s",
   "settings.voice.loadFailed": "Impossible de lire les modèles vocaux.",
   "settings.voice.saveFailed": "Impossible d’enregistrer le réglage vocal. Réessayez.",
@@ -911,7 +911,7 @@ export const messages = {
   "settings.voice.model.noMatches": "Aucun modèle ne correspond à la recherche.",
   "settings.voice.model.noSuggested": "Aucun modèle ici ne connaît bien toutes vos langues.",
   "settings.voice.model.gradeHelp":
-    "Les notes sont l’estimation d’OpenBot de la façon dont un modèle connaît chacune de vos langues, de A (la meilleure) à C. Avec 3 langues ou plus, la ligne affiche la note la plus faible. Un tiret signifie que le modèle ne prend pas en charge la langue.",
+    "Les notes sont l’estimation d’OpenBiz de la façon dont un modèle connaît chacune de vos langues, de A (la meilleure) à C. Avec 3 langues ou plus, la ligne affiche la note la plus faible. Un tiret signifie que le modèle ne prend pas en charge la langue.",
   "settings.voice.model.parakeetUltra.description":
     "Moins d’erreurs que Parakeet TDT, dans les mêmes 25 langues européennes. Détecte seul la langue parlée.",
   "settings.voice.model.qwen.description":
@@ -927,7 +927,7 @@ export const messages = {
     "Les modèles qui connaissent bien ces langues s’affichent en premier, comme suggestions.",
   "settings.voice.languages.edit": "Modifier les langues préférées",
   "settings.voice.languages.dialogDescription":
-    "OpenBot suggère les modèles vocaux qui connaissent le mieux ces langues.",
+    "OpenBiz suggère les modèles vocaux qui connaissent le mieux ces langues.",
   "settings.voice.languages.search": "Rechercher des langues",
   "settings.voice.languages.chosen": "Vos langues",
   "settings.voice.languages.all": "Toutes les langues",
@@ -1000,8 +1000,8 @@ export const messages = {
   "settings.transfer.upload.etaHours": "Environ {hours} h {minutes} min restantes",
   "settings.transfer.import.openFailed": "Impossible d’ouvrir le fichier",
   "settings.transfer.import.contains": "Ce fichier contient",
-  "settings.transfer.import.source": "OpenBot {version} · exporté le {date}",
-  "settings.transfer.import.sourceNoDate": "OpenBot {version}",
+  "settings.transfer.import.source": "OpenBiz {version} · exporté le {date}",
+  "settings.transfer.import.sourceNoDate": "OpenBiz {version}",
   "settings.transfer.import.warnings": "Avant l’import",
   "settings.transfer.import.agentsLabel": "Agents du fichier",
   "settings.transfer.import.nameExists": "Nom déjà utilisé",

@@ -145,7 +145,7 @@ export const messages = {
   "sidebar.delete.pending": "正在刪除…",
   "sidebar.delete.title": "刪除 {name}？",
   "sidebar.delete.agentDescription":
-    "這會從應用中移除該助手及其 OpenBot 對話，該助手的佇列、記憶、自動化任務和工作區都會被刪除。由所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
+    "這會從應用中移除該助手及其 OpenBiz 對話，該助手的佇列、記憶、自動化任務和工作區都會被刪除。由所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
   "sidebar.delete.channelDescription":
     "這會停止該頻道。其歷史記錄會保留在「已刪除的頻道」中，僅供預覽。你可以從那裡恢復。頻道內的助手會被保留。",
   "sidebar.delete.sectionDescription": "該資料夾內的對話和資料夾會上移一級，不會刪除任何助手或頻道。",
@@ -188,6 +188,6 @@ export const messages = {
   "sidebar.community.title": "來坐坐吧。",
   "sidebar.community.body": "AI 的未來裡有你的位置。歡迎加入 Discord 和 X 上的社群。",
   "sidebar.community.joinDiscord": "加入 Discord",
-  "sidebar.community.followX": "在 X 上關注 OpenBot",
+  "sidebar.community.followX": "在 X 上關注 OpenBiz",
   "sidebar.community.dismiss": "關閉社群邀請",
 } as const satisfies PartialTranslation<typeof source>;

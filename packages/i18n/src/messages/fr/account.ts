@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Envoyer un avis",
   "account.menu.signOut": "Se déconnecter",
   "account.menu.signingOut": "Déconnexion…",
-  "account.menu.updateFailed": "Impossible de mettre à jour OpenBot.",
+  "account.menu.updateFailed": "Impossible de mettre à jour OpenBiz.",
   "account.menu.signOutFailed": "Impossible de se déconnecter.",
   "account.usage.title": "Utilisation",
   "account.usage.refresh": "Actualiser",
@@ -129,9 +129,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Le numéro ne correspondait pas, donc personne ne s’est connecté.",
   "account.extensionSignIn.snoozedTitle": "Demandes de connexion suspendues",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot a refusé cette demande. Les nouvelles demandes de connexion de l’extension restent masquées jusqu’à {time}.",
+    "OpenBiz a refusé cette demande. Les nouvelles demandes de connexion de l’extension restent masquées jusqu’à {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot a refusé cette demande. Les nouvelles demandes de connexion de l’extension restent masquées jusqu’à ce que vous les réactiviez dans Réglages > Profil.",
+    "OpenBiz a refusé cette demande. Les nouvelles demandes de connexion de l’extension restent masquées jusqu’à ce que vous les réactiviez dans Réglages > Profil.",
   "account.extensionSignIn.expiredTitle": "Demande expirée",
   "account.extensionSignIn.expiredBody": "L’extension n’attend plus. Recommencez dans l’extension.",
   "account.extensionSignIn.failed": "Impossible de répondre à la demande de connexion.",

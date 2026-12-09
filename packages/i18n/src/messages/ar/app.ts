@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "جارٍ تحميل OpenBot",
+  "app.loading": "جارٍ تحميل OpenBiz",
   "app.leftPanel.resize": "تغيير حجم الشريط الجانبي الأيسر",
   "app.host.thisMac": "جهاز Mac هذا",
   "app.host.thisComputer": "هذا الحاسوب",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "انتهت صلاحية رمز {name}",
   "app.provider.codeExpiredDescription": "لم يُدخَل الرمز في الوقت المحدد. لم يعد ذلك الرمز صالحًا.",
   "app.provider.connectFailed": "تعذّر ربط {name}",
-  "app.provider.connectFailedRetry": "تعذّر على OpenBot ربط {name}. أعد المحاولة.",
+  "app.provider.connectFailedRetry": "تعذّر على OpenBiz ربط {name}. أعد المحاولة.",
   "app.provider.restartFailed": "تعذّرت إعادة تشغيل {name}",
   "app.provider.included": "{name} مضمَّن مع OpenBot.",
   "app.clipboard.copyFailed": "تعذّر نسخ النص.",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "اختر صورة PNG أو JPEG أو GIF أو WebP.",
   "app.avatar.size": "اختر صورة أصغر من 10 MB.",
   "app.avatar.processingUnavailable": "معالجة الصور غير متاحة.",
-  "app.avatar.tooLarge": "تعذّر على OpenBot تصغير هذه الصورة بالقدر الكافي. اختر صورة أبسط.",
-  "app.avatar.processFailed": "تعذّر على OpenBot معالجة هذه الصورة.",
+  "app.avatar.tooLarge": "تعذّر على OpenBiz تصغير هذه الصورة بالقدر الكافي. اختر صورة أبسط.",
+  "app.avatar.processFailed": "تعذّر على OpenBiz معالجة هذه الصورة.",
   "app.chart.total": "الإجمالي",
   "app.modelVariant.default": "افتراضي",
   "app.qrCode.label": "رمز QR",

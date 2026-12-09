@@ -1230,7 +1230,7 @@ function requestDesktopNotificationPermission(
       preference,
       showWelcome: () => {
         if (!Notification.isSupported()) return;
-        showRetainedNotification(new Notification({ title: "OpenBot", body: translate("notification.welcome") }));
+        showRetainedNotification(new Notification({ title: "OpenBiz", body: translate("notification.welcome") }));
       },
     }),
   );
@@ -1318,11 +1318,6 @@ async function presentApplication(): Promise<void> {
       executablePath: process.execPath,
     }),
   );
-  if ((process.platform === "darwin" || process.platform === "win32") && app.isPackaged) {
-    if (!app.setAsDefaultProtocolClient("openbot")) {
-      logger.warn("Unable to register the openbot:// scheme. Invitation links will not open OpenBot.");
-    }
-  }
 }
 
 function centralAuthPrincipalId(state: CentralAuthState): string | null {

@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Invia un feedback",
   "account.menu.signOut": "Esci",
   "account.menu.signingOut": "Uscita in corso…",
-  "account.menu.updateFailed": "Impossibile aggiornare OpenBot.",
+  "account.menu.updateFailed": "Impossibile aggiornare OpenBiz.",
   "account.menu.signOutFailed": "Impossibile uscire.",
   "account.usage.title": "Utilizzo",
   "account.usage.refresh": "Aggiorna",
@@ -129,9 +129,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Il numero non corrispondeva, quindi nessuno ha eseguito l’accesso.",
   "account.extensionSignIn.snoozedTitle": "Richieste di accesso sospese",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste fino a {time}.",
+    "OpenBiz ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste fino a {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste finché non le riattivi in Impostazioni > Profilo.",
+    "OpenBiz ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste finché non le riattivi in Impostazioni > Profilo.",
   "account.extensionSignIn.expiredTitle": "Richiesta scaduta",
   "account.extensionSignIn.expiredBody": "L’estensione ha smesso di attendere. Ricomincia dall’estensione.",
   "account.extensionSignIn.failed": "Impossibile rispondere alla richiesta di accesso.",

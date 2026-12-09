@@ -34,7 +34,7 @@ export const messages = {
   "email.scope.removedHint": "Poczta zostaje na serwerze poczty.",
   "email.scope.removeTitle": "Usunąć {address}?",
   "email.scope.removeBody":
-    "OpenBot przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
+    "OpenBiz przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
   "email.scope.removeConfirm": "Usuń skrzynkę",
   "email.aliases.menu": "Aliasy",
   "email.aliases.title": "Aliasy {address}",
@@ -177,7 +177,7 @@ export const messages = {
   "email.toast.syncTitle": "Wczytywanie poczty {address}",
   "email.toast.syncProgress": "{loaded} z {total}",
   "email.toast.limitedTitle": "Serwer poczty ogranicza {address}",
-  "email.toast.limitedRetry": "OpenBot spróbuje ponownie o {time}",
+  "email.toast.limitedRetry": "OpenBiz spróbuje ponownie o {time}",
 
   "email.compose.new": "Nowy e-mail",
   "email.compose.from": "Od",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "Hasło aplikacji",
   "email.connect.found": "Znaleziono ustawienia dla {provider}.",
   "email.connect.foundServer": "Znaleziono ustawienia serwera.",
-  "email.connect.notFound": "OpenBot nie znalazł ustawień serwera. Wpisz je poniżej.",
+  "email.connect.notFound": "OpenBiz nie znalazł ustawień serwera. Wpisz je poniżej.",
   "email.connect.appPasswordNeeded": "To konto wymaga hasła aplikacji.",
   "email.connect.appPasswordLink": "Utwórz hasło aplikacji",
   "email.connect.servers": "Ustawienia serwera",

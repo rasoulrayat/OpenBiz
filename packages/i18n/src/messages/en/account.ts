@@ -5,7 +5,7 @@ export const messages = defineMessages("account", {
   "account.menu.sendFeedback": "Send feedback",
   "account.menu.signOut": "Sign out",
   "account.menu.signingOut": "Signing out…",
-  "account.menu.updateFailed": "Could not update OpenBot.",
+  "account.menu.updateFailed": "Could not update OpenBiz.",
   "account.menu.signOutFailed": "Could not sign out.",
   "account.usage.title": "Usage",
   "account.usage.refresh": "Refresh",
@@ -140,9 +140,9 @@ export const messages = defineMessages("account", {
   "account.extensionSignIn.blockedBody": "The number did not match, so nobody signed in.",
   "account.extensionSignIn.snoozedTitle": "Sign-in requests snoozed",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot denied this request. New extension sign-in requests stay hidden until {time}.",
+    "OpenBiz denied this request. New extension sign-in requests stay hidden until {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
+    "OpenBiz denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
   "account.extensionSignIn.expiredTitle": "Request expired",
   "account.extensionSignIn.expiredBody": "The extension stopped waiting. Start again in the extension.",
   "account.extensionSignIn.failed": "Could not answer the sign-in request.",

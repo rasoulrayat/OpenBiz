@@ -4,9 +4,9 @@ import type { messages as source } from "../en/vault";
 export const messages = {
   "vault.items.title": "Itens salvos",
   "vault.items.description":
-    "Todos os agentes deste servidor podem usar estes itens. O OpenBot digita senhas, números de cartão e códigos de segurança na página, então os agentes nunca os veem. Os agentes leem as chaves de API de um arquivo, não do chat.",
+    "Todos os agentes deste servidor podem usar estes itens. O OpenBiz digita senhas, números de cartão e códigos de segurança na página, então os agentes nunca os veem. Os agentes leem as chaves de API de um arquivo, não do chat.",
   "vault.items.scopedDescription":
-    "Cada item é para os agentes que você escolher. O OpenBot digita senhas, números de cartão e códigos de segurança na página, então os agentes nunca os veem. Os agentes leem as chaves de API de um arquivo, não do chat. Todos os agentes rodam como o mesmo usuário do sistema, então um agente também pode ler o arquivo de uma chave de API que é para outros agentes.",
+    "Cada item é para os agentes que você escolher. O OpenBiz digita senhas, números de cartão e códigos de segurança na página, então os agentes nunca os veem. Os agentes leem as chaves de API de um arquivo, não do chat. Todos os agentes rodam como o mesmo usuário do sistema, então um agente também pode ler o arquivo de uma chave de API que é para outros agentes.",
   "vault.agents.label": "Agentes",
   "vault.agents.all": "Todos os agentes",
   "vault.agents.some": "{chosen} de {total}",
@@ -102,15 +102,15 @@ export const messages = {
   "vault.importMenu": "Importar de CSV",
   "vault.importTitle": "Importar de um arquivo CSV",
   "vault.importDescription":
-    "Importe logins de um arquivo CSV exportado pelo 1Password, Bitwarden, Chrome, Edge, Firefox, Safari, Apple Passwords, LastPass ou Proton Pass. O OpenBot lê o arquivo neste computador e não o envia.",
+    "Importe logins de um arquivo CSV exportado pelo 1Password, Bitwarden, Chrome, Edge, Firefox, Safari, Apple Passwords, LastPass ou Proton Pass. O OpenBiz lê o arquivo neste computador e não o envia.",
   "vault.importChoose": "Escolher arquivo CSV",
   "vault.importDone": "Importados: {imported}. Ignorados: {skipped}.",
   "vault.unavailableTitle": "Este computador não consegue guardar segredos",
   "vault.unavailableDescription":
-    "O OpenBot criptografa o Vault com o armazenamento seguro do sistema. Configure um chaveiro e depois abra esta página de novo.",
-  "vault.unreadableTitle": "O OpenBot não consegue ler o Vault",
+    "O OpenBiz criptografa o Vault com o armazenamento seguro do sistema. Configure um chaveiro e depois abra esta página de novo.",
+  "vault.unreadableTitle": "O OpenBiz não consegue ler o Vault",
   "vault.unreadableDescription":
-    "O arquivo do Vault está neste computador, mas o OpenBot não consegue descriptografá-lo. Isso pode acontecer quando o chaveiro do sistema muda. Redefina o Vault para começar de novo sem itens.",
+    "O arquivo do Vault está neste computador, mas o OpenBiz não consegue descriptografá-lo. Isso pode acontecer quando o chaveiro do sistema muda. Redefina o Vault para começar de novo sem itens.",
   "vault.link.group": "Contas de pagamento",
   "vault.link.name": "Link",
   "vault.link.connect": "Conectar",
@@ -124,7 +124,7 @@ export const messages = {
     "Os agentes não poderão mais pedir para pagar com o Link. Sua conta do Link e os cartões dela continuam como estão.",
   "vault.reset": "Redefinir Vault",
   "vault.resetTitle": "Redefinir o Vault?",
-  "vault.resetDescription": "O OpenBot exclui o arquivo do Vault e todos os itens nele. Não é possível desfazer.",
+  "vault.resetDescription": "O OpenBiz exclui o arquivo do Vault e todos os itens nele. Não é possível desfazer.",
   "vault.request.private": "Vai para o seu Vault. {agent} nunca vê isso.",
   "vault.request.privateUnnamed": "Vai para o seu Vault. O agente nunca vê isso.",
   "vault.request.addLogin": "Adicionar login",
@@ -144,7 +144,7 @@ export const messages = {
   },
   "vault.twoStep.setupTitle": "Configurar código de duas etapas",
   "vault.twoStep.setupIntro":
-    "No {site}, ative a verificação em duas etapas com um app autenticador. Quando o site mostrar um QR code, dê a chave dele ao OpenBot.",
+    "No {site}, ative a verificação em duas etapas com um app autenticador. Quando o site mostrar um QR code, dê a chave dele ao OpenBiz.",
   "vault.twoStep.keyLabel": "Chave de configuração ou link otpauth://",
   "vault.twoStep.keyHint":
     "A maioria dos sites mostra a chave abaixo do QR code, como “Não consegue escanear?” ou “Digite a chave manualmente”.",
@@ -162,7 +162,7 @@ export const messages = {
   "vault.near.name": "Carteira cripto",
   "vault.near.open": "Abrir carteira cripto",
   "vault.near.connect": "Conectar",
-  "vault.near.signedOut": "Entre no OpenBot para configurar a carteira cripto.",
+  "vault.near.signedOut": "Entre no OpenBiz para configurar a carteira cripto.",
   "vault.near.paused": "Pausado",
   "vault.near.failed": "Não foi possível alterar a carteira cripto.",
   "vault.near.waiting": "Aguardando sua assinatura no navegador…",
@@ -170,7 +170,7 @@ export const messages = {
   "vault.near.openAgain": "Abrir de novo",
   "vault.near.signature.label": "Assinaturas no navegador",
   "vault.near.signature.register": "Criar sua chave de acesso",
-  "vault.near.signature.registerDetail": "Só nos seus dispositivos. O OpenBot nunca a guarda.",
+  "vault.near.signature.registerDetail": "Só nos seus dispositivos. O OpenBiz nunca a guarda.",
   "vault.near.signature.create": "Aprovar a nova carteira",
   "vault.near.signature.createDetail": "Todos os agentes podem pagar até {amount} por dia. Você pode alterar depois.",
   "vault.near.signature.count": "Assinatura {step} de {count} no navegador",
@@ -195,7 +195,7 @@ export const messages = {
     "Seu navegador não informou se esta chave de acesso tem backup. Verifique se o seu gerenciador de chaves de acesso a sincroniza.",
   "vault.near.backup.notChecked": "Backup não verificado",
   "vault.near.backup.noCopy":
-    "O OpenBot não guarda nenhuma cópia da sua chave de acesso. Só você pode assinar por esta carteira.",
+    "O OpenBiz não guarda nenhuma cópia da sua chave de acesso. Só você pode assinar por esta carteira.",
   "vault.near.backup.checked": "Verificado em {date}",
   "vault.near.backup.check": "Verificar backup",
   "vault.near.backup.checkAgain": "Verificar de novo",
@@ -264,7 +264,7 @@ export const messages = {
   "vault.near.disconnect": "Desconectar",
   "vault.near.disconnectTitle": "Desconectar a carteira cripto?",
   "vault.near.disconnectDescription":
-    "Os agentes não poderão mais pagar por esta carteira, e o OpenBot vai esquecê-la. Os fundos continuam na carteira no NEAR Intents.",
+    "Os agentes não poderão mais pagar por esta carteira, e o OpenBiz vai esquecê-la. Os fundos continuam na carteira no NEAR Intents.",
   "vault.near.payment": "{amount} {symbol}",
   "vault.near.overLimit": "Acima do limite diário",
   "vault.near.approve": "Aprovar",

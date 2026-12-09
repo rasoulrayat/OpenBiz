@@ -10,7 +10,7 @@ export const messages = {
   "sharedTable.empty": "還沒有資料表。當任務需要跨輪次保留記錄時，助手會自己建立一張，之後所有助手都可以使用。",
   "sharedTable.loadFailed": "無法載入資料表。",
   "sharedTable.deleteFailed": "無法刪除該項。",
-  "sharedTable.madeOutside": "在 OpenBot 之外建立 · 任何助手都可以刪除",
+  "sharedTable.madeOutside": "在 OpenBiz 之外建立 · 任何助手都可以刪除",
   "sharedTable.keptBy": "由 {name} 維護",
   "sharedTable.keptByDeleted": "由已不存在的助手維護",
   "sharedTable.deleteName": "刪除 {name}",

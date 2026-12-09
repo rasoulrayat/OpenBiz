@@ -33,7 +33,7 @@ export const messages = {
   "provider.status.checking": "檢查中",
   "provider.status.off": "已關閉",
   "provider.gemini.hostSignIn":
-    "要連線 Gemini，請在主機上開啟 OpenBot，然後在「伺服器設定 > 供應商」中選擇「連線」。Google 登入需要該主機上有瀏覽器，不支援遠端登入。",
+    "要連線 Gemini，請在主機上開啟 OpenBiz，然後在「伺服器設定 > 供應商」中選擇「連線」。Google 登入需要該主機上有瀏覽器，不支援遠端登入。",
 
   "provider.key.free": "免費",
 
@@ -61,21 +61,21 @@ export const messages = {
   "provider.aria.cancelSignIn": "取消 {name} 的登入",
   "provider.aria.apiKey": "{name} API 金鑰",
   "provider.connecting.browserHint": "如果彈出瀏覽器頁面，請在那裡完成登入。",
-  "provider.connecting.cancelFailed": "OpenBot 無法取消 {name} 的登入，請重試。",
+  "provider.connecting.cancelFailed": "OpenBiz 無法取消 {name} 的登入，請重試。",
   "provider.aria.install": "安裝 {name}",
   "provider.aria.signIn": "登入 {name}",
   "provider.aria.codeFallback": "用驗證碼登入 {name}",
   "provider.aria.addressFallback": "貼上 {name} 的登入地址",
   "provider.aria.moreActions": "{name} 的更多操作",
 
-  "provider.aria.use": "在 OpenBot 中使用 {name}",
+  "provider.aria.use": "在 OpenBiz 中使用 {name}",
   "provider.use.inUseOne": "{agent} 正在使用 {name}。請先更改該助手的模型，再關閉 {name}。",
   "provider.use.inUse": {
     other: "{count} 個助手正在使用 {name}。請先更改這些助手的模型，再關閉 {name}。",
   },
 
   "provider.codeLogin.title": "用驗證碼登入 {name}",
-  "provider.codeLogin.description": "在你的手機或另一個瀏覽器上完成，OpenBot 會在這裡等待。",
+  "provider.codeLogin.description": "在你的手機或另一個瀏覽器上完成，OpenBiz 會在這裡等待。",
   "provider.codeLogin.starting": "正在從 {name} 取得驗證碼…",
   "provider.codeLogin.qrLabel": "{name} 登入頁面的QR 碼",
   "provider.codeLogin.open": "開啟",
@@ -97,15 +97,15 @@ export const messages = {
   "provider.codeLogin.pageDescription": "該頁面已在 {host} 的瀏覽器中開啟，請在這裡登入。",
   "provider.codeLogin.relayStarting": "正在 {host} 上啟動 {name} 登入…",
   "provider.codeLogin.pageOpening": "正在 {host} 上開啟 {name} 登入頁面…",
-  "provider.codeLogin.linkStep": "登入 {name}，OpenBot 會自動繼續。",
-  "provider.codeLogin.thisComputerDescription": "請在這台電腦的瀏覽器中開啟此連結。OpenBot 會在這裡等待。",
+  "provider.codeLogin.linkStep": "登入 {name}，OpenBiz 會自動繼續。",
+  "provider.codeLogin.thisComputerDescription": "請在這台電腦的瀏覽器中開啟此連結。OpenBiz 會在這裡等待。",
   "provider.codeLogin.copyLink": "複製連結",
   "provider.codeLogin.chatgptDeviceSetting":
     "在電腦上的 ChatGPT 中開啟安全設定，為 Codex 開啟裝置程式碼登入。工作帳號由工作區管理員開啟。",
 
-  "provider.useApp.title": "在 OpenBot 應用中連線 {name}",
+  "provider.useApp.title": "在 OpenBiz 應用中連線 {name}",
   "provider.useApp.description":
-    "{name} 的登入結果會返回發起登入的電腦，瀏覽器分頁無法接收。請在 OpenBot 應用中連線 {name}，應用會自動完成登入。",
+    "{name} 的登入結果會返回發起登入的電腦，瀏覽器分頁無法接收。請在 OpenBiz 應用中連線 {name}，應用會自動完成登入。",
   "provider.useApp.download": "取得應用",
 
   "provider.picker.noEndpoints": "還沒有端點",
@@ -116,7 +116,7 @@ export const messages = {
   "provider.picker.providers": "模型供應商",
   "provider.picker.downloading": "正在下載 {percent}",
   "provider.picker.unavailable": "{name} 不可用。",
-  "provider.picker.updateToUse": "更新 OpenBot 以使用 {name}",
+  "provider.picker.updateToUse": "更新 OpenBiz 以使用 {name}",
   "provider.picker.models": "{name} 的模型",
   "provider.picker.addProvider": "新增供應商",
   "provider.picker.download": "{name} 下載",
@@ -205,21 +205,21 @@ export const messages = {
   "provider.cursorKey.label": "Cursor API 金鑰",
   "provider.inceptionKey.title": "Inception API 金鑰",
   "provider.inceptionKey.description":
-    "在這台電腦上儲存 Inception API 金鑰，即可使用 Mercury 模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在這台電腦上儲存 Inception API 金鑰，即可使用 Mercury 模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.inceptionKey.descriptionHost":
-    "在主機上儲存 Inception API 金鑰，即可使用 Mercury 模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在主機上儲存 Inception API 金鑰，即可使用 Mercury 模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.inceptionKey.label": "Inception API 金鑰",
   "provider.deepseekKey.title": "DeepSeek API 金鑰",
   "provider.deepseekKey.description":
-    "在這台電腦上儲存 DeepSeek API 金鑰，即可使用 DeepSeek 模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在這台電腦上儲存 DeepSeek API 金鑰，即可使用 DeepSeek 模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.deepseekKey.descriptionHost":
-    "在主機上儲存 DeepSeek API 金鑰，即可使用 DeepSeek 模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在主機上儲存 DeepSeek API 金鑰，即可使用 DeepSeek 模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.deepseekKey.label": "DeepSeek API 金鑰",
   "provider.openrouterKey.title": "OpenRouter API 金鑰",
   "provider.openrouterKey.description":
-    "在這台電腦上儲存 OpenRouter API 金鑰，即可使用 OpenRouter 提供的模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在這台電腦上儲存 OpenRouter API 金鑰，即可使用 OpenRouter 提供的模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.openrouterKey.descriptionHost":
-    "在主機上儲存 OpenRouter API 金鑰，即可使用 OpenRouter 提供的模型。OpenBot 會在它下載的 Pi CLI 中執行這些模型。",
+    "在主機上儲存 OpenRouter API 金鑰，即可使用 OpenRouter 提供的模型。OpenBiz 會在它下載的 Pi CLI 中執行這些模型。",
   "provider.openrouterKey.label": "OpenRouter API 金鑰",
 
   "provider.openCodeKey.title": "登入 OpenCode Go",
@@ -303,11 +303,11 @@ export const messages = {
   "provider.settings.removeTitle": "移除 {name}？",
   "provider.settings.removeMoves": "{agents} 將改用 {name}。",
   "provider.settings.removeUnused": "沒有助手使用該帳號。",
-  "provider.settings.removeCredentials": "OpenBot 會從這台電腦刪除該帳號的登入憑據。",
+  "provider.settings.removeCredentials": "OpenBiz 會從這台電腦刪除該帳號的登入憑據。",
   "provider.settings.disconnectTitle": "斷開 {name}？",
   "provider.settings.disconnectOthers": "在你重新連線 {provider} 之前，其他 {provider} 帳號會等待。",
-  "provider.settings.disconnectLocal": "OpenBot 會在這台電腦上登出 {provider}。終端中的 {provider} CLI 也會登出。",
-  "provider.settings.disconnectHost": "OpenBot 會在伺服器上登出 {provider}。",
+  "provider.settings.disconnectLocal": "OpenBiz 會在這台電腦上登出 {provider}。終端中的 {provider} CLI 也會登出。",
+  "provider.settings.disconnectHost": "OpenBiz 會在伺服器上登出 {provider}。",
   "provider.settings.usageLow": "剩餘 {percent} · {window}",
   "provider.settings.usageOf": "{name} 的用量",
   "provider.settings.signIn": "登入",
@@ -326,12 +326,12 @@ export const messages = {
   "provider.settings.version": "版本",
   "provider.settings.versionAvailable": "{installed} · 有 {available} 可用",
   "provider.settings.versionInstalledByUser": "{version} · 你自己安裝的",
-  "provider.settings.versionDownloaded": "{version} · 由 OpenBot 下載",
+  "provider.settings.versionDownloaded": "{version} · 由 OpenBiz 下載",
   "provider.settings.otherVersionInstalledByUser": "未使用：{version} · 你自己安裝的",
-  "provider.settings.otherVersionDownloaded": "未使用：{version} · 由 OpenBot 下載",
-  "provider.settings.installedVersionIncomplete": "部分模型需要此版本缺少的元件。下載 OpenBot 的版本即可使用它們。",
+  "provider.settings.otherVersionDownloaded": "未使用：{version} · 由 OpenBiz 下載",
+  "provider.settings.installedVersionIncomplete": "部分模型需要此版本缺少的元件。下載 OpenBiz 的版本即可使用它們。",
   "provider.settings.useInstalledVersion": "使用已安裝的版本",
-  "provider.settings.useDownloadedVersion": "使用 OpenBot 的版本",
+  "provider.settings.useDownloadedVersion": "使用 OpenBiz 的版本",
   "provider.settings.update": "更新",
   "provider.settings.downloadLabel": "{name} 的下載",
   "provider.settings.diagnostics": "診斷",
@@ -357,7 +357,7 @@ export const messages = {
   "provider.settings.compactWindowDescription":
     "當聊天達到此大小時，Claude Code 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
   "provider.settings.compactWindowOpenBotDescription":
-    "當聊天達到此大小時，OpenBot 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
+    "當聊天達到此大小時，OpenBiz 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
   "provider.settings.compactWindowDefault": "Claude Code 預設",
   "provider.settings.compactWindowModelLimit": "模型上限",
   "provider.settings.compactWindowTokens": "{size} 個 token",
@@ -404,13 +404,13 @@ export const messages = {
   "provider.settings.makeDefault": "設為預設",
   "provider.settings.useTitle": "使用 {name}",
   "provider.settings.deleteTitle": "刪除 {name}",
-  "provider.settings.deleteOn": "關閉 {name}，並刪除 OpenBot 下載的 CLI。帳戶、登入和智慧體會保留。",
-  "provider.settings.deleteOff": "刪除 OpenBot 為 {name} 下載的 CLI（{size}）。帳戶、登入和智慧體會保留。",
+  "provider.settings.deleteOn": "關閉 {name}，並刪除 OpenBiz 下載的 CLI。帳戶、登入和智慧體會保留。",
+  "provider.settings.deleteOff": "刪除 OpenBiz 為 {name} 下載的 CLI（{size}）。帳戶、登入和智慧體會保留。",
   "provider.settings.removeDownloadFailed": "無法移除下載。",
   "provider.settings.endpoints": "端點",
   "provider.settings.noEndpoints": "沒有端點。",
   "provider.settings.endpointModels": { other: "{url} · {count} 個模型" },
   "provider.settings.disconnectLocalOnly":
-    "OpenBot 會在這台電腦上登出 {provider}。終端中的 {provider} CLI 保持自己的登入。",
+    "OpenBiz 會在這台電腦上登出 {provider}。終端中的 {provider} CLI 保持自己的登入。",
   "provider.settings.updateAll": "全部更新",
 } as const satisfies PartialTranslation<typeof source>;

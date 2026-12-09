@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Feedback sturen",
   "account.menu.signOut": "Uitloggen",
   "account.menu.signingOut": "Uitloggen…",
-  "account.menu.updateFailed": "Kan OpenBot niet bijwerken.",
+  "account.menu.updateFailed": "Kan OpenBiz niet bijwerken.",
   "account.menu.signOutFailed": "Kan niet uitloggen.",
   "account.usage.title": "Gebruik",
   "account.usage.refresh": "Vernieuwen",
@@ -129,9 +129,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Het nummer klopte niet, dus niemand is ingelogd.",
   "account.extensionSignIn.snoozedTitle": "Inlogverzoeken gepauzeerd",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot heeft dit verzoek geweigerd. Nieuwe inlogverzoeken van de extensie blijven verborgen tot {time}.",
+    "OpenBiz heeft dit verzoek geweigerd. Nieuwe inlogverzoeken van de extensie blijven verborgen tot {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot heeft dit verzoek geweigerd. Nieuwe inlogverzoeken van de extensie blijven verborgen tot je ze weer aanzet in Instellingen > Profiel.",
+    "OpenBiz heeft dit verzoek geweigerd. Nieuwe inlogverzoeken van de extensie blijven verborgen tot je ze weer aanzet in Instellingen > Profiel.",
   "account.extensionSignIn.expiredTitle": "Verzoek verlopen",
   "account.extensionSignIn.expiredBody": "De extensie wacht niet meer. Begin opnieuw in de extensie.",
   "account.extensionSignIn.failed": "Kan het inlogverzoek niet beantwoorden.",

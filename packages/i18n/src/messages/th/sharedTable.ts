@@ -9,7 +9,7 @@ export const messages = {
   "sharedTable.empty": "ยังไม่มีตาราง เอเจนต์จะสร้างตารางเองเมื่องานต้องเก็บบันทึกไว้ระหว่างรอบ และเอเจนต์ทุกตัวใช้ตารางนั้นได้",
   "sharedTable.loadFailed": "โหลดตารางไม่สำเร็จ",
   "sharedTable.deleteFailed": "ลบรายการนี้ไม่สำเร็จ",
-  "sharedTable.madeOutside": "สร้างนอก OpenBot · เอเจนต์ใดก็ลบได้",
+  "sharedTable.madeOutside": "สร้างนอก OpenBiz · เอเจนต์ใดก็ลบได้",
   "sharedTable.keptBy": "เก็บโดย {name}",
   "sharedTable.keptByDeleted": "เก็บโดยเอเจนต์ที่ไม่มีอยู่แล้ว",
   "sharedTable.deleteName": "ลบ {name}",

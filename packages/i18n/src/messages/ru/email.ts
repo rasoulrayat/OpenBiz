@@ -34,7 +34,7 @@ export const messages = {
   "email.scope.removedHint": "Письма остаются на почтовом сервере.",
   "email.scope.removeTitle": "Удалить {address}?",
   "email.scope.removeBody":
-    "OpenBot перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
+    "OpenBiz перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
   "email.scope.removeConfirm": "Удалить ящик",
   "email.aliases.menu": "Псевдонимы",
   "email.aliases.title": "Псевдонимы {address}",
@@ -177,7 +177,7 @@ export const messages = {
   "email.toast.syncTitle": "Загрузка почты {address}",
   "email.toast.syncProgress": "{loaded} из {total}",
   "email.toast.limitedTitle": "Почтовый сервер ограничивает {address}",
-  "email.toast.limitedRetry": "OpenBot повторит попытку в {time}",
+  "email.toast.limitedRetry": "OpenBiz повторит попытку в {time}",
 
   "email.compose.new": "Новое письмо",
   "email.compose.from": "От",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "Пароль приложения",
   "email.connect.found": "Найдены настройки для {provider}.",
   "email.connect.foundServer": "Настройки сервера найдены.",
-  "email.connect.notFound": "OpenBot не нашёл настройки сервера. Введите их ниже.",
+  "email.connect.notFound": "OpenBiz не нашёл настройки сервера. Введите их ниже.",
   "email.connect.appPasswordNeeded": "Для этого аккаунта нужен пароль приложения.",
   "email.connect.appPasswordLink": "Создать пароль приложения",
   "email.connect.servers": "Настройки сервера",

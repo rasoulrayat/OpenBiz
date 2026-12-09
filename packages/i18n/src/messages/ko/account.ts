@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "피드백 보내기",
   "account.menu.signOut": "로그아웃",
   "account.menu.signingOut": "로그아웃 중…",
-  "account.menu.updateFailed": "OpenBot을 업데이트할 수 없어요.",
+  "account.menu.updateFailed": "OpenBiz을 업데이트할 수 없어요.",
   "account.menu.signOutFailed": "로그아웃할 수 없어요.",
   "account.usage.title": "사용량",
   "account.usage.refresh": "새로 고침",
@@ -128,9 +128,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "번호가 일치하지 않아 아무도 로그인하지 않았어요.",
   "account.extensionSignIn.snoozedTitle": "로그인 요청 일시 중지됨",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot이 이 요청을 거부했어요. 확장 프로그램의 새 로그인 요청은 {time}까지 표시되지 않아요.",
+    "OpenBiz이 이 요청을 거부했어요. 확장 프로그램의 새 로그인 요청은 {time}까지 표시되지 않아요.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot이 이 요청을 거부했어요. 확장 프로그램의 새 로그인 요청은 설정 > 프로필에서 다시 켤 때까지 표시되지 않아요.",
+    "OpenBiz이 이 요청을 거부했어요. 확장 프로그램의 새 로그인 요청은 설정 > 프로필에서 다시 켤 때까지 표시되지 않아요.",
   "account.extensionSignIn.expiredTitle": "요청 만료됨",
   "account.extensionSignIn.expiredBody": "확장 프로그램이 대기를 멈췄어요. 확장 프로그램에서 다시 시작하세요.",
   "account.extensionSignIn.failed": "로그인 요청에 응답하지 못했어요.",

@@ -85,12 +85,12 @@ export const messages = {
   "composer.voice.transcribing": "Расшифровка голосового запроса",
   "composer.voice.start": "Создать запрос голосом",
   "composer.voice.blocked":
-    "Доступ к микрофону заблокирован. Разрешите OpenBot использовать микрофон в системных настройках.",
+    "Доступ к микрофону заблокирован. Разрешите OpenBiz использовать микрофон в системных настройках.",
   "composer.voice.noMicrophone": "Микрофон недоступен.",
-  "composer.voice.startFailed": "OpenBot не удалось начать запись голоса.",
+  "composer.voice.startFailed": "OpenBiz не удалось начать запись голоса.",
   "composer.voice.microphoneUnavailable":
-    "OpenBot не удалось открыть микрофон. Закройте другие приложения, которые его используют, проверьте, что он подключён и разрешён в системных настройках, и повторите попытку.",
-  "composer.voice.transcribeFailed": "OpenBot не удалось расшифровать эту запись.",
+    "OpenBiz не удалось открыть микрофон. Закройте другие приложения, которые его используют, проверьте, что он подключён и разрешён в системных настройках, и повторите попытку.",
+  "composer.voice.transcribeFailed": "OpenBiz не удалось расшифровать эту запись.",
   "composer.reply.toYou": "Ответ на ваше сообщение",
   "composer.reply.toAgent": "Ответ агенту",
   "composer.reply.attachment": "Вложение",

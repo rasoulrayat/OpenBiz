@@ -32,7 +32,7 @@ export const messages = defineMessages("prompt", {
   "prompt.inbox.hint.keys": "1–9 choose · Space select · Enter send · Esc back",
   "prompt.inbox.count": { one: "{count} request", other: "{count} requests" },
   "prompt.approval.cut":
-    "This card shows only the start of the request, so it offers only Deny. If Allow does not show soon, update OpenBot on the server.",
+    "This card shows only the start of the request, so it offers only Deny. If Allow does not show soon, update OpenBiz on the server.",
   "prompt.approval.report.bugHeadline": "Found a bug? Let's get it fixed.",
   "prompt.approval.report.ideaHeadline": "Have an idea? Let's make it real.",
   "prompt.approval.report.dontSend": "Not now",
@@ -55,7 +55,7 @@ export const messages = defineMessages("prompt", {
   "prompt.browser.title.pending": "Complete the step on {host}",
   "prompt.browser.cancelled": "Cancelled",
   "prompt.browser.reload":
-    "OpenBot could not finish entering the password or code. The fields can be empty again. Type all values again and complete any check on the page. Finish sign-in, then reload the browser page before choosing “I’m done”. Page inspection stays blocked until the page reloads.",
+    "OpenBiz could not finish entering the password or code. The fields can be empty again. Type all values again and complete any check on the page. Finish sign-in, then reload the browser page before choosing “I’m done”. Page inspection stays blocked until the page reloads.",
   "prompt.browser.continuing": "{name} is continuing.",
   "prompt.browser.cancelledBody": "The browser step was cancelled.",
   "prompt.browser.pendingBody":
@@ -68,9 +68,9 @@ export const messages = defineMessages("prompt", {
   "prompt.browser.signInBlocked.title": "{host} blocked the sign-in from {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Sign-in to {host} cancelled",
   "prompt.browser.signInBlocked.body":
-    "Sign in on this computer. OpenBot sends only the {host} sign-in to {server}, and {name} continues.",
+    "Sign in on this computer. OpenBiz sends only the {host} sign-in to {server}, and {name} continues.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} does not accept a sign-in from the server. Open this chat in the OpenBot desktop app on your computer, and sign in there. Then {name} continues.",
+    "{host} does not accept a sign-in from the server. Open this chat in the OpenBiz desktop app on your computer, and sign in there. Then {name} continues.",
   "prompt.browser.signInBlocked.cancelledBody": "The sign-in was cancelled.",
   "prompt.browser.signInBlocked.waiting": "Waiting for the sign-in",
   "prompt.browser.signInBlocked.waitingButton": "Waiting for the sign-in…",

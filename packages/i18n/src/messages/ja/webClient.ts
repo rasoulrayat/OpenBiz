@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/webClient";
 
 export const messages = {
-  "webClient.loading": "OpenBot を読み込んでいます…",
+  "webClient.loading": "OpenBiz を読み込んでいます…",
   "webClient.loadingLine.wake": "エージェントを起こしています…",
   "webClient.loadingLine.coffee": "エージェントにコーヒーを淹れています…",
   "webClient.loadingLine.tokens": "トークンを指で数えています…",
   "webClient.loadingLine.prompts": "プロンプトのもつれをほどいています…",
   "webClient.loadingLine.sleepy": "寝ている子にやさしくお願いしています…",
   "webClient.loadingLine.almost": "もうすぐです。たぶん。",
-  "webClient.slowLoad.title": "OpenBot の読み込みにいつもより時間がかかっています",
+  "webClient.slowLoad.title": "OpenBiz の読み込みにいつもより時間がかかっています",
   "webClient.slowLoad.body": "インターネット接続を確認してから、ページを再読み込みしてください。",
   "webClient.slowLoad.reload": "再読み込み",
   "webClient.login.failed": "サインインに失敗しました。",
@@ -32,19 +32,19 @@ export const messages = {
   "webClient.notice.hostsFailed": "サーバーを読み込めませんでした",
   "webClient.notice.connectComputer": "サーバーを接続してください",
   "webClient.connect.description":
-    "コンピューターで OpenBot を実行すると、このブラウザーからエージェントとチャットできます。招待でサーバーに参加することもできます。",
+    "コンピューターで OpenBiz を実行すると、このブラウザーからエージェントとチャットできます。招待でサーバーに参加することもできます。",
   "webClient.connect.descriptionHosted":
-    "ホスト型サーバーを作成すると、このブラウザーからエージェントとチャットできます。コンピューターで OpenBot を実行するか、招待でサーバーに参加することもできます。",
-  "webClient.connect.stepInstall": "コンピューターに OpenBot をインストールして開きます。",
+    "ホスト型サーバーを作成すると、このブラウザーからエージェントとチャットできます。コンピューターで OpenBiz を実行するか、招待でサーバーに参加することもできます。",
+  "webClient.connect.stepInstall": "コンピューターに OpenBiz をインストールして開きます。",
   "webClient.connect.stepSignIn": "メールアドレスでサインインします。",
   "webClient.connect.stepRemote":
-    "OpenBot で「サーバーの設定」>「メンバー」を開き、「このサーバーを公開」をオンにします。",
-  "webClient.notice.download": "OpenBot をダウンロード",
+    "OpenBiz で「サーバーの設定」>「メンバー」を開き、「このサーバーを公開」をオンにします。",
+  "webClient.notice.download": "OpenBiz をダウンロード",
   "webClient.notice.createServer": "ホスト型サーバーを作成",
   "webClient.notice.join": "招待で参加",
   "webClient.notice.refreshHosts": "サーバーを更新",
   "webClient.otherTab.title": "{name} は別のタブで開かれています",
-  "webClient.otherTab.description": "OpenBot は一度に 1 つのタブでのみサーバーを使用できます。",
+  "webClient.otherTab.description": "OpenBiz は一度に 1 つのタブでのみサーバーを使用できます。",
   "webClient.otherTab.useHere": "ここで使用",
   "webClient.agent.modelsFailed": "サーバーのモデルを読み込めませんでした。",
   "webClient.agent.refreshFailed":
@@ -56,7 +56,7 @@ export const messages = {
   "webClient.voice.notSetUp":
     "このサーバーでは音声認識が設定されていません。オーナーまたは管理者が、サーバーの設定 → エージェント → 音声認識 でモデルを選べます。",
   "webClient.settings.preferences.title": "環境設定",
-  "webClient.settings.preferences.description": "このブラウザーでの OpenBot の言語とサウンドを選びます。",
+  "webClient.settings.preferences.description": "このブラウザーでの OpenBiz の言語とサウンドを選びます。",
   "webClient.error.checkConversation": "もう一度送信する前に会話を確認してください。",
   "webClient.error.hostReported": "サーバーがエラーを報告しました。会話とサーバーの状態を確認してください。",
   "webClient.error.requestFailed": "リクエストに失敗しました。",
@@ -86,14 +86,14 @@ export const messages = {
   "webClient.error.identityChanged": "サーバーの ID が変わりました。接続を拒否しました。",
   "webClient.error.connectionUnavailable": "サーバーへの接続を利用できません。",
   "webClient.error.incompatible":
-    "このサーバーは OpenBot web に対応していません。サーバーをアップデートして、このページを再読み込みしてください。",
+    "このサーバーは OpenBiz web に対応していません。サーバーをアップデートして、このページを再読み込みしてください。",
   "webClient.error.sendUnconfirmed": "メッセージの配信が確認できません。もう一度送信する前に更新してください。",
   "webClient.error.fileType": "この種類のファイルを添付するには、サーバーをアップデートしてください。",
   "webClient.error.uploadCancelled": "添付ファイルのアップロードはキャンセルされました。",
   "webClient.error.duplication": "このサーバーはエージェントの複製に対応していません。",
   "webClient.error.connectServerFirst": "先にこのサーバーに接続してください。",
   "webClient.error.agentInstallNotAllowed":
-    "ここにエージェントを追加できるのはオーナーまたは管理者のみで、サーバーでは最新の OpenBot が動作している必要があります。",
+    "ここにエージェントを追加できるのはオーナーまたは管理者のみで、サーバーでは最新の OpenBiz が動作している必要があります。",
   "webClient.error.linkDesktopOnly": "このリンクはデスクトップアプリでのみ開けます。",
   "webClient.error.saveEndpointOffline": "エンドポイントを保存するには、サーバーに接続してください。",
   "webClient.error.removeEndpointOffline": "エンドポイントを削除するには、サーバーに接続してください。",

@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Wyślij opinię",
   "account.menu.signOut": "Wyloguj się",
   "account.menu.signingOut": "Wylogowywanie…",
-  "account.menu.updateFailed": "Nie udało się zaktualizować OpenBot.",
+  "account.menu.updateFailed": "Nie udało się zaktualizować OpenBiz.",
   "account.menu.signOutFailed": "Nie udało się wylogować.",
   "account.usage.title": "Użycie",
   "account.usage.refresh": "Odśwież",
@@ -134,9 +134,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Liczba się nie zgadzała, więc nikt się nie zalogował.",
   "account.extensionSignIn.snoozedTitle": "Prośby o logowanie wstrzymane",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot odrzucił tę prośbę. Nowe prośby o logowanie z rozszerzenia pozostaną ukryte do {time}.",
+    "OpenBiz odrzucił tę prośbę. Nowe prośby o logowanie z rozszerzenia pozostaną ukryte do {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot odrzucił tę prośbę. Nowe prośby o logowanie z rozszerzenia pozostaną ukryte, dopóki nie włączysz ich ponownie w Ustawienia > Profil.",
+    "OpenBiz odrzucił tę prośbę. Nowe prośby o logowanie z rozszerzenia pozostaną ukryte, dopóki nie włączysz ich ponownie w Ustawienia > Profil.",
   "account.extensionSignIn.expiredTitle": "Prośba wygasła",
   "account.extensionSignIn.expiredBody": "Rozszerzenie przestało czekać. Zacznij od nowa w rozszerzeniu.",
   "account.extensionSignIn.failed": "Nie udało się odpowiedzieć na prośbę o logowanie.",

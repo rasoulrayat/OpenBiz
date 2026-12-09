@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 scegli · Spazio seleziona · Invio invia · Esc indietro",
   "prompt.inbox.count": { one: "{count} richiesta", other: "{count} richieste" },
   "prompt.approval.cut":
-    "Questa scheda mostra solo l’inizio della richiesta, quindi offre solo Rifiuta. Se Consenti non appare a breve, aggiorna OpenBot sul server.",
+    "Questa scheda mostra solo l’inizio della richiesta, quindi offre solo Rifiuta. Se Consenti non appare a breve, aggiorna OpenBiz sul server.",
   "prompt.approval.report.bugHeadline": "Hai trovato un bug? Risolviamolo.",
   "prompt.approval.report.ideaHeadline": "Hai un'idea? Realizziamola.",
   "prompt.approval.report.dontSend": "Non ora",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "Completa il passaggio su {host}",
   "prompt.browser.cancelled": "Annullato",
   "prompt.browser.reload":
-    "OpenBot non è riuscito a finire di inserire la password o il codice. I campi possono essere di nuovo vuoti. Inserisci di nuovo tutti i valori e completa qualsiasi verifica richiesta dalla pagina. Completa l'accesso, poi ricarica la pagina del browser prima di scegliere «Ho finito». L'ispezione della pagina resta bloccata finché non viene ricaricata.",
+    "OpenBiz non è riuscito a finire di inserire la password o il codice. I campi possono essere di nuovo vuoti. Inserisci di nuovo tutti i valori e completa qualsiasi verifica richiesta dalla pagina. Completa l'accesso, poi ricarica la pagina del browser prima di scegliere «Ho finito». L'ispezione della pagina resta bloccata finché non viene ricaricata.",
   "prompt.browser.continuing": "{name} sta continuando.",
   "prompt.browser.cancelledBody": "Il passaggio nel browser è stato annullato.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} ha bloccato l’accesso da {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Accesso a {host} annullato",
   "prompt.browser.signInBlocked.body":
-    "Accedi su questo computer. OpenBot invia solo l’accesso a {host} a {server}, e {name} continua.",
+    "Accedi su questo computer. OpenBiz invia solo l’accesso a {host} a {server}, e {name} continua.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} non accetta un accesso dal server. Apri questa chat nell’app desktop di OpenBot sul tuo computer e accedi da lì. Poi {name} continua.",
+    "{host} non accetta un accesso dal server. Apri questa chat nell’app desktop di OpenBiz sul tuo computer e accedi da lì. Poi {name} continua.",
   "prompt.browser.signInBlocked.cancelledBody": "L’accesso è stato annullato.",
   "prompt.browser.signInBlocked.waiting": "In attesa dell’accesso",
   "prompt.browser.signInBlocked.waitingButton": "In attesa dell’accesso…",

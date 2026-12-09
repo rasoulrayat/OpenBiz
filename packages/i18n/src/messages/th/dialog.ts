@@ -21,9 +21,9 @@ export const messages = {
   "dialog.saveExportSkill": "บันทึกสกิลส่งออก",
   "dialog.saveTransfer": "บันทึกไฟล์ย้ายข้อมูล",
   "dialog.chooseTransfer": "เลือกไฟล์ย้ายข้อมูล",
-  "dialog.filter.transfer": "ไฟล์ย้ายข้อมูล OpenBot",
+  "dialog.filter.transfer": "ไฟล์ย้ายข้อมูล OpenBiz",
   "dialog.saveWorkflow": "บันทึกไฟล์เวิร์กโฟลว์",
-  "dialog.filter.workflow": "ไฟล์เวิร์กโฟลว์ OpenBot",
+  "dialog.filter.workflow": "ไฟล์เวิร์กโฟลว์ OpenBiz",
   "dialog.chooseExternalLinkApp": "เลือกเบราว์เซอร์",
   "dialog.filter.applications": "แอปพลิเคชัน",
 } as const satisfies PartialTranslation<typeof source>;
