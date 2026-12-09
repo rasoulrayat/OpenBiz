@@ -435,6 +435,7 @@ import { NotificationPreferenceStore } from "./notification-preference-store";
 import { NotificationRulesStore } from "./notification-rules-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
+import { openBizAgentCallbacks, startOpenBizHost } from "./openbiz-host";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
@@ -722,6 +723,7 @@ const TEARDOWN_ORDER = {
   service: 110,
   processLauncher: 110.25,
   cuaDriver: 110.5,
+  openBiz: 110.75,
   mcpOAuth: 111,
   analytics: 112,
   serverUsage: 113,
@@ -3079,6 +3081,12 @@ export async function createApplicationServices({
     join(app.getPath("userData"), LEGACY_TEAM_STORE_FILE),
   );
   await runCauseEffect(teamStore.initialize());
+  if (!localServerChild) {
+    const members = () => (teamStore.configured ? teamStore.listMembers() : []);
+    const userDataPath = app.getPath("userData");
+    const openBiz = await startOpenBizHost({ userDataPath, members, ...openBizAgentCallbacks(service), logger });
+    teardown.push(TEARDOWN_ORDER.openBiz, "OpenBiz", () => openBiz.close());
+  }
   nearHost.serverId = () => teamStore.getIdentity()?.serverId ?? null;
   performance.mark("openbot:services.team");
   const machineAlertStore = new MachineAlertPreferenceStore(
@@ -4449,7 +4457,7 @@ export async function createApplicationServices({
       : new LocalServers({
           registryPath: join(app.getPath("userData"), LOCAL_SERVERS_FILE),
           userDataRoot: join(app.getPath("userData"), "local-servers"),
-          agentRoot: join(homedir(), "OpenBot", "Servers"),
+          agentRoot: join(homedir(), "OpenBiz", "Servers"),
           runtimeRoot: providerRuntimesRoot,
           cipher: safeStorageCipher("error.app.macSecureStorageUnavailable"),
           remoteServers,

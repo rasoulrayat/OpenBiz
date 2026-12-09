@@ -6,6 +6,7 @@ import {
 } from "@openbot/contracts/team-protocol/side-question-v1";
 import { isFixedSourceText, sourceText } from "@openbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
@@ -30,6 +31,7 @@ export async function routeSideQuestion(
   if (hiddenAgentIds.has(input.agentId) || !agents.listAgents().some((agent) => agent.id === input.agentId))
     throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireAgentLevel(context, input.agentId, "chat");
+  requireOpenBizAgentUse(context.member, input.agentId);
   let answer: string;
   try {
     answer = await runCauseEffect(agents.askSideQuestion(input));

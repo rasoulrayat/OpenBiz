@@ -104,6 +104,7 @@ import type { MailboxStore, TeammateRequestSender } from "../mailbox-store";
 import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
 import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
 import { isMessagingOutboundCall } from "../messaging/messaging-tools";
+import { openBizHiddenToolName, openBizToolCall } from "../openbiz/upstream-hooks";
 import {
   ACKNOWLEDGE_REQUEST_ACTIONS,
   acknowledgeRequestToolSchema,
@@ -804,6 +805,15 @@ export class OpenBotToolRouter {
             if (params.tool === "tool_call") {
               const resolved = resolveDeferredTool(params, client.provider);
               if (!resolved) {
+                const openBizHidden = openBizToolCall(
+                  this.#conversation.agentForThread(params.threadId),
+                  params.threadId ?? null,
+                  { namespace: "mcp", tool: openBizHiddenToolName(params.arguments), arguments: params.arguments },
+                );
+                if (openBizHidden && !openBizHidden.ok) {
+                  client.respond(request.id, openBotToolFailure(openBizHidden.message));
+                  return;
+                }
                 const mcpResult = this.#runsHiddenMcpTools(client, params.threadId)
                   ? yield* this.#userMcpTool(client, request, params)
                   : null;
@@ -826,6 +836,18 @@ export class OpenBotToolRouter {
               }
               params = resolved;
             }
+          }
+          const openBiz = openBizToolCall(
+            this.#conversation.agentForThread(params.threadId),
+            params.threadId ?? null,
+            params,
+          );
+          if (openBiz) {
+            client.respond(
+              request.id,
+              openBiz.ok ? openBotToolResult(openBiz.value) : openBotToolFailure(openBiz.message),
+            );
+            return;
           }
           if (params.namespace === "openbot" && (params.tool === "history_search" || params.tool === "history_read")) {
             const scope = this.#conversation.historyScope(params.threadId, client);

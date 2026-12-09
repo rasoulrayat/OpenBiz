@@ -10,6 +10,7 @@ import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/t
 import { QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/queue-hold-v1";
 import { sourceText } from "@openbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgentTasks } from "./dependencies";
 import { HttpError } from "./http-error";
 import { countSentMessage, type RouteOutcome, type TeamApiRequestContext } from "./request-context";
@@ -55,6 +56,8 @@ export async function routeAgentTasks(
   if (url.pathname === AGENT_TASKS_ROUTES.list)
     return json(200, agentTasksWireSnapshot(tasks.listTasks(agentId), capabilities));
   if (url.pathname !== AGENT_TASKS_ROUTES.read) requireAgentLevel(context, agentId, "chat");
+  if (url.pathname === AGENT_TASKS_ROUTES.start || url.pathname === AGENT_TASKS_ROUTES.send)
+    requireOpenBizAgentUse(member, agentId);
   if (url.pathname === AGENT_TASKS_ROUTES.start)
     return json(
       200,

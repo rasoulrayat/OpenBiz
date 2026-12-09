@@ -4,6 +4,7 @@ import {
 } from "@openbot/contracts/team-protocol/agent-queue-task-v1";
 import { sourceText } from "@openbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgentTasks } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
@@ -23,6 +24,7 @@ export async function routeAgentQueueTask(
   if (hiddenAgentIds.has(agentId)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireListedAgent(tasks, agentId);
   requireAgentLevel(context, agentId, "chat");
+  requireOpenBizAgentUse(context.member, agentId);
   const deliveryId = stringField(body, "deliveryId");
   try {
     return json(200, await runCauseEffect(tasks.runQueuedMessageAsTask({ agentId, deliveryId })));

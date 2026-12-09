@@ -5,6 +5,7 @@ import { CONVERSATION_READS_SYNC_COLLECTION } from "@openbot/contracts/team-prot
 import { TEAM_PROTOCOL_V3 } from "@openbot/contracts/team-protocol/v3";
 import { sourceText } from "@openbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import {
@@ -102,6 +103,7 @@ export async function routeAgentConversation(
     return json(200, state);
   }
   if (method === "POST" && action === "messages") {
+    requireOpenBizAgentUse(member, agentId);
     const body = await readJson(request);
     return json(
       202,

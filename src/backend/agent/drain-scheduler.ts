@@ -27,6 +27,7 @@ import { incomingAgentExchange } from "../conversation-snapshots";
 import { causeHelpers } from "../effect-boundary";
 import { channelLane, type DeliveryContext, laneChannelId, type MailboxStore, MESSAGING_LANE } from "../mailbox-store";
 import type { MessagingThreads } from "../messaging/messaging-threads";
+import { openBizTurnHold } from "../openbiz/upstream-hooks";
 import { decodeTurnResponse } from "../protocol";
 import { ProviderSignInError } from "../provider-client-effects";
 import type { ContextCompaction } from "./context-compaction";
@@ -466,6 +467,12 @@ export class DrainScheduler {
     if (!this.#usageLimits.mayDrain(agentId) && !this.#usageLimits.mayTry(agentId)) return "usage-limit";
     if (this.#usageLimits.passesOver(agentId) && this.#hooks.mayFailOver(agentId)) return "usage-limit";
     if (this.#hooks.pendingRuntimeWaits(agentId)) return "pending-runtime";
+    const openBizHead = this.#mailbox.nextQueued(agentId, taskId)?.delivery;
+    const openBizHold = openBizTurnHold(
+      agentId,
+      openBizHead?.sender.kind === "user" ? (this.#mailbox.senderMember(openBizHead.messageId)?.id ?? null) : null,
+    );
+    if (openBizHold) return openBizHold;
     return null;
   }
 
