@@ -291,6 +291,17 @@ export const messages = {
   "agentSettings.builtinMemory.title": "Pamięć OpenBiz",
   "agentSettings.builtinMemory.description":
     "Agent zapisuje i czyta własne wspomnienia. Wyłącz, aby używać tylko aplikacji pamięci, takiej jak Mem0. Zapisane wspomnienia zostają.",
+  "agentSettings.memorySource.title": "Pamięć",
+  "agentSettings.memorySource.openbot": "OpenBiz",
+  "agentSettings.memorySource.off": "Wyłączona",
+  "agentSettings.memorySource.account": "Konto {name}",
+  "agentSettings.memorySource.signedIn": "Zalogowano",
+  "agentSettings.memorySource.signIn": "Zaloguj się",
+  "agentSettings.memorySource.signingIn": "Logowanie",
+  "agentSettings.memorySource.signInTitle": "Zaloguj się do {name} dla agenta {agent}",
+  "agentSettings.memorySource.signInDescription":
+    "{agent} zapisuje i wyszukuje swoje wspomnienia na twoim koncie {name}. Każdy agent używa własnego logowania. Wspomnienia zapisane przez OpenBiz zostają.",
+  "agentSettings.memorySource.readFailed": "Nie udało się odczytać ustawienia pamięci.",
   "agentSettings.browserProfile.label": "Profil przeglądarki",
   "agentSettings.browserProfile.shared": "Wspólny",
   "agentSettings.browserProfile.agent": "Tylko ten agent",
