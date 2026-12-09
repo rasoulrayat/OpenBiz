@@ -321,7 +321,7 @@ export const messages = {
   "crm.source.keyPlaceholder": "rk_live_…",
   "crm.source.createKey": "在 {source} 中建立金鑰",
   "crm.source.stripeKeyHelp":
-    "Stripe 會開啟一個已設好的只讀金鑰。建立後複製金鑰並貼上到這裡。OpenBot 只會從 Stripe 讀取資料。",
+    "Stripe 會開啟一個已設好的只讀金鑰。建立後複製金鑰並貼上到這裡。OpenBiz 只會從 Stripe 讀取資料。",
   "crm.source.connect": "連線",
   "crm.source.account": "帳戶",
   "crm.source.testMode": "測試模式",
@@ -334,8 +334,8 @@ export const messages = {
   "crm.source.errorInvalidKey": "{source} 不接受該金鑰。請斷開連線，並使用新金鑰重新連線。",
   "crm.source.errorPermission": "該金鑰無法讀取同步所需的全部資料。請在 {source} 中為它授予讀取權限。",
   "crm.source.errorRateLimited": "{source} 收到的請求過多。下次同步會重試。",
-  "crm.source.errorNetwork": "OpenBot 無法連線到 {source}。下次同步會重試。",
-  "crm.source.errorFailed": "{source} 返回了 OpenBot 無法讀取的響應。下次同步會重試。",
+  "crm.source.errorNetwork": "OpenBiz 無法連線到 {source}。下次同步會重試。",
+  "crm.source.errorFailed": "{source} 返回了 OpenBiz 無法讀取的響應。下次同步會重試。",
   "crm.source.skipped": "未匯入",
   "crm.source.skippedCurrency": "其他幣種：{rows}",
   "crm.source.skippedInterval": "其他計費週期：{rows}",
@@ -346,5 +346,5 @@ export const messages = {
   "crm.connectors.synced": "{time}已同步",
   "crm.source.disconnect": "斷開連線",
   "crm.source.disconnectTitle": "斷開 {source}？",
-  "crm.source.disconnectBody": "OpenBot 會停止同步並刪除金鑰。已匯入的行會保留，你可以更改它們。",
+  "crm.source.disconnectBody": "OpenBiz 會停止同步並刪除金鑰。已匯入的行會保留，你可以更改它們。",
 } as const satisfies PartialTranslation<typeof source>;

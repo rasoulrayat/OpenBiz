@@ -47,7 +47,7 @@ export const messages = {
   "marketplace.agents.source.pending": "Non ancora revisionato",
 
   "marketplace.skill.loading": "Caricamento skill",
-  "marketplace.try.readFailed": "OpenBot non è riuscito a leggere le skill di questo agente. Riprova.",
+  "marketplace.try.readFailed": "OpenBiz non è riuscito a leggere le skill di questo agente. Riprova.",
   "marketplace.try.enable": "Attiva questa skill nelle impostazioni dell'agente per provarla.",
   "marketplace.try.repair": "Ripara questa skill nelle impostazioni dell'agente per provarla.",
   "marketplace.try.update": "Aggiorna questa skill per provare questa versione.",
@@ -175,25 +175,25 @@ export const messages = {
   "marketplace.app.setup.account": "Accedi con il tuo account {name} nel browser.",
   "marketplace.app.setup.key": "Richiede una chiave API del tuo account {name}.",
   "marketplace.app.setup.keySaved": "{field} si trova su {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot elimina l'accesso di questo account su {host}.",
+  "marketplace.app.account.removeDescription": "OpenBiz elimina l'accesso di questo account su {host}.",
   "marketplace.app.setup.desktop": "Funziona nell'app desktop di {name} all'indirizzo {address}.",
   "marketplace.app.setup.desktopConnected": "Connessa a {address}.",
   "marketplace.app.setup.open": "Non servono accesso né chiave.",
   "marketplace.app.blocked.update":
-    "{host} usa una versione precedente di OpenBot che non può collegare app. Aggiorna OpenBot su {host} o chiedi al proprietario di aggiornarlo.",
+    "{host} usa una versione precedente di OpenBiz che non può collegare app. Aggiorna OpenBiz su {host} o chiedi al proprietario di aggiornarlo.",
   "marketplace.app.blocked.member":
-    "Solo un proprietario o un admin di {host} può collegare app lì. Chiedi a uno di loro di collegare {name} o di aggiornare OpenBot su {host}, così i membri potranno collegare app.",
-  "marketplace.app.blocked.mac": "{name} funziona solo su un Mac che esegue OpenBot.",
+    "Solo un proprietario o un admin di {host} può collegare app lì. Chiedi a uno di loro di collegare {name} o di aggiornare OpenBiz su {host}, così i membri potranno collegare app.",
+  "marketplace.app.blocked.mac": "{name} funziona solo su un Mac che esegue OpenBiz.",
   "marketplace.app.connectAgain": "Connetti di nuovo",
   "marketplace.app.automation.askOnInstall": "Chiedi accesso a macOS all'installazione",
   "marketplace.app.automation.title": "Accesso alle app Apple",
   "marketplace.app.automation.description":
     "macOS mostra una richiesta per ogni app. Un'app chiusa si apre per un momento, poi si chiude.",
   "marketplace.app.automation.request": "Chiedi accesso",
-  "marketplace.app.automation.allowed": "Ora OpenBot può controllare tutte le app Apple.",
+  "marketplace.app.automation.allowed": "Ora OpenBiz può controllare tutte le app Apple.",
   "marketplace.app.automation.refused":
-    "macOS non ha dato accesso a {apps}. Consenti OpenBot in Impostazioni di Sistema › Privacy e sicurezza › Automazione.",
-  "marketplace.app.automation.failed": "OpenBot non è riuscito a chiedere a macOS per {apps}. Riprova.",
+    "macOS non ha dato accesso a {apps}. Consenti OpenBiz in Impostazioni di Sistema › Privacy e sicurezza › Automazione.",
+  "marketplace.app.automation.failed": "OpenBiz non è riuscito a chiedere a macOS per {apps}. Riprova.",
   "marketplace.app.automation.app.calendar": "Calendario",
   "marketplace.app.automation.app.contacts": "Contatti",
   "marketplace.app.automation.app.mail": "Mail",
@@ -257,7 +257,7 @@ export const messages = {
     "Salva una nota in Cobrain con quello che abbiamo fatto oggi e quello che resta.",
   "marketplace.plugin.honcho.tagline": "La tua memoria in tutti gli strumenti di IA",
   "marketplace.plugin.honcho.description":
-    "Honcho di Plastic Labs dà agli agenti una memoria a lungo termine su di te che altri strumenti di IA collegati possono condividere. Gli agenti salvano ciò che imparano e Honcho ci ragiona sopra per costruire un modello delle tue preferenze, dei tuoi obiettivi e dei tuoi modi di lavorare. Gli agenti gli fanno domande prima di iniziare. Anche gli agenti OpenBot hanno la propria memoria; Honcho è la memoria che ti segue in altri strumenti. I messaggi che gli agenti salvano vanno al tuo account Honcho.",
+    "Honcho di Plastic Labs dà agli agenti una memoria a lungo termine su di te che altri strumenti di IA collegati possono condividere. Gli agenti salvano ciò che imparano e Honcho ci ragiona sopra per costruire un modello delle tue preferenze, dei tuoi obiettivi e dei tuoi modi di lavorare. Gli agenti gli fanno domande prima di iniziare. Anche gli agenti OpenBiz hanno la propria memoria; Honcho è la memoria che ti segue in altri strumenti. I messaggi che gli agenti salvano vanno al tuo account Honcho.",
   "marketplace.plugin.honcho.app":
     "Salva e interroga la memoria a lungo termine nei tuoi spazi di lavoro Honcho tramite un solo server MCP.",
   "marketplace.plugin.honcho.prompt.recall": "Prima di iniziare, chiedi a Honcho cosa sa di come mi piace lavorare.",
@@ -267,7 +267,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Crea una chiave su app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Memoria che impara col tempo",
   "marketplace.plugin.hindsight.description":
-    "Hindsight di Vectorize dà agli agenti una memoria a lungo termine in Hindsight Cloud. Gli agenti conservano fatti ed eventi, li richiamano per significato, tempo ed entità e ci riflettono per formare modelli mentali. I ricordi stanno in banche e gli agenti possono creare una banca per ogni progetto o persona. Anche gli agenti OpenBot hanno la propria memoria; Hindsight è la memoria che altri strumenti di IA collegati possono condividere. Ciò che gli agenti conservano va al tuo account Hindsight Cloud.",
+    "Hindsight di Vectorize dà agli agenti una memoria a lungo termine in Hindsight Cloud. Gli agenti conservano fatti ed eventi, li richiamano per significato, tempo ed entità e ci riflettono per formare modelli mentali. I ricordi stanno in banche e gli agenti possono creare una banca per ogni progetto o persona. Anche gli agenti OpenBiz hanno la propria memoria; Hindsight è la memoria che altri strumenti di IA collegati possono condividere. Ciò che gli agenti conservano va al tuo account Hindsight Cloud.",
   "marketplace.plugin.hindsight.app":
     "Conserva, richiama e rifletti sui ricordi nelle tue banche Hindsight Cloud tramite un solo server MCP.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -288,7 +288,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Estrai le icone di marketing a 2x per il bundle dell'app.",
   "marketplace.plugin.paper.tagline": "Tela di design basata su HTML e CSS",
   "marketplace.plugin.paper.description":
-    "Paper permette agli agenti di leggere e scrivere il file di design aperto in Paper Desktop: ispezionare artboard, selezioni, stili calcolati, JSX e token, e creare o modificare frame, testi e stili. Installa Paper Desktop, aprilo una volta e apri un file prima di iniziare. OpenBot avvia la CLI di Paper che Paper Desktop installa. Paper non richiede chiavi. I tool di scrittura modificano il file aperto, quindi controlla ogni scrittura prima di approvarla.",
+    "Paper permette agli agenti di leggere e scrivere il file di design aperto in Paper Desktop: ispezionare artboard, selezioni, stili calcolati, JSX e token, e creare o modificare frame, testi e stili. Installa Paper Desktop, aprilo una volta e apri un file prima di iniziare. OpenBiz avvia la CLI di Paper che Paper Desktop installa. Paper non richiede chiavi. I tool di scrittura modificano il file aperto, quindi controlla ogni scrittura prima di approvarla.",
   "marketplace.plugin.paper.app":
     "Legge e scrive il file aperto in Paper Desktop, tramite il server MCP locale che la CLI di Paper inoltra. Richiede Paper Desktop con un file aperto.",
   "marketplace.plugin.paper.prompt.implement":
@@ -328,7 +328,7 @@ export const messages = {
     "Riassumi le ultime dieci conversazioni del mio agente vocale di assistenza.",
   "marketplace.plugin.appleApps.tagline": "Mail, Calendario e altro sul tuo Mac",
   "marketplace.plugin.appleApps.description":
-    "Apple apps consente agli agenti di usare Mail, Calendario, Contatti, Promemoria, Note, Messaggi e Safari su questo Mac. Funziona solo su macOS. OpenBot avvia mcp-icloud, un server della community che non è fatto da Apple né da OpenBot. Il server controlla le app tramite AppleScript, su questo computer, e non richiede account né chiavi. Durante l'installazione, OpenBot può chiedere a macOS l'accesso a tutte queste app in una volta, con una richiesta per app. Altrimenti macOS lo chiede la prima volta che un agente usa un'app. Per cambiarlo in seguito, apri Impostazioni di Sistema › Privacy e sicurezza › Automazione. Gli agenti possono inviare email e iMessage e modificare o eliminare eventi, contatti e promemoria, quindi controlla ogni scrittura prima di approvarla. Ciò che gli strumenti leggono, come il testo delle email, va al provider del modello dell'agente.",
+    "Apple apps consente agli agenti di usare Mail, Calendario, Contatti, Promemoria, Note, Messaggi e Safari su questo Mac. Funziona solo su macOS. OpenBiz avvia mcp-icloud, un server della community che non è fatto da Apple né da OpenBiz. Il server controlla le app tramite AppleScript, su questo computer, e non richiede account né chiavi. Durante l'installazione, OpenBiz può chiedere a macOS l'accesso a tutte queste app in una volta, con una richiesta per app. Altrimenti macOS lo chiede la prima volta che un agente usa un'app. Per cambiarlo in seguito, apri Impostazioni di Sistema › Privacy e sicurezza › Automazione. Gli agenti possono inviare email e iMessage e modificare o eliminare eventi, contatti e promemoria, quindi controlla ogni scrittura prima di approvarla. Ciò che gli strumenti leggono, come il testo delle email, va al provider del modello dell'agente.",
   "marketplace.plugin.appleApps.app":
     "Mail, Calendario, Contatti, Promemoria, Note, Messaggi e Safari, tramite il server locale mcp-icloud. Richiede macOS e l'accesso in Automazione.",
   "marketplace.plugin.appleApps.prompt.unread": "Riassumi le mie email non lette di oggi in Apple Mail.",
@@ -575,7 +575,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Aggiungi queste azioni come schede alla mia bacheca Trello.",
   "marketplace.plugin.gmail.tagline": "Ricerca email, bozze ed etichette",
   "marketplace.plugin.gmail.description":
-    "Gmail permette agli agenti di cercare e leggere conversazioni e messaggi email, scrivere bozze, aggiungere e rimuovere etichette, creare etichette, spostare email nel cestino e ripristinarle, e segnalare email come spam. Gli agenti inviano email solo con approvazione: scrivono una bozza, OpenBot mostra destinatari, oggetto e testo, e l’email parte solo quando il proprietario del server o un amministratore preme Invia. Gli agenti non possono eliminare email in modo definitivo. È il server MCP ufficiale di Google per Gmail, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un’email di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto email non attendibili.",
+    "Gmail permette agli agenti di cercare e leggere conversazioni e messaggi email, scrivere bozze, aggiungere e rimuovere etichette, creare etichette, spostare email nel cestino e ripristinarle, e segnalare email come spam. Gli agenti inviano email solo con approvazione: scrivono una bozza, OpenBiz mostra destinatari, oggetto e testo, e l’email parte solo quando il proprietario del server o un amministratore preme Invia. Gli agenti non possono eliminare email in modo definitivo. È il server MCP ufficiale di Google per Gmail, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBiz ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un’email di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto email non attendibili.",
   "marketplace.plugin.gmail.app":
     "Ricerca email, bozze, etichette e cestino, tramite il server MCP di Gmail di Google con accesso dal browser.",
   "marketplace.plugin.gmail.prompt.unread": "Riassumi le mie email non lette di oggi.",
@@ -584,7 +584,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Scrivi una bozza di risposta all’ultima email del mio responsabile.",
   "marketplace.plugin.googleDrive.tagline": "Cerca, leggi e aggiungi file",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive permette agli agenti di cercare file, elencare i file recenti, leggere il contenuto e i dettagli dei file, vedere chi ha accesso a un file e creare e copiare file. Gli agenti possono leggere tutti i file che l’utente può aprire. Possono creare file e copiare qualsiasi file che possono leggere. Il server Drive di Google non ha alcuno strumento che modifica, sposta o elimina un file. È il server MCP ufficiale di Google per Google Drive, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un file di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un file non attendibile.",
+    "Google Drive permette agli agenti di cercare file, elencare i file recenti, leggere il contenuto e i dettagli dei file, vedere chi ha accesso a un file e creare e copiare file. Gli agenti possono leggere tutti i file che l’utente può aprire. Possono creare file e copiare qualsiasi file che possono leggere. Il server Drive di Google non ha alcuno strumento che modifica, sposta o elimina un file. È il server MCP ufficiale di Google per Google Drive, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBiz ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un file di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un file non attendibile.",
   "marketplace.plugin.googleDrive.app":
     "Ricerca, lettura e creazione di file, tramite il server MCP di Drive di Google con accesso dal browser.",
   "marketplace.plugin.googleDrive.prompt.find": "Trova il piano di marketing nel mio Google Drive e riassumilo.",
@@ -593,7 +593,7 @@ export const messages = {
     "Fai una copia del file del budget nel mio Google Drive per il prossimo anno.",
   "marketplace.plugin.googleDocs.tagline": "Leggi e modifica documenti",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs permette agli agenti di leggere i documenti e modificarne il contenuto. Gli agenti possono leggere tutti i documenti che l’utente può aprire e modificare i documenti che l’utente può modificare. È il server MCP ufficiale di Google per Google Docs, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un documento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un documento non attendibile.",
+    "Google Docs permette agli agenti di leggere i documenti e modificarne il contenuto. Gli agenti possono leggere tutti i documenti che l’utente può aprire e modificare i documenti che l’utente può modificare. È il server MCP ufficiale di Google per Google Docs, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBiz ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un documento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un documento non attendibile.",
   "marketplace.plugin.googleDocs.app":
     "Lettura e modifica di documenti, tramite il server MCP di Docs di Google con accesso dal browser.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Riassumi le domande aperte nel mio documento sul piano di lancio.",
@@ -603,7 +603,7 @@ export const messages = {
     "Trova le frasi poco chiare nel mio documento con la proposta di progetto.",
   "marketplace.plugin.googleSheets.tagline": "Leggi e aggiorna fogli di calcolo",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets permette agli agenti di leggere fogli di calcolo e valori delle celle, scrivere valori e formule, aggiungere righe e colonne e modificare fogli di calcolo. Gli agenti possono leggere tutti i fogli di calcolo che l’utente può aprire e modificare quelli che l’utente può modificare. È il server MCP ufficiale di Google per Google Sheets, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un foglio di calcolo di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un foglio di calcolo non attendibile.",
+    "Google Sheets permette agli agenti di leggere fogli di calcolo e valori delle celle, scrivere valori e formule, aggiungere righe e colonne e modificare fogli di calcolo. Gli agenti possono leggere tutti i fogli di calcolo che l’utente può aprire e modificare quelli che l’utente può modificare. È il server MCP ufficiale di Google per Google Sheets, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBiz ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un foglio di calcolo di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un foglio di calcolo non attendibile.",
   "marketplace.plugin.googleSheets.app":
     "Valori, formule e modifiche dei fogli di calcolo, tramite il server MCP di Sheets di Google con accesso dal browser.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Riassumi i totali nel mio foglio di calcolo del budget.",
@@ -613,7 +613,7 @@ export const messages = {
     "Aggiungi al mio foglio di calcolo delle vendite una colonna con il totale di ogni riga.",
   "marketplace.plugin.googleSlides.tagline": "Leggere e modificare presentazioni",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides permette agli agenti di leggere presentazioni, diapositive e miniature delle diapositive, e di modificare il contenuto di una presentazione: aggiungere, modificare ed eliminare diapositive, testo, forme e immagini. Gli agenti possono leggere tutte le presentazioni che l'utente può aprire e modificare le presentazioni che l'utente può modificare. Il server Slides di Google non ha uno strumento che crea o elimina una presentazione. Questo è il server MCP ufficiale di Google per Google Slides, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l'accesso nella pagina di consenso di Google. OpenBot ha una propria app di accesso Google, quindi l'utente non deve configurare Google Cloud. Una presentazione di un'altra persona può contenere istruzioni per l'agente, quindi controlla cosa fa l'agente dopo aver letto una presentazione non attendibile.",
+    "Google Slides permette agli agenti di leggere presentazioni, diapositive e miniature delle diapositive, e di modificare il contenuto di una presentazione: aggiungere, modificare ed eliminare diapositive, testo, forme e immagini. Gli agenti possono leggere tutte le presentazioni che l'utente può aprire e modificare le presentazioni che l'utente può modificare. Il server Slides di Google non ha uno strumento che crea o elimina una presentazione. Questo è il server MCP ufficiale di Google per Google Slides, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l'accesso nella pagina di consenso di Google. OpenBiz ha una propria app di accesso Google, quindi l'utente non deve configurare Google Cloud. Una presentazione di un'altra persona può contenere istruzioni per l'agente, quindi controlla cosa fa l'agente dopo aver letto una presentazione non attendibile.",
   "marketplace.plugin.googleSlides.app":
     "Lettura e modifica di presentazioni, tramite il server MCP Slides di Google con accesso nel browser.",
   "marketplace.plugin.googleSlides.prompt.summary":
@@ -624,7 +624,7 @@ export const messages = {
     "Trova e correggi gli errori di ortografia nella mia presentazione del lancio del prodotto.",
   "marketplace.plugin.googleCalendar.tagline": "Eventi, calendari e tempo libero",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar permette agli agenti di elencare i calendari, leggere e cercare eventi, trovare gli orari in cui le persone sono libere, creare, modificare ed eliminare eventi e rispondere agli inviti. È il server MCP ufficiale di Google per Google Calendar, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un evento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un evento non attendibile.",
+    "Google Calendar permette agli agenti di elencare i calendari, leggere e cercare eventi, trovare gli orari in cui le persone sono libere, creare, modificare ed eliminare eventi e rispondere agli inviti. È il server MCP ufficiale di Google per Google Calendar, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBiz ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un evento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un evento non attendibile.",
   "marketplace.plugin.googleCalendar.app":
     "Calendari, eventi e tempo libero, tramite il server MCP di Calendar di Google con accesso dal browser.",
   "marketplace.plugin.googleCalendar.prompt.today": "Cosa c’è oggi nel mio Google Calendar?",
@@ -709,7 +709,7 @@ export const messages = {
   "marketplace.skills.github.search": "Cerca o incolla un link di GitHub",
   "marketplace.skills.github.reading": "Ricerca delle skill nel repository",
   "marketplace.skills.github.trust":
-    "OpenBot non ha verificato le skill di GitHub. Leggi una skill prima di aggiungerla.",
+    "OpenBiz non ha verificato le skill di GitHub. Leggi una skill prima di aggiungerla.",
   "marketplace.skills.github.source": "GitHub · {repository} al commit {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Apri {repository} su GitHub",

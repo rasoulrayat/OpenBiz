@@ -46,7 +46,7 @@ export const messages = {
   "marketplace.agents.source.pending": "未確認",
 
   "marketplace.skill.loading": "スキルを読み込んでいます",
-  "marketplace.try.readFailed": "OpenBot はこのエージェントのスキルを読み取れませんでした。もう一度お試しください。",
+  "marketplace.try.readFailed": "OpenBiz はこのエージェントのスキルを読み取れませんでした。もう一度お試しください。",
   "marketplace.try.enable": "試すには、エージェントの設定でこのスキルを有効にしてください。",
   "marketplace.try.repair": "試すには、エージェントの設定でこのスキルを修復してください。",
   "marketplace.try.update": "このバージョンを試すには、スキルをアップデートしてください。",
@@ -174,26 +174,26 @@ export const messages = {
   "marketplace.app.setup.account": "ブラウザーで {name} アカウントにサインインします。",
   "marketplace.app.setup.key": "{name} アカウントの API キーが必要です。",
   "marketplace.app.setup.keySaved": "{field} は {host} に保存されています。",
-  "marketplace.app.account.removeDescription": "OpenBot は {host} にあるこのアカウントのサインイン情報を削除します。",
+  "marketplace.app.account.removeDescription": "OpenBiz は {host} にあるこのアカウントのサインイン情報を削除します。",
   "marketplace.app.setup.desktop": "{name} デスクトップアプリの {address} で動作します。",
   "marketplace.app.setup.desktopConnected": "{address} に接続済みです。",
   "marketplace.app.setup.open": "サインインもキーも不要です。",
   "marketplace.app.blocked.update":
-    "{host} の OpenBot は古いバージョンのため、アプリを接続できません。{host} の OpenBot をアップデートするか、オーナーにアップデートを依頼してください。",
+    "{host} の OpenBiz は古いバージョンのため、アプリを接続できません。{host} の OpenBiz をアップデートするか、オーナーにアップデートを依頼してください。",
   "marketplace.app.blocked.member":
-    "{host} でアプリを接続できるのはオーナーまたは管理者だけです。{name} の接続か、メンバーもアプリを接続できるよう {host} の OpenBot のアップデートを依頼してください。",
-  "marketplace.app.blocked.mac": "{name} は OpenBot を実行している Mac でのみ動作します。",
+    "{host} でアプリを接続できるのはオーナーまたは管理者だけです。{name} の接続か、メンバーもアプリを接続できるよう {host} の OpenBiz のアップデートを依頼してください。",
+  "marketplace.app.blocked.mac": "{name} は OpenBiz を実行している Mac でのみ動作します。",
   "marketplace.app.connectAgain": "もう一度接続",
   "marketplace.app.automation.askOnInstall": "インストール時に macOS にアクセスを求める",
   "marketplace.app.automation.title": "Apple アプリへのアクセス",
   "marketplace.app.automation.description":
     "macOS はアプリごとに確認を表示します。閉じているアプリは一時的に開き、その後終了します。",
   "marketplace.app.automation.request": "アクセスを求める",
-  "marketplace.app.automation.allowed": "OpenBot はすべての Apple アプリを操作できるようになりました。",
+  "marketplace.app.automation.allowed": "OpenBiz はすべての Apple アプリを操作できるようになりました。",
   "marketplace.app.automation.refused":
-    "macOS は {apps} へのアクセスを許可しませんでした。システム設定 › プライバシーとセキュリティ › オートメーション で OpenBot を許可してください。",
+    "macOS は {apps} へのアクセスを許可しませんでした。システム設定 › プライバシーとセキュリティ › オートメーション で OpenBiz を許可してください。",
   "marketplace.app.automation.failed":
-    "OpenBot は {apps} について macOS に確認できませんでした。もう一度お試しください。",
+    "OpenBiz は {apps} について macOS に確認できませんでした。もう一度お試しください。",
   "marketplace.app.automation.app.calendar": "カレンダー",
   "marketplace.app.automation.app.contacts": "連絡先",
   "marketplace.app.automation.app.mail": "メール",
@@ -254,7 +254,7 @@ export const messages = {
     "今日やったことと残っていることを Cobrain にメモとして保存してください。",
   "marketplace.plugin.honcho.tagline": "AI ツールをまたぐあなたの記憶",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs の Honcho は、接続した他の AI ツールとも共有できる、あなたについての長期記憶をエージェントに与えます。エージェントは学んだことを保存し、Honcho はそれをもとに推論して、あなたの好み、目標、仕事の進め方のモデルを作ります。エージェントは作業を始める前に Honcho に質問します。OpenBot のエージェントにも独自の記憶があります。Honcho は他のツールでもあなたについていく記憶です。エージェントが保存したメッセージはあなたの Honcho アカウントに送られます。",
+    "Plastic Labs の Honcho は、接続した他の AI ツールとも共有できる、あなたについての長期記憶をエージェントに与えます。エージェントは学んだことを保存し、Honcho はそれをもとに推論して、あなたの好み、目標、仕事の進め方のモデルを作ります。エージェントは作業を始める前に Honcho に質問します。OpenBiz のエージェントにも独自の記憶があります。Honcho は他のツールでもあなたについていく記憶です。エージェントが保存したメッセージはあなたの Honcho アカウントに送られます。",
   "marketplace.plugin.honcho.app": "1 つの MCP サーバーで、Honcho のワークスペースに長期記憶を保存して照会します。",
   "marketplace.plugin.honcho.prompt.recall":
     "始める前に、私の好きな仕事の進め方について Honcho が何を知っているか聞いてください。",
@@ -264,7 +264,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev でキーを作成してください。",
   "marketplace.plugin.hindsight.tagline": "時間とともに学ぶ記憶",
   "marketplace.plugin.hindsight.description":
-    "Vectorize の Hindsight は、Hindsight Cloud にある長期記憶をエージェントに与えます。エージェントは事実や出来事を保持し、意味、時間、エンティティで呼び出し、それを振り返ってメンタルモデルを作ります。記憶はバンクに保管され、エージェントはプロジェクトや人ごとにバンクを作れます。OpenBot のエージェントにも独自の記憶があります。Hindsight は接続した他の AI ツールと共有できる記憶です。エージェントが保持した内容はあなたの Hindsight Cloud アカウントに送られます。",
+    "Vectorize の Hindsight は、Hindsight Cloud にある長期記憶をエージェントに与えます。エージェントは事実や出来事を保持し、意味、時間、エンティティで呼び出し、それを振り返ってメンタルモデルを作ります。記憶はバンクに保管され、エージェントはプロジェクトや人ごとにバンクを作れます。OpenBiz のエージェントにも独自の記憶があります。Hindsight は接続した他の AI ツールと共有できる記憶です。エージェントが保持した内容はあなたの Hindsight Cloud アカウントに送られます。",
   "marketplace.plugin.hindsight.app":
     "1 つの MCP サーバーで、Hindsight Cloud のバンクにある記憶を保持、呼び出し、振り返ります。",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -284,7 +284,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "アプリバンドル用に、マーケティングアイコンを 2x で書き出してください。",
   "marketplace.plugin.paper.tagline": "HTML と CSS で作られたデザインキャンバス",
   "marketplace.plugin.paper.description":
-    "Paper を使うと、エージェントは Paper Desktop で開いているデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper Desktop をインストールして一度開き、始める前にファイルを開いてください。OpenBot は Paper Desktop がインストールする Paper CLI を起動します。Paper にキーは不要です。書き込みツールは開いているファイルを変更するので、承認する前に各書き込みを確認してください。",
+    "Paper を使うと、エージェントは Paper Desktop で開いているデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper Desktop をインストールして一度開き、始める前にファイルを開いてください。OpenBiz は Paper Desktop がインストールする Paper CLI を起動します。Paper にキーは不要です。書き込みツールは開いているファイルを変更するので、承認する前に各書き込みを確認してください。",
   "marketplace.plugin.paper.app":
     "開いている Paper Desktop のファイルを、Paper CLI が中継するローカルの MCP サーバーで読み書きします。ファイルを開いた Paper Desktop が必要です。",
   "marketplace.plugin.paper.prompt.implement":
@@ -324,7 +324,7 @@ export const messages = {
     "サポート用音声エージェントの直近 10 件の会話を要約してください。",
   "marketplace.plugin.appleApps.tagline": "Mac のメール、カレンダーなど",
   "marketplace.plugin.appleApps.description":
-    "Apple apps を使うと、エージェントはこの Mac のメール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を使えます。macOS でのみ動作します。OpenBot は mcp-icloud を起動します。これは Apple や OpenBot が作ったものではない、コミュニティのサーバーです。サーバーはこのコンピューター上で AppleScript を使ってアプリを操作し、アカウントもキーも不要です。インストール時に、OpenBot はこれらすべてのアプリへのアクセスを macOS にまとめて求めることができます。確認はアプリごとに 1 回表示されます。求めない場合は、エージェントが初めてアプリを使うときに macOS が確認します。後で変更するには、システム設定 › プライバシーとセキュリティ › オートメーション を開いてください。エージェントはメールや iMessage を送信し、イベント、連絡先、リマインダーを変更・削除できるので、承認する前に各書き込みを確認してください。ツールが読んだ内容（メールの本文など）は、エージェントのモデルプロバイダーに送られます。",
+    "Apple apps を使うと、エージェントはこの Mac のメール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を使えます。macOS でのみ動作します。OpenBiz は mcp-icloud を起動します。これは Apple や OpenBiz が作ったものではない、コミュニティのサーバーです。サーバーはこのコンピューター上で AppleScript を使ってアプリを操作し、アカウントもキーも不要です。インストール時に、OpenBiz はこれらすべてのアプリへのアクセスを macOS にまとめて求めることができます。確認はアプリごとに 1 回表示されます。求めない場合は、エージェントが初めてアプリを使うときに macOS が確認します。後で変更するには、システム設定 › プライバシーとセキュリティ › オートメーション を開いてください。エージェントはメールや iMessage を送信し、イベント、連絡先、リマインダーを変更・削除できるので、承認する前に各書き込みを確認してください。ツールが読んだ内容（メールの本文など）は、エージェントのモデルプロバイダーに送られます。",
   "marketplace.plugin.appleApps.app":
     "メール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を、ローカルの mcp-icloud サーバーで操作します。macOS とオートメーションの許可が必要です。",
   "marketplace.plugin.appleApps.prompt.unread": "Apple のメールで、今日の未読メールを要約してください。",
@@ -575,7 +575,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "これらのアクション項目をカードとして Trello ボードに追加してください。",
   "marketplace.plugin.gmail.tagline": "メールの検索、下書き、ラベル",
   "marketplace.plugin.gmail.description":
-    "Gmail を使うと、エージェントはメールのスレッドとメッセージを検索して読み、下書きを作成し、メールにラベルを付けたり外したりし、ラベルを作成し、メールをゴミ箱に移動したりゴミ箱から戻したりし、メールを迷惑メールに指定できます。エージェントは承認があるときだけメールを送信します。エージェントが下書きを作成すると、OpenBot が宛先、件名、本文を表示し、サーバーの所有者か管理者が「送信」を押したときだけメールが送信されます。エージェントはメールを完全に削除できません。これは Google 公式の Gmail MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのメールにはエージェントへの指示が含まれていることがあります。信頼できないメールを読んだ後のエージェントの動作を確認してください。",
+    "Gmail を使うと、エージェントはメールのスレッドとメッセージを検索して読み、下書きを作成し、メールにラベルを付けたり外したりし、ラベルを作成し、メールをゴミ箱に移動したりゴミ箱から戻したりし、メールを迷惑メールに指定できます。エージェントは承認があるときだけメールを送信します。エージェントが下書きを作成すると、OpenBiz が宛先、件名、本文を表示し、サーバーの所有者か管理者が「送信」を押したときだけメールが送信されます。エージェントはメールを完全に削除できません。これは Google 公式の Gmail MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのメールにはエージェントへの指示が含まれていることがあります。信頼できないメールを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.gmail.app":
     "メールの検索、下書き、ラベル、ゴミ箱を、ブラウザーでサインインする Google の Gmail MCP サーバーで提供します。",
   "marketplace.plugin.gmail.prompt.unread": "今日の未読メールをまとめてください。",
@@ -584,7 +584,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "上司からの最新のメールへの返信の下書きを作成してください。",
   "marketplace.plugin.googleDrive.tagline": "ファイルの検索、読み取り、追加",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive を使うと、エージェントはファイルを検索し、最近のファイルを一覧表示し、ファイルの内容と詳細を読み、ファイルにアクセスできるユーザーを確認し、ファイルを作成してコピーできます。エージェントは、ユーザーが開けるすべてのファイルを読めます。ファイルを作成でき、読めるファイルはすべてコピーできます。Google の Drive サーバーには、ファイルを変更、移動、削除するツールがありません。これは Google 公式の Google Drive MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのファイルにはエージェントへの指示が含まれていることがあります。信頼できないファイルを読んだ後のエージェントの動作を確認してください。",
+    "Google Drive を使うと、エージェントはファイルを検索し、最近のファイルを一覧表示し、ファイルの内容と詳細を読み、ファイルにアクセスできるユーザーを確認し、ファイルを作成してコピーできます。エージェントは、ユーザーが開けるすべてのファイルを読めます。ファイルを作成でき、読めるファイルはすべてコピーできます。Google の Drive サーバーには、ファイルを変更、移動、削除するツールがありません。これは Google 公式の Google Drive MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのファイルにはエージェントへの指示が含まれていることがあります。信頼できないファイルを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleDrive.app":
     "ファイルの検索、読み取り、作成を、ブラウザーでサインインする Google の Drive MCP サーバーで提供します。",
   "marketplace.plugin.googleDrive.prompt.find": "Google Drive でマーケティング計画を探して、要約してください。",
@@ -592,7 +592,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "Google Drive の予算ファイルのコピーを来年用に作成してください。",
   "marketplace.plugin.googleDocs.tagline": "ドキュメントの読み取りと編集",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs を使うと、エージェントはドキュメントを読み、その内容を変更できます。エージェントは、ユーザーが開けるすべてのドキュメントを読み、ユーザーが編集できるドキュメントを編集できます。これは Google 公式の Google Docs MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのドキュメントにはエージェントへの指示が含まれていることがあります。信頼できないドキュメントを読んだ後のエージェントの動作を確認してください。",
+    "Google Docs を使うと、エージェントはドキュメントを読み、その内容を変更できます。エージェントは、ユーザーが開けるすべてのドキュメントを読み、ユーザーが編集できるドキュメントを編集できます。これは Google 公式の Google Docs MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのドキュメントにはエージェントへの指示が含まれていることがあります。信頼できないドキュメントを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleDocs.app":
     "ドキュメントの読み取りと編集を、ブラウザーでサインインする Google の Docs MCP サーバーで提供します。",
   "marketplace.plugin.googleDocs.prompt.summarize": "ローンチ計画のドキュメントにある未解決の質問をまとめてください。",
@@ -600,7 +600,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "プロジェクト提案のドキュメントで、わかりにくい文を探してください。",
   "marketplace.plugin.googleSheets.tagline": "スプレッドシートの読み取りと更新",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets を使うと、エージェントはスプレッドシートとセルの値を読み、値と数式を書き込み、行と列を追加し、スプレッドシートを変更できます。エージェントは、ユーザーが開けるすべてのスプレッドシートを読み、ユーザーが編集できるスプレッドシートを変更できます。これは Google 公式の Google Sheets MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのスプレッドシートにはエージェントへの指示が含まれていることがあります。信頼できないスプレッドシートを読んだ後のエージェントの動作を確認してください。",
+    "Google Sheets を使うと、エージェントはスプレッドシートとセルの値を読み、値と数式を書き込み、行と列を追加し、スプレッドシートを変更できます。エージェントは、ユーザーが開けるすべてのスプレッドシートを読み、ユーザーが編集できるスプレッドシートを変更できます。これは Google 公式の Google Sheets MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのスプレッドシートにはエージェントへの指示が含まれていることがあります。信頼できないスプレッドシートを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleSheets.app":
     "スプレッドシートの値、数式、更新を、ブラウザーでサインインする Google の Sheets MCP サーバーで提供します。",
   "marketplace.plugin.googleSheets.prompt.summarize": "予算のスプレッドシートの合計をまとめてください。",
@@ -610,7 +610,7 @@ export const messages = {
     "売上のスプレッドシートに、各行の合計を表示する列を追加してください。",
   "marketplace.plugin.googleSlides.tagline": "プレゼンテーションの読み取りと編集",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides を使うと、エージェントはプレゼンテーション、スライド、スライドのサムネイルを読み、プレゼンテーションの内容を変更できます。スライド、テキスト、図形、画像の追加、変更、削除ができます。エージェントは、ユーザーが開けるすべてのプレゼンテーションを読み、ユーザーが編集できるプレゼンテーションを編集できます。Google の Slides サーバーには、プレゼンテーションを作成または削除するツールはありません。これは Google 公式の Google Slides MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのプレゼンテーションにはエージェントへの指示が含まれていることがあります。信頼できないプレゼンテーションを読んだ後のエージェントの動作を確認してください。",
+    "Google Slides を使うと、エージェントはプレゼンテーション、スライド、スライドのサムネイルを読み、プレゼンテーションの内容を変更できます。スライド、テキスト、図形、画像の追加、変更、削除ができます。エージェントは、ユーザーが開けるすべてのプレゼンテーションを読み、ユーザーが編集できるプレゼンテーションを編集できます。Google の Slides サーバーには、プレゼンテーションを作成または削除するツールはありません。これは Google 公式の Google Slides MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのプレゼンテーションにはエージェントへの指示が含まれていることがあります。信頼できないプレゼンテーションを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleSlides.app":
     "プレゼンテーションの読み取りと編集を、ブラウザーでサインインする Google の Slides MCP サーバーで提供します。",
   "marketplace.plugin.googleSlides.prompt.summary": "四半期レビューのプレゼンテーションを 1 枚ずつ要約してください。",
@@ -620,7 +620,7 @@ export const messages = {
     "製品発表のプレゼンテーションにあるスペルの間違いを見つけて直してください。",
   "marketplace.plugin.googleCalendar.tagline": "予定、カレンダー、空き時間",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar を使うと、エージェントはカレンダーを一覧表示し、予定を読んで検索し、参加者の空き時間を探し、予定を作成、変更、削除し、招待に返答できます。これは Google 公式の Google Calendar MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からの予定にはエージェントへの指示が含まれていることがあります。信頼できない予定を読んだ後のエージェントの動作を確認してください。",
+    "Google Calendar を使うと、エージェントはカレンダーを一覧表示し、予定を読んで検索し、参加者の空き時間を探し、予定を作成、変更、削除し、招待に返答できます。これは Google 公式の Google Calendar MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBiz は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からの予定にはエージェントへの指示が含まれていることがあります。信頼できない予定を読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleCalendar.app":
     "カレンダー、予定、空き時間を、ブラウザーでサインインする Google の Calendar MCP サーバーで提供します。",
   "marketplace.plugin.googleCalendar.prompt.today": "今日の Google Calendar の予定は何ですか？",
@@ -703,7 +703,7 @@ export const messages = {
   "marketplace.skills.github.search": "検索、または GitHub のリンクを貼り付け",
   "marketplace.skills.github.reading": "リポジトリ内のスキルを探しています",
   "marketplace.skills.github.trust":
-    "GitHub のスキルは OpenBot が確認したものではありません。追加する前にスキルの内容を読んでください。",
+    "GitHub のスキルは OpenBiz が確認したものではありません。追加する前にスキルの内容を読んでください。",
   "marketplace.skills.github.source": "GitHub · {repository}（コミット {commit}）",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "GitHub で {repository} を開く",

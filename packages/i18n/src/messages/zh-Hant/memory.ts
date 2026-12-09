@@ -39,7 +39,7 @@ export const messages = {
   "memory.unknownDate": "日期未知",
   "memory.clearAll": "清空所有記憶",
   "memory.clearTitle": "清空所有記憶？",
-  "memory.clearDescription": "OpenBot 將永久移除 {name} 已儲存的全部 {total} 條記憶。原始訊息仍會保留在對話歷史中。",
+  "memory.clearDescription": "OpenBiz 將永久移除 {name} 已儲存的全部 {total} 條記憶。原始訊息仍會保留在對話歷史中。",
 
   "memory.loadFailed": "無法載入記憶。",
   "memory.saveFailed": "無法儲存該記憶。",

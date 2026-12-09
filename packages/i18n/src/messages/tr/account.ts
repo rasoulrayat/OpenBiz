@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Geri bildirim gönder",
   "account.menu.signOut": "Oturumu kapat",
   "account.menu.signingOut": "Oturum kapatılıyor…",
-  "account.menu.updateFailed": "OpenBot güncellenemedi.",
+  "account.menu.updateFailed": "OpenBiz güncellenemedi.",
   "account.menu.signOutFailed": "Oturum kapatılamadı.",
   "account.usage.title": "Kullanım",
   "account.usage.refresh": "Yenile",
@@ -130,9 +130,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Sayı eşleşmedi, bu yüzden kimse oturum açmadı.",
   "account.extensionSignIn.snoozedTitle": "Oturum açma istekleri ertelendi",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
+    "OpenBiz bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
+    "OpenBiz bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
   "account.extensionSignIn.expiredTitle": "İsteğin süresi doldu",
   "account.extensionSignIn.expiredBody": "Uzantı beklemeyi bıraktı. Uzantıda yeniden başlayın.",
   "account.extensionSignIn.failed": "Oturum açma isteği yanıtlanamadı.",

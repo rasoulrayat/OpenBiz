@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "OpenBot yükleniyor",
+  "app.loading": "OpenBiz yükleniyor",
   "app.leftPanel.resize": "Sol kenar çubuğunu yeniden boyutlandır",
   "app.host.thisMac": "Bu Mac",
   "app.host.thisComputer": "Bu bilgisayar",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "{name} kodunun süresi doldu",
   "app.provider.codeExpiredDescription": "Kimse zamanında girmedi. Bu kod artık geçerli değil.",
   "app.provider.connectFailed": "{name} bağlanamadı",
-  "app.provider.connectFailedRetry": "OpenBot {name} sağlayıcısına bağlanamadı. Tekrar deneyin.",
+  "app.provider.connectFailedRetry": "OpenBiz {name} sağlayıcısına bağlanamadı. Tekrar deneyin.",
   "app.provider.restartFailed": "{name} yeniden başlatılamadı",
   "app.provider.included": "{name}, OpenBot ile birlikte gelir.",
   "app.clipboard.copyFailed": "Metin kopyalanamadı.",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "Bir PNG, JPEG, GIF veya WebP görseli seçin.",
   "app.avatar.size": "10 MB'tan küçük bir görsel seçin.",
   "app.avatar.processingUnavailable": "Görsel işleme kullanılamıyor.",
-  "app.avatar.tooLarge": "OpenBot bu görseli yeterince küçültemedi. Daha sade bir görsel seçin.",
-  "app.avatar.processFailed": "OpenBot bu görseli işleyemedi.",
+  "app.avatar.tooLarge": "OpenBiz bu görseli yeterince küçültemedi. Daha sade bir görsel seçin.",
+  "app.avatar.processFailed": "OpenBiz bu görseli işleyemedi.",
   "app.chart.total": "Toplam",
   "app.modelVariant.default": "Varsayılan",
   "app.qrCode.label": "QR kodu",

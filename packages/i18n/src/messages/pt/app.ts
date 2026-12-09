@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "Carregando o OpenBot",
+  "app.loading": "Carregando o OpenBiz",
   "app.leftPanel.resize": "Redimensionar barra lateral esquerda",
   "app.host.thisMac": "Este Mac",
   "app.host.thisComputer": "Este computador",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "O código de {name} expirou",
   "app.provider.codeExpiredDescription": "Ninguém o inseriu a tempo. Esse código não funciona mais.",
   "app.provider.connectFailed": "Não foi possível conectar {name}",
-  "app.provider.connectFailedRetry": "O OpenBot não conseguiu conectar {name}. Tente novamente.",
+  "app.provider.connectFailedRetry": "O OpenBiz não conseguiu conectar {name}. Tente novamente.",
   "app.provider.restartFailed": "Não foi possível reiniciar {name}",
   "app.provider.included": "{name} está incluído no OpenBot.",
   "app.clipboard.copyFailed": "Não foi possível copiar o texto.",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "Escolha uma imagem PNG, JPEG, GIF ou WebP.",
   "app.avatar.size": "Escolha uma imagem menor que 10 MB.",
   "app.avatar.processingUnavailable": "O processamento de imagem está indisponível.",
-  "app.avatar.tooLarge": "O OpenBot não conseguiu reduzir esta imagem o suficiente. Escolha uma imagem mais simples.",
-  "app.avatar.processFailed": "O OpenBot não conseguiu processar esta imagem.",
+  "app.avatar.tooLarge": "O OpenBiz não conseguiu reduzir esta imagem o suficiente. Escolha uma imagem mais simples.",
+  "app.avatar.processFailed": "O OpenBiz não conseguiu processar esta imagem.",
   "app.chart.total": "Total",
   "app.modelVariant.default": "Padrão",
   "app.qrCode.label": "Código QR",

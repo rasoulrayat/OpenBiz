@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "กำลังโหลด OpenBot",
+  "app.loading": "กำลังโหลด OpenBiz",
   "app.leftPanel.resize": "ปรับขนาดแถบด้านซ้าย",
   "app.host.thisMac": "Mac เครื่องนี้",
   "app.host.thisComputer": "คอมพิวเตอร์เครื่องนี้",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "โค้ด {name} หมดอายุแล้ว",
   "app.provider.codeExpiredDescription": "ไม่มีใครป้อนโค้ดทันเวลา โค้ดนั้นใช้ไม่ได้อีกต่อไป",
   "app.provider.connectFailed": "เชื่อมต่อ {name} ไม่สำเร็จ",
-  "app.provider.connectFailedRetry": "OpenBot เชื่อมต่อ {name} ไม่สำเร็จ ลองอีกครั้ง",
+  "app.provider.connectFailedRetry": "OpenBiz เชื่อมต่อ {name} ไม่สำเร็จ ลองอีกครั้ง",
   "app.provider.restartFailed": "รีสตาร์ต {name} ไม่สำเร็จ",
   "app.provider.included": "{name} รวมอยู่ใน OpenBot แล้ว",
   "app.clipboard.copyFailed": "คัดลอกข้อความไม่สำเร็จ",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "เลือกรูปภาพ PNG, JPEG, GIF หรือ WebP",
   "app.avatar.size": "เลือกรูปภาพที่เล็กกว่า 10 MB",
   "app.avatar.processingUnavailable": "ไม่สามารถประมวลผลรูปภาพได้ในขณะนี้",
-  "app.avatar.tooLarge": "OpenBot ย่อรูปภาพนี้ให้เล็กพอไม่ได้ เลือกรูปภาพที่เรียบง่ายกว่านี้",
-  "app.avatar.processFailed": "OpenBot ประมวลผลรูปภาพนี้ไม่สำเร็จ",
+  "app.avatar.tooLarge": "OpenBiz ย่อรูปภาพนี้ให้เล็กพอไม่ได้ เลือกรูปภาพที่เรียบง่ายกว่านี้",
+  "app.avatar.processFailed": "OpenBiz ประมวลผลรูปภาพนี้ไม่สำเร็จ",
   "app.chart.total": "รวม",
   "app.modelVariant.default": "ค่าเริ่มต้น",
   "app.qrCode.label": "คิวอาร์โค้ด",

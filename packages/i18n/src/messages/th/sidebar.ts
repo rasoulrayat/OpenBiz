@@ -144,7 +144,7 @@ export const messages = {
   "sidebar.delete.pending": "กำลังลบ…",
   "sidebar.delete.title": "ลบ {name} ไหม",
   "sidebar.delete.agentDescription":
-    "การดำเนินการนี้จะนำเอเจนต์และบทสนทนา OpenBot ของเอเจนต์ออกจากแอป คิว ความจำ งานประจำ และเวิร์กสเปซของเอเจนต์จะถูกลบ ประวัติที่ผู้ให้บริการ CLI ที่เชื่อมต่อเก็บแยกไว้จะไม่ถูกลบ",
+    "การดำเนินการนี้จะนำเอเจนต์และบทสนทนา OpenBiz ของเอเจนต์ออกจากแอป คิว ความจำ งานประจำ และเวิร์กสเปซของเอเจนต์จะถูกลบ ประวัติที่ผู้ให้บริการ CLI ที่เชื่อมต่อเก็บแยกไว้จะไม่ถูกลบ",
   "sidebar.delete.channelDescription":
     "การดำเนินการนี้จะหยุดช่อง ประวัติของช่องจะอยู่ใน “ช่องที่ลบแล้ว” เพื่อดูตัวอย่างเท่านั้น คุณกู้คืนได้จากที่นั่น เอเจนต์สมาชิกจะยังคงอยู่",
   "sidebar.delete.sectionDescription": "แชทและโฟลเดอร์ในโฟลเดอร์นี้จะย้ายขึ้นหนึ่งระดับ ไม่มีเอเจนต์หรือช่องใดถูกลบ",
@@ -187,6 +187,6 @@ export const messages = {
   "sidebar.community.title": "มานั่งด้วยกันสิ",
   "sidebar.community.body": "อนาคตของ AI มีที่สำหรับคุณ เข้าร่วมชุมชนบน Discord และ X",
   "sidebar.community.joinDiscord": "เข้าร่วม Discord",
-  "sidebar.community.followX": "ติดตาม OpenBot บน X",
+  "sidebar.community.followX": "ติดตาม OpenBiz บน X",
   "sidebar.community.dismiss": "ปิดคำเชิญเข้าร่วมชุมชน",
 } as const satisfies PartialTranslation<typeof source>;

@@ -302,7 +302,7 @@ export const messages = {
   "crm.source.keyPlaceholder": "rk_live_…",
   "crm.source.createKey": "สร้างคีย์ใน {source}",
   "crm.source.stripeKeyHelp":
-    "Stripe จะเปิดคีย์แบบอ่านอย่างเดียวที่พร้อมให้สร้าง สร้างคีย์ แล้วคัดลอกมาวางที่นี่ OpenBot อ่านข้อมูลจาก Stripe เท่านั้น",
+    "Stripe จะเปิดคีย์แบบอ่านอย่างเดียวที่พร้อมให้สร้าง สร้างคีย์ แล้วคัดลอกมาวางที่นี่ OpenBiz อ่านข้อมูลจาก Stripe เท่านั้น",
   "crm.source.connect": "เชื่อมต่อ",
   "crm.source.account": "บัญชี",
   "crm.source.testMode": "โหมดทดสอบ",
@@ -315,8 +315,8 @@ export const messages = {
   "crm.source.errorInvalidKey": "{source} ไม่ยอมรับคีย์นี้ ยกเลิกการเชื่อมต่อแล้วเชื่อมต่อใหม่ด้วยคีย์ใหม่",
   "crm.source.errorPermission": "คีย์นี้อ่านข้อมูลที่การซิงค์ต้องใช้ได้ไม่ครบ ให้สิทธิ์ Read ใน {source}",
   "crm.source.errorRateLimited": "{source} ได้รับคำขอมากเกินไป การซิงค์ครั้งถัดไปจะลองอีกครั้ง",
-  "crm.source.errorNetwork": "OpenBot เชื่อมต่อกับ {source} ไม่ได้ การซิงค์ครั้งถัดไปจะลองอีกครั้ง",
-  "crm.source.errorFailed": "{source} ส่งคำตอบที่ OpenBot อ่านไม่ได้ การซิงค์ครั้งถัดไปจะลองอีกครั้ง",
+  "crm.source.errorNetwork": "OpenBiz เชื่อมต่อกับ {source} ไม่ได้ การซิงค์ครั้งถัดไปจะลองอีกครั้ง",
+  "crm.source.errorFailed": "{source} ส่งคำตอบที่ OpenBiz อ่านไม่ได้ การซิงค์ครั้งถัดไปจะลองอีกครั้ง",
   "crm.source.skipped": "ไม่ได้นำเข้า",
   "crm.source.skippedCurrency": "สกุลเงินอื่น: {rows}",
   "crm.source.skippedInterval": "รอบการเรียกเก็บเงินอื่น: {rows}",
@@ -327,5 +327,5 @@ export const messages = {
   "crm.connectors.synced": "ซิงค์เมื่อ {time}",
   "crm.source.disconnect": "ยกเลิกการเชื่อมต่อ",
   "crm.source.disconnectTitle": "ยกเลิกการเชื่อมต่อ {source} ไหม",
-  "crm.source.disconnectBody": "OpenBot จะหยุดซิงค์และลบคีย์ แถวที่นำเข้าแล้วจะยังอยู่และคุณเปลี่ยนแปลงได้",
+  "crm.source.disconnectBody": "OpenBiz จะหยุดซิงค์และลบคีย์ แถวที่นำเข้าแล้วจะยังอยู่และคุณเปลี่ยนแปลงได้",
 } as const satisfies PartialTranslation<typeof source>;

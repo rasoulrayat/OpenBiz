@@ -1,8 +1,8 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("wrapped", {
-  "wrapped.title": "Your Year with OpenBot",
-  "wrapped.shareTitle": "My {year} with OpenBot",
+  "wrapped.title": "Your Year with OpenBiz",
+  "wrapped.shareTitle": "My {year} with OpenBiz",
   "wrapped.loading": "Loading your year",
   "wrapped.loadFailed": "Your year could not load.",
   "wrapped.retry": "Try again",
@@ -184,11 +184,11 @@ export const messages = defineMessages("wrapped", {
   "wrapped.share.replay": "Watch again",
   "wrapped.empty.title": "Your story starts here",
   "wrapped.empty.lede":
-    "You have no recorded activity on this server in {year} yet. Send a message to an agent, and your Year with OpenBot fills in from there.",
+    "You have no recorded activity on this server in {year} yet. Send a message to an agent, and your Year with OpenBiz fills in from there.",
   "wrapped.empty.start": "Start a chat",
   "wrapped.entry.play": "Play your recap",
-  "wrapped.entry.dismiss": "Dismiss Your Year with OpenBot",
+  "wrapped.entry.dismiss": "Dismiss Your Year with OpenBiz",
   "wrapped.entry.menu": "Your Year",
   "wrapped.entry.menuPlay": "Play",
-  "wrapped.entry.menuLabel": "Play Your Year with OpenBot",
+  "wrapped.entry.menuLabel": "Play Your Year with OpenBiz",
 });

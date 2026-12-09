@@ -17,7 +17,7 @@ export const messages = {
   "notification.channelMessage": "ส่งข้อความแล้ว",
   "notification.usageLimit.title": "บัญชี {provider} ถึงขีดจำกัดแล้ว",
   "notification.usageLimit.body": {
-    other: "มี {count} เอเจนต์ที่รออยู่ OpenBot จะลองอีกครั้งในภายหลัง",
+    other: "มี {count} เอเจนต์ที่รออยู่ OpenBiz จะลองอีกครั้งในภายหลัง",
   },
   "notification.usageLimit.bodyResets": {
     other: "มี {count} เอเจนต์ที่รออยู่ รีเซ็ต {reset}",
@@ -27,7 +27,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU ทำงาน {percent}",
   "notification.machineAlert.body": "ค่าเกินระดับแจ้งเตือน {level} แล้ว ดูที่ การตั้งค่าเซิร์ฟเวอร์ > พื้นที่จัดเก็บ",
   "notification.test": "การแจ้งเตือนทำงานได้ปกติ",
-  "notification.welcome": "OpenBot จะแจ้งคุณที่นี่เมื่อเอเจนต์ต้องการคุณ",
+  "notification.welcome": "OpenBiz จะแจ้งคุณที่นี่เมื่อเอเจนต์ต้องการคุณ",
   "notification.toast.region": "การแจ้งเตือน",
   "notification.toast.close": "ปิดการแจ้งเตือน",
 } as const satisfies PartialTranslation<typeof source>;

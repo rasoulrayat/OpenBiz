@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "Feedback senden",
   "account.menu.signOut": "Abmelden",
   "account.menu.signingOut": "Abmeldung läuft…",
-  "account.menu.updateFailed": "OpenBot konnte nicht aktualisiert werden.",
+  "account.menu.updateFailed": "OpenBiz konnte nicht aktualisiert werden.",
   "account.menu.signOutFailed": "Die Abmeldung ist fehlgeschlagen.",
   "account.usage.title": "Nutzung",
   "account.usage.refresh": "Aktualisieren",
@@ -133,9 +133,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "Die Zahl stimmte nicht. Niemand wurde angemeldet.",
   "account.extensionSignIn.snoozedTitle": "Anmeldeanfragen pausiert",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben bis {time} ausgeblendet.",
+    "OpenBiz hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben bis {time} ausgeblendet.",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben ausgeblendet, bis du sie unter Einstellungen > Profil wieder einschaltest.",
+    "OpenBiz hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben ausgeblendet, bis du sie unter Einstellungen > Profil wieder einschaltest.",
   "account.extensionSignIn.expiredTitle": "Anfrage abgelaufen",
   "account.extensionSignIn.expiredBody": "Die Erweiterung wartet nicht mehr. Starte in der Erweiterung neu.",
   "account.extensionSignIn.failed": "Die Anmeldeanfrage konnte nicht beantwortet werden.",

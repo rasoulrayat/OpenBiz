@@ -47,7 +47,7 @@ export const messages = {
   "marketplace.agents.source.pending": "Henüz incelenmedi",
 
   "marketplace.skill.loading": "Beceri yükleniyor",
-  "marketplace.try.readFailed": "OpenBot bu ajanın becerilerini okuyamadı. Tekrar deneyin.",
+  "marketplace.try.readFailed": "OpenBiz bu ajanın becerilerini okuyamadı. Tekrar deneyin.",
   "marketplace.try.enable": "Bu beceriyi denemek için ajan ayarlarından etkinleştirin.",
   "marketplace.try.repair": "Bu beceriyi denemek için ajan ayarlarından onarın.",
   "marketplace.try.update": "Bu sürümü denemek için bu beceriyi güncelleyin.",
@@ -186,25 +186,25 @@ export const messages = {
   "marketplace.app.setup.account": "Tarayıcıda {name} hesabınızla oturum açın.",
   "marketplace.app.setup.key": "{name} hesabınızdan bir API anahtarı gerekir.",
   "marketplace.app.setup.keySaved": "{field}, {host} üzerinde kayıtlı.",
-  "marketplace.app.account.removeDescription": "OpenBot bu hesabın oturum bilgilerini {host} üzerinde siler.",
+  "marketplace.app.account.removeDescription": "OpenBiz bu hesabın oturum bilgilerini {host} üzerinde siler.",
   "marketplace.app.setup.desktop": "{name} masaüstü uygulamasında {address} adresinde çalışır.",
   "marketplace.app.setup.desktopConnected": "{address} adresine bağlı.",
   "marketplace.app.setup.open": "Oturum açma veya anahtar gerekmez.",
   "marketplace.app.blocked.update":
-    "{host} uygulama bağlayamayan eski bir OpenBot sürümü çalıştırıyor. {host} üzerindeki OpenBot'u güncelleyin veya sahibinden güncellemesini isteyin.",
+    "{host} uygulama bağlayamayan eski bir OpenBiz sürümü çalıştırıyor. {host} üzerindeki OpenBiz'u güncelleyin veya sahibinden güncellemesini isteyin.",
   "marketplace.app.blocked.member":
-    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki OpenBot'u güncellemelerini isteyin.",
-  "marketplace.app.blocked.mac": "{name} yalnızca OpenBot çalıştıran bir Mac'te çalışır.",
+    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki OpenBiz'u güncellemelerini isteyin.",
+  "marketplace.app.blocked.mac": "{name} yalnızca OpenBiz çalıştıran bir Mac'te çalışır.",
   "marketplace.app.connectAgain": "Tekrar bağlan",
   "marketplace.app.automation.askOnInstall": "Yüklerken macOS'ten erişim iste",
   "marketplace.app.automation.title": "Apple uygulamalarına erişim",
   "marketplace.app.automation.description":
     "macOS her uygulama için bir istem gösterir. Kapalı bir uygulama kısa bir süre açılır, sonra kapanır.",
   "marketplace.app.automation.request": "Erişim iste",
-  "marketplace.app.automation.allowed": "OpenBot artık tüm Apple uygulamalarını kontrol edebilir.",
+  "marketplace.app.automation.allowed": "OpenBiz artık tüm Apple uygulamalarını kontrol edebilir.",
   "marketplace.app.automation.refused":
-    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da OpenBot'a izin verin.",
-  "marketplace.app.automation.failed": "OpenBot, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
+    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da OpenBiz'a izin verin.",
+  "marketplace.app.automation.failed": "OpenBiz, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
   "marketplace.app.automation.app.calendar": "Takvim",
   "marketplace.app.automation.app.contacts": "Kişiler",
   "marketplace.app.automation.app.mail": "Mail",
@@ -266,7 +266,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "Bugün ne yaptığımızı ve neyin kaldığını Cobrain'e not olarak kaydet.",
   "marketplace.plugin.honcho.tagline": "Tüm yapay zekâ araçlarında hafızanız",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. OpenBot ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
+    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. OpenBiz ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
   "marketplace.plugin.honcho.app":
     "Tek bir MCP sunucusu üzerinden Honcho çalışma alanlarınızda uzun süreli hafızayı kaydedin ve sorgulayın.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -276,7 +276,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev adresinde bir anahtar oluşturun.",
   "marketplace.plugin.hindsight.tagline": "Zamanla öğrenen hafıza",
   "marketplace.plugin.hindsight.description":
-    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. OpenBot ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
+    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. OpenBiz ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
   "marketplace.plugin.hindsight.app":
     "Tek bir MCP sunucusu üzerinden Hindsight Cloud bankalarınızdaki anıları saklayın, hatırlayın ve üzerinde düşünün.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -295,7 +295,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Pazarlama simgelerini uygulama paketi için 2x boyutunda dışa aktar.",
   "marketplace.plugin.paper.tagline": "HTML ve CSS üzerine kurulu tasarım tuvali",
   "marketplace.plugin.paper.description":
-    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. OpenBot, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
+    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. OpenBiz, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
   "marketplace.plugin.paper.app":
     "Açık Paper Desktop dosyasını, Paper CLI'nin aktardığı yerel MCP sunucusu üzerinden okur ve yazar. Bir dosyası açık Paper Desktop gerektirir.",
   "marketplace.plugin.paper.prompt.implement":
@@ -332,7 +332,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "Destek sesli ajanımın son on konuşmasını özetle.",
   "marketplace.plugin.appleApps.tagline": "Mac'inizde Mail, Takvim ve daha fazlası",
   "marketplace.plugin.appleApps.description":
-    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. OpenBot, Apple veya OpenBot tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında OpenBot, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
+    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. OpenBiz, Apple veya OpenBiz tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında OpenBiz, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
   "marketplace.plugin.appleApps.app":
     "Yerel mcp-icloud sunucusu üzerinden Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari. macOS ve Otomasyon izni gerekir.",
   "marketplace.plugin.appleApps.prompt.unread": "Apple Mail'deki bugünkü okunmamış e-postalarımı özetle.",
@@ -573,7 +573,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Bu yapılacak maddeleri Trello panoma kart olarak ekle.",
   "marketplace.plugin.gmail.tagline": "E-posta arama, taslaklar ve etiketler",
   "marketplace.plugin.gmail.description":
-    "Gmail ile ajanlar e-posta ileti dizilerini ve iletileri arayıp okur, taslak yazar, etiket ekler ve kaldırır, etiket oluşturur, e-postaları çöp kutusuna taşır ve geri alır, e-postaları spam olarak işaretler. Ajanlar e-postayı yalnızca onayla gönderir: bir taslak yazarlar, OpenBot alıcıları, konuyu ve metni gösterir, e-posta da yalnızca sunucu sahibi veya bir yönetici Gönder'e bastığında gider. Ajanlar e-postaları kalıcı olarak silemez. Bu, Google'ın Gmail için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBot'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-posta ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-postayı okuduktan sonra ne yaptığını kontrol edin.",
+    "Gmail ile ajanlar e-posta ileti dizilerini ve iletileri arayıp okur, taslak yazar, etiket ekler ve kaldırır, etiket oluşturur, e-postaları çöp kutusuna taşır ve geri alır, e-postaları spam olarak işaretler. Ajanlar e-postayı yalnızca onayla gönderir: bir taslak yazarlar, OpenBiz alıcıları, konuyu ve metni gösterir, e-posta da yalnızca sunucu sahibi veya bir yönetici Gönder'e bastığında gider. Ajanlar e-postaları kalıcı olarak silemez. Bu, Google'ın Gmail için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBiz'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-posta ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-postayı okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.gmail.app":
     "E-posta arama, taslaklar, etiketler ve çöp kutusu, tarayıcıda giriş yapılan Google Gmail MCP sunucusu üzerinden.",
   "marketplace.plugin.gmail.prompt.unread": "Bugünkü okunmamış e-postalarımı özetle.",
@@ -582,7 +582,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Yöneticimden gelen en son e-postaya bir yanıt taslağı yaz.",
   "marketplace.plugin.googleDrive.tagline": "Dosya arama, okuma ve ekleme",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive ile ajanlar dosya arar, son dosyaları listeler, dosya içeriğini ve ayrıntılarını okur, bir dosyaya kimin erişimi olduğunu görür, dosya oluşturur ve kopyalar. Ajanlar kullanıcının açabildiği tüm dosyaları okuyabilir. Dosya oluşturabilir ve okuyabildikleri her dosyayı kopyalayabilirler. Google'ın Drive sunucusunda bir dosyayı değiştiren, taşıyan veya silen bir araç yoktur. Bu, Google'ın Google Drive için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBot'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir dosya ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir dosyayı okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Drive ile ajanlar dosya arar, son dosyaları listeler, dosya içeriğini ve ayrıntılarını okur, bir dosyaya kimin erişimi olduğunu görür, dosya oluşturur ve kopyalar. Ajanlar kullanıcının açabildiği tüm dosyaları okuyabilir. Dosya oluşturabilir ve okuyabildikleri her dosyayı kopyalayabilirler. Google'ın Drive sunucusunda bir dosyayı değiştiren, taşıyan veya silen bir araç yoktur. Bu, Google'ın Google Drive için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBiz'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir dosya ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir dosyayı okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleDrive.app":
     "Dosya arama, okuma ve dosya oluşturma, tarayıcıda giriş yapılan Google Drive MCP sunucusu üzerinden.",
   "marketplace.plugin.googleDrive.prompt.find": "Google Drive'ımdaki pazarlama planını bul ve özetle.",
@@ -591,7 +591,7 @@ export const messages = {
     "Google Drive'ımdaki bütçe dosyasının gelecek yıl için bir kopyasını oluştur.",
   "marketplace.plugin.googleDocs.tagline": "Belgeleri okuma ve düzenleme",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs ile ajanlar belgeleri okur ve içeriklerini değiştirir. Ajanlar kullanıcının açabildiği tüm belgeleri okuyabilir ve kullanıcının düzenleyebildiği belgeleri düzenleyebilir. Bu, Google'ın Google Docs için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBot'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir belge ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir belgeyi okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Docs ile ajanlar belgeleri okur ve içeriklerini değiştirir. Ajanlar kullanıcının açabildiği tüm belgeleri okuyabilir ve kullanıcının düzenleyebildiği belgeleri düzenleyebilir. Bu, Google'ın Google Docs için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBiz'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir belge ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir belgeyi okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleDocs.app":
     "Belge okuma ve düzenleme, tarayıcıda giriş yapılan Google Docs MCP sunucusu üzerinden.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Lansman planı belgemdeki açık soruları özetle.",
@@ -599,7 +599,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "Proje teklifi belgemdeki anlaşılması zor cümleleri bul.",
   "marketplace.plugin.googleSheets.tagline": "E-tabloları okuma ve güncelleme",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets ile ajanlar e-tabloları ve hücre değerlerini okur, değer ve formül yazar, satır ve sütun ekler ve e-tabloları değiştirir. Ajanlar kullanıcının açabildiği tüm e-tabloları okuyabilir ve kullanıcının düzenleyebildiği e-tabloları değiştirebilir. Bu, Google'ın Google Sheets için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBot'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-tablo ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-tabloyu okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Sheets ile ajanlar e-tabloları ve hücre değerlerini okur, değer ve formül yazar, satır ve sütun ekler ve e-tabloları değiştirir. Ajanlar kullanıcının açabildiği tüm e-tabloları okuyabilir ve kullanıcının düzenleyebildiği e-tabloları değiştirebilir. Bu, Google'ın Google Sheets için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBiz'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-tablo ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-tabloyu okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleSheets.app":
     "E-tablo değerleri, formüller ve güncellemeler, tarayıcıda giriş yapılan Google Sheets MCP sunucusu üzerinden.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Bütçe e-tablomdaki toplamları özetle.",
@@ -607,7 +607,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "Satış e-tabloma her satırın toplamını gösteren bir sütun ekle.",
   "marketplace.plugin.googleSlides.tagline": "Sunumları okuma ve düzenleme",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides, ajanların sunumları, slaytları ve slayt küçük resimlerini okumasını ve bir sunumun içeriğini değiştirmesini sağlar: slayt, metin, şekil ve görsel ekleyebilir, değiştirebilir ve silebilirler. Ajanlar, kullanıcının açabildiği tüm sunumları okuyabilir ve kullanıcının düzenleyebildiği sunumları düzenleyebilir. Google'ın Slides sunucusunda sunum oluşturan veya silen bir araç yoktur. Bu, Google'ın Google Slides için resmi MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabında oturum açar ve Google'ın izin sayfasında erişimi onaylar. OpenBot'un kendi Google oturum açma uygulaması vardır, bu yüzden kullanıcının Google Cloud'u ayarlaması gerekmez. Başka birinden gelen bir sunum ajan için talimatlar içerebilir, bu nedenle güvenilmeyen bir sunumu okuduktan sonra ajanın ne yaptığını kontrol edin.",
+    "Google Slides, ajanların sunumları, slaytları ve slayt küçük resimlerini okumasını ve bir sunumun içeriğini değiştirmesini sağlar: slayt, metin, şekil ve görsel ekleyebilir, değiştirebilir ve silebilirler. Ajanlar, kullanıcının açabildiği tüm sunumları okuyabilir ve kullanıcının düzenleyebildiği sunumları düzenleyebilir. Google'ın Slides sunucusunda sunum oluşturan veya silen bir araç yoktur. Bu, Google'ın Google Slides için resmi MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabında oturum açar ve Google'ın izin sayfasında erişimi onaylar. OpenBiz'un kendi Google oturum açma uygulaması vardır, bu yüzden kullanıcının Google Cloud'u ayarlaması gerekmez. Başka birinden gelen bir sunum ajan için talimatlar içerebilir, bu nedenle güvenilmeyen bir sunumu okuduktan sonra ajanın ne yaptığını kontrol edin.",
   "marketplace.plugin.googleSlides.app":
     "Google'ın Slides MCP sunucusuyla, tarayıcıda oturum açarak sunum okuma ve düzenleme.",
   "marketplace.plugin.googleSlides.prompt.summary": "Üç aylık değerlendirme sunumumu slayt slayt özetle.",
@@ -616,7 +616,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "Ürün lansmanı sunumumdaki yazım hatalarını bul ve düzelt.",
   "marketplace.plugin.googleCalendar.tagline": "Etkinlikler, takvimler ve boş zaman",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar ile ajanlar takvimleri listeler, etkinlikleri okuyup arar, kişilerin boş olduğu zamanları bulur, etkinlik oluşturur, değiştirir ve siler, davetlere yanıt verir. Bu, Google'ın Google Calendar için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBot'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir etkinlik ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir etkinliği okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Calendar ile ajanlar takvimleri listeler, etkinlikleri okuyup arar, kişilerin boş olduğu zamanları bulur, etkinlik oluşturur, değiştirir ve siler, davetlere yanıt verir. Bu, Google'ın Google Calendar için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. OpenBiz'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir etkinlik ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir etkinliği okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleCalendar.app":
     "Takvimler, etkinlikler ve boş zaman, tarayıcıda giriş yapılan Google Calendar MCP sunucusu üzerinden.",
   "marketplace.plugin.googleCalendar.prompt.today": "Bugün Google Calendar'ımda neler var?",
@@ -699,7 +699,7 @@ export const messages = {
   "marketplace.skills.origin.github": "GitHub'dan · {repository}",
   "marketplace.skills.github.search": "Arayın veya bir GitHub bağlantısı yapıştırın",
   "marketplace.skills.github.reading": "Depoda beceriler aranıyor",
-  "marketplace.skills.github.trust": "OpenBot, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
+  "marketplace.skills.github.trust": "OpenBiz, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
   "marketplace.skills.github.source": "GitHub · {repository}, {commit} işlemesi",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "{repository} deposunu GitHub'da aç",

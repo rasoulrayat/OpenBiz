@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "إرسال ملاحظات",
   "account.menu.signOut": "تسجيل الخروج",
   "account.menu.signingOut": "جارٍ تسجيل الخروج…",
-  "account.menu.updateFailed": "تعذّر تحديث OpenBot.",
+  "account.menu.updateFailed": "تعذّر تحديث OpenBiz.",
   "account.menu.signOutFailed": "تعذّر تسجيل الخروج.",
   "account.usage.title": "الاستخدام",
   "account.usage.refresh": "تحديث",
@@ -143,9 +143,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "لم يتطابق الرقم، لذلك لم يسجّل أحد الدخول.",
   "account.extensionSignIn.snoozedTitle": "تم تأجيل طلبات تسجيل الدخول",
   "account.extensionSignIn.snoozedBody":
-    "رفض OpenBot هذا الطلب. ستبقى طلبات تسجيل الدخول الجديدة من الإضافة مخفية حتى {time}.",
+    "رفض OpenBiz هذا الطلب. ستبقى طلبات تسجيل الدخول الجديدة من الإضافة مخفية حتى {time}.",
   "account.extensionSignIn.snoozedBodyOff":
-    "رفض OpenBot هذا الطلب. ستبقى طلبات تسجيل الدخول الجديدة من الإضافة مخفية حتى تعيد تفعيلها من الإعدادات > الملف الشخصي.",
+    "رفض OpenBiz هذا الطلب. ستبقى طلبات تسجيل الدخول الجديدة من الإضافة مخفية حتى تعيد تفعيلها من الإعدادات > الملف الشخصي.",
   "account.extensionSignIn.expiredTitle": "انتهت صلاحية الطلب",
   "account.extensionSignIn.expiredBody": "توقفت الإضافة عن الانتظار. ابدأ من جديد في الإضافة.",
   "account.extensionSignIn.failed": "تعذّر الرد على طلب تسجيل الدخول.",

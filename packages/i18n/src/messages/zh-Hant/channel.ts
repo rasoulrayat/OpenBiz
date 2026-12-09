@@ -55,7 +55,7 @@ export const messages = {
   "channel.settings.deleteHistory.button": "刪除",
   "channel.settings.deleteHistory.confirmTitle": "刪除 {name} 的歷史記錄？",
   "channel.settings.deleteHistory.confirmDescription":
-    "此頻道的所有訊息和檔案都會從 OpenBot 中刪除，成員也會忘記它們。此操作無法撤銷。成員、指令、記憶、例行任務和任務不會改變。",
+    "此頻道的所有訊息和檔案都會從 OpenBiz 中刪除，成員也會忘記它們。此操作無法撤銷。成員、指令、記憶、例行任務和任務不會改變。",
   "channel.settings.deleteHistory.confirm": "刪除歷史記錄",
   "channel.settings.deleteHistory.failed": "無法刪除歷史記錄。",
   "channel.settings.routines": "自動化任務",

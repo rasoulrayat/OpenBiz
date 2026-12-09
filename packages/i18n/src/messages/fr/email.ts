@@ -39,7 +39,7 @@ export const messages = {
   "email.scope.removedHint": "Les e-mails restent sur le serveur de messagerie.",
   "email.scope.removeTitle": "Retirer {address} ?",
   "email.scope.removeBody":
-    "OpenBot cesse de lire cette boîte mail. Les agents et les membres de ce serveur n’y ont plus accès. Les e-mails restent sur le serveur de messagerie.",
+    "OpenBiz cesse de lire cette boîte mail. Les agents et les membres de ce serveur n’y ont plus accès. Les e-mails restent sur le serveur de messagerie.",
   "email.scope.removeConfirm": "Retirer la boîte mail",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias de {address}",
@@ -171,7 +171,7 @@ export const messages = {
   "email.toast.syncTitle": "Chargement des e-mails de {address}",
   "email.toast.syncProgress": "{loaded} sur {total}",
   "email.toast.limitedTitle": "Le serveur de messagerie limite {address}",
-  "email.toast.limitedRetry": "OpenBot réessaie à {time}",
+  "email.toast.limitedRetry": "OpenBiz réessaie à {time}",
 
   "email.compose.new": "Nouvel e-mail",
   "email.compose.from": "De",
@@ -290,7 +290,7 @@ export const messages = {
   "email.connect.appPassword": "Mot de passe d’application",
   "email.connect.found": "Réglages de {provider} trouvés.",
   "email.connect.foundServer": "Réglages du serveur trouvés.",
-  "email.connect.notFound": "OpenBot n’a pas trouvé les réglages du serveur. Saisissez-les ci-dessous.",
+  "email.connect.notFound": "OpenBiz n’a pas trouvé les réglages du serveur. Saisissez-les ci-dessous.",
   "email.connect.appPasswordNeeded": "Ce compte exige un mot de passe d’application.",
   "email.connect.appPasswordLink": "Créer un mot de passe d’application",
   "email.connect.servers": "Réglages du serveur",

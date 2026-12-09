@@ -6,7 +6,7 @@ export const messages = {
   "account.menu.sendFeedback": "フィードバックを送信",
   "account.menu.signOut": "サインアウト",
   "account.menu.signingOut": "サインアウト中…",
-  "account.menu.updateFailed": "OpenBot をアップデートできませんでした。",
+  "account.menu.updateFailed": "OpenBiz をアップデートできませんでした。",
   "account.menu.signOutFailed": "サインアウトできませんでした。",
   "account.usage.title": "使用量",
   "account.usage.refresh": "更新",
@@ -130,9 +130,9 @@ export const messages = {
   "account.extensionSignIn.blockedBody": "番号が一致しなかったため、サインインは行われませんでした。",
   "account.extensionSignIn.snoozedTitle": "サインインリクエストをスヌーズしました",
   "account.extensionSignIn.snoozedBody":
-    "OpenBot はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは {time} まで表示されません。",
+    "OpenBiz はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは {time} まで表示されません。",
   "account.extensionSignIn.snoozedBodyOff":
-    "OpenBot はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは、設定 > プロフィール で再びオンにするまで表示されません。",
+    "OpenBiz はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは、設定 > プロフィール で再びオンにするまで表示されません。",
   "account.extensionSignIn.expiredTitle": "リクエストの期限が切れました",
   "account.extensionSignIn.expiredBody": "拡張機能は待機を終了しました。拡張機能でもう一度始めてください。",
   "account.extensionSignIn.failed": "サインインリクエストに応答できませんでした。",

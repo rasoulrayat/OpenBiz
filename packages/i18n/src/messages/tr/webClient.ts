@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/webClient";
 
 export const messages = {
-  "webClient.loading": "OpenBot yükleniyor…",
+  "webClient.loading": "OpenBiz yükleniyor…",
   "webClient.loadingLine.wake": "Ajanlar uyandırılıyor…",
   "webClient.loadingLine.coffee": "Ajanlara kahve dolduruluyor…",
   "webClient.loadingLine.tokens": "Token'lar parmakla sayılıyor…",
   "webClient.loadingLine.prompts": "İstemler çözülüyor…",
   "webClient.loadingLine.sleepy": "Uykulu ajana nazikçe soruluyor…",
   "webClient.loadingLine.almost": "Neredeyse bitti. Muhtemelen.",
-  "webClient.slowLoad.title": "OpenBot her zamankinden uzun sürüyor",
+  "webClient.slowLoad.title": "OpenBiz her zamankinden uzun sürüyor",
   "webClient.slowLoad.body": "İnternet bağlantınızı kontrol edin, ardından sayfayı yeniden yükleyin.",
   "webClient.slowLoad.reload": "Yeniden yükle",
   "webClient.login.failed": "Oturum açılamadı.",
@@ -31,19 +31,19 @@ export const messages = {
   "webClient.notice.hostsFailed": "Sunucularınız yüklenemedi",
   "webClient.notice.connectComputer": "Bir sunucu bağlayın",
   "webClient.connect.description":
-    "Bu tarayıcıdan ajanlarınızla sohbet etmek için bilgisayarınızda OpenBot'u çalıştırın. Ayrıca bir davetle bir sunucuya da katılabilirsiniz.",
+    "Bu tarayıcıdan ajanlarınızla sohbet etmek için bilgisayarınızda OpenBiz'u çalıştırın. Ayrıca bir davetle bir sunucuya da katılabilirsiniz.",
   "webClient.connect.descriptionHosted":
-    "Bu tarayıcıdan ajanlarınızla sohbet etmek için barındırılan bir sunucu oluşturun. OpenBot'u bilgisayarınızda da çalıştırabilir veya bir davetle bir sunucuya katılabilirsiniz.",
-  "webClient.connect.stepInstall": "Bilgisayarınıza OpenBot'u yükleyin ve açın.",
+    "Bu tarayıcıdan ajanlarınızla sohbet etmek için barındırılan bir sunucu oluşturun. OpenBiz'u bilgisayarınızda da çalıştırabilir veya bir davetle bir sunucuya katılabilirsiniz.",
+  "webClient.connect.stepInstall": "Bilgisayarınıza OpenBiz'u yükleyin ve açın.",
   "webClient.connect.stepSignIn": "E-posta adresinizle oturum açın.",
   "webClient.connect.stepRemote":
-    "OpenBot'ta Sunucu ayarları > Üyeler bölümünü açın ve Bu sunucuyu yayımla seçeneğini etkinleştirin.",
-  "webClient.notice.download": "OpenBot'u indir",
+    "OpenBiz'ta Sunucu ayarları > Üyeler bölümünü açın ve Bu sunucuyu yayımla seçeneğini etkinleştirin.",
+  "webClient.notice.download": "OpenBiz'u indir",
   "webClient.notice.createServer": "Barındırılan sunucu oluştur",
   "webClient.notice.join": "Davet ile katıl",
   "webClient.notice.refreshHosts": "Sunucuları yenile",
   "webClient.otherTab.title": "{name} başka bir sekmede açık",
-  "webClient.otherTab.description": "OpenBot bir sunucuyu aynı anda yalnızca bir sekmede kullanabilir.",
+  "webClient.otherTab.description": "OpenBiz bir sunucuyu aynı anda yalnızca bir sekmede kullanabilir.",
   "webClient.otherTab.useHere": "Burada kullan",
   "webClient.agent.modelsFailed": "Sunucu modelleri yüklenemedi.",
   "webClient.agent.refreshFailed":
@@ -54,7 +54,7 @@ export const messages = {
   "webClient.voice.notSetUp":
     "Bu sunucuda konuşma tanıma ayarlanmamış. Sahibi veya bir yönetici, Sunucu ayarları → Ajanlar → Konuşma tanıma bölümünden bir model seçebilir.",
   "webClient.settings.preferences.title": "Tercihler",
-  "webClient.settings.preferences.description": "Bu tarayıcıda OpenBot'un dilini ve seslerini seçin.",
+  "webClient.settings.preferences.description": "Bu tarayıcıda OpenBiz'un dilini ve seslerini seçin.",
   "webClient.error.checkConversation": "Tekrar göndermeden önce konuşmayı kontrol edin.",
   "webClient.error.hostReported": "Sunucu bir hata bildirdi. Konuşmayı ve sunucu durumunu kontrol edin.",
   "webClient.error.requestFailed": "İstek başarısız oldu.",
@@ -82,14 +82,14 @@ export const messages = {
   "webClient.error.identityChanged": "Sunucu kimliği değişti. Bağlantı reddedildi.",
   "webClient.error.connectionUnavailable": "Sunucu bağlantısı kullanılamıyor.",
   "webClient.error.incompatible":
-    "Bu sunucu OpenBot web ile uyumlu değil. Sunucuyu güncelleyin ve bu sayfayı yeniden yükleyin.",
+    "Bu sunucu OpenBiz web ile uyumlu değil. Sunucuyu güncelleyin ve bu sayfayı yeniden yükleyin.",
   "webClient.error.sendUnconfirmed": "Mesaj teslimatı doğrulanmadı. Tekrar göndermeden önce sayfayı yenileyin.",
   "webClient.error.fileType": "Bu dosya türünü eklemek için sunucuyu güncelleyin.",
   "webClient.error.uploadCancelled": "Ek yüklemesi iptal edildi.",
   "webClient.error.duplication": "Bu sunucu ajan çoğaltmayı desteklemiyor.",
   "webClient.error.connectServerFirst": "Önce bu sunucuya bağlanın.",
   "webClient.error.agentInstallNotAllowed":
-    "Buraya yalnızca bir sahip veya yönetici bir ajan ekleyebilir ve sunucu güncel bir OpenBot çalıştırmalıdır.",
+    "Buraya yalnızca bir sahip veya yönetici bir ajan ekleyebilir ve sunucu güncel bir OpenBiz çalıştırmalıdır.",
   "webClient.error.linkDesktopOnly": "Bu bağlantı yalnızca masaüstü uygulamasında açılır.",
   "webClient.error.saveEndpointOffline": "Bir uç noktayı kaydetmek için sunucunuza bağlanın.",
   "webClient.error.removeEndpointOffline": "Bir uç noktayı kaldırmak için sunucunuza bağlanın.",

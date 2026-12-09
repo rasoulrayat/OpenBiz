@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 escolher · Espaço marcar · Enter enviar · Esc voltar",
   "prompt.inbox.count": { one: "{count} pedido", other: "{count} pedidos" },
   "prompt.approval.cut":
-    "Este cartão mostra só o início da solicitação, então oferece apenas Negar. Se Permitir não aparecer logo, atualize o OpenBot no servidor.",
+    "Este cartão mostra só o início da solicitação, então oferece apenas Negar. Se Permitir não aparecer logo, atualize o OpenBiz no servidor.",
   "prompt.approval.report.bugHeadline": "Encontrou um erro? Vamos corrigi-lo.",
   "prompt.approval.report.ideaHeadline": "Tem uma ideia? Vamos torná-la real.",
   "prompt.approval.report.dontSend": "Agora não",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "Conclua a etapa ({host})",
   "prompt.browser.cancelled": "Cancelado",
   "prompt.browser.reload":
-    "O OpenBot não conseguiu terminar de inserir a senha ou o código. Os campos podem estar vazios de novo. Insira todos os valores outra vez e conclua qualquer verificação da página. Conclua o login e recarregue a página do navegador antes de escolher “Terminei”. A inspeção da página continua bloqueada até que a página seja recarregada.",
+    "O OpenBiz não conseguiu terminar de inserir a senha ou o código. Os campos podem estar vazios de novo. Insira todos os valores outra vez e conclua qualquer verificação da página. Conclua o login e recarregue a página do navegador antes de escolher “Terminei”. A inspeção da página continua bloqueada até que a página seja recarregada.",
   "prompt.browser.continuing": "{name} está continuando.",
   "prompt.browser.cancelledBody": "A etapa no navegador foi cancelada.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} bloqueou o login a partir de {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Login em {host} cancelado",
   "prompt.browser.signInBlocked.body":
-    "Entre neste computador. O OpenBot envia apenas o login de {host} para {server}, e {name} continua.",
+    "Entre neste computador. O OpenBiz envia apenas o login de {host} para {server}, e {name} continua.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} não aceita um login a partir do servidor. Abra este chat no app OpenBot para computador e entre por lá. Depois, {name} continua.",
+    "{host} não aceita um login a partir do servidor. Abra este chat no app OpenBiz para computador e entre por lá. Depois, {name} continua.",
   "prompt.browser.signInBlocked.cancelledBody": "O login foi cancelado.",
   "prompt.browser.signInBlocked.waiting": "Aguardando o login",
   "prompt.browser.signInBlocked.waitingButton": "Aguardando o login…",

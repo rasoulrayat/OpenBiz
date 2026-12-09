@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 בחירה · רווח סימון · Enter שליחה · Esc חזרה",
   "prompt.inbox.count": { one: "בקשה אחת", other: "{count} בקשות" },
   "prompt.approval.cut":
-    "הכרטיס מציג רק את תחילת הבקשה, ולכן אפשר רק לדחות. אם כפתור האישור לא יופיע בקרוב, יש לעדכן את OpenBot בשרת.",
+    "הכרטיס מציג רק את תחילת הבקשה, ולכן אפשר רק לדחות. אם כפתור האישור לא יופיע בקרוב, יש לעדכן את OpenBiz בשרת.",
   "prompt.approval.report.bugHeadline": "מצאת באג? בוא נתקן אותו.",
   "prompt.approval.report.ideaHeadline": "יש לך רעיון? בוא נגשים אותו.",
   "prompt.approval.report.dontSend": "לא עכשיו",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "יש להשלים את השלב ב-{host}",
   "prompt.browser.cancelled": "בוטל",
   "prompt.browser.reload":
-    "OpenBot לא הצליח להשלים את הזנת הסיסמה או הקוד. ייתכן שהשדות ריקים שוב. יש להזין שוב את כל הערכים ולהשלים כל בדיקה שהדף מבקש. יש להשלים את ההתחברות ואז לטעון מחדש את דף הדפדפן לפני שבוחרים ב-״סיימתי״. בדיקת הדף נשארת חסומה עד שהדף נטען מחדש.",
+    "OpenBiz לא הצליח להשלים את הזנת הסיסמה או הקוד. ייתכן שהשדות ריקים שוב. יש להזין שוב את כל הערכים ולהשלים כל בדיקה שהדף מבקש. יש להשלים את ההתחברות ואז לטעון מחדש את דף הדפדפן לפני שבוחרים ב-״סיימתי״. בדיקת הדף נשארת חסומה עד שהדף נטען מחדש.",
   "prompt.browser.continuing": "{name} ממשיך.",
   "prompt.browser.cancelledBody": "שלב הדפדפן בוטל.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} חסם את ההתחברות מ-{server}",
   "prompt.browser.signInBlocked.cancelledTitle": "ההתחברות אל {host} בוטלה",
   "prompt.browser.signInBlocked.body":
-    "יש להתחבר במחשב הזה. OpenBot שולח אל {server} רק את ההתחברות אל {host}, ו-{name} ממשיך.",
+    "יש להתחבר במחשב הזה. OpenBiz שולח אל {server} רק את ההתחברות אל {host}, ו-{name} ממשיך.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} לא מקבל התחברות מהשרת. יש לפתוח את הצ׳אט הזה באפליקציית OpenBot למחשב, ולהתחבר שם. לאחר מכן {name} ממשיך.",
+    "{host} לא מקבל התחברות מהשרת. יש לפתוח את הצ׳אט הזה באפליקציית OpenBiz למחשב, ולהתחבר שם. לאחר מכן {name} ממשיך.",
   "prompt.browser.signInBlocked.cancelledBody": "ההתחברות בוטלה.",
   "prompt.browser.signInBlocked.waiting": "ממתין להתחברות",
   "prompt.browser.signInBlocked.waitingButton": "ממתין להתחברות…",

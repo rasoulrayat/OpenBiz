@@ -1,3 +1,31 @@
+# OpenBiz: a test fork of OpenBot
+
+> [!IMPORTANT]
+> OpenBiz is a test fork of [OpenBot](https://github.com/nightly-labs/openbot) at tag `v0.87.0`. A small sales team uses it for a technical self-hosting test. It is not an original product. It is not affiliated with or endorsed by the OpenBot team. The only permission to use the code is the licence below.
+
+**Licence**
+
+- OpenBiz uses the same licence as OpenBot: [PolyForm Noncommercial 1.0.0](LICENSE).
+- The `LICENSE` file and its `Required Notice:` lines are not changed.
+- The copyright stays with the original authors.
+- This fork is public because that is a condition of the test.
+- Before real use, each team member must get their own licence from the OpenBot team.
+- OpenBiz is not relicensed, in full or in part.
+
+**What is different in OpenBiz**
+
+- The desktop app shows the name OpenBiz and keeps its data apart from OpenBot (`~/OpenBiz`, its own app ID and profile).
+- The desktop app does not register `openbot://` links and does not download OpenBot updates.
+- `scripts/openbiz-rebrand.ts` applies the name change again after an update from OpenBot (`bun scripts/openbiz-rebrand.ts`, or `--check` to only check).
+- The test rules are in [`OPENBIZ_RULES.md`](OPENBIZ_RULES.md).
+- The test code is in [`src/backend/openbiz/`](src/backend/openbiz/).
+
+**Test only.** This test uses only made-up users and made-up data. It has no real customers and no real customer data.
+
+The original OpenBot README follows without changes.
+
+---
+
 # OpenBot
 
 [![CI](https://github.com/nightly-labs/openbot/actions/workflows/ci.yml/badge.svg)](https://github.com/nightly-labs/openbot/actions/workflows/ci.yml)

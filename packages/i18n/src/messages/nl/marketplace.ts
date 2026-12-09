@@ -43,7 +43,7 @@ export const messages = {
     "Gedeeld door de maker voordat OpenBot hem beoordeelde. Na het toevoegen kan hij namens jou handelen.",
   "marketplace.agents.source.pending": "Nog niet beoordeeld",
   "marketplace.skill.loading": "Vaardigheid laden",
-  "marketplace.try.readFailed": "OpenBot kan de vaardigheden van deze agent niet lezen. Probeer het opnieuw.",
+  "marketplace.try.readFailed": "OpenBiz kan de vaardigheden van deze agent niet lezen. Probeer het opnieuw.",
   "marketplace.try.enable": "Schakel deze vaardigheid in bij de agentinstellingen om haar te proberen.",
   "marketplace.try.repair": "Herstel deze vaardigheid bij de agentinstellingen om haar te proberen.",
   "marketplace.try.update": "Werk deze vaardigheid bij om deze versie te proberen.",
@@ -170,25 +170,25 @@ export const messages = {
   "marketplace.app.setup.account": "Log via de browser in met je {name}-account.",
   "marketplace.app.setup.key": "Vereist een API-sleutel van je {name}-account.",
   "marketplace.app.setup.keySaved": "{field} opgeslagen op {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot verwijdert de inloggegevens van dit account op {host}.",
+  "marketplace.app.account.removeDescription": "OpenBiz verwijdert de inloggegevens van dit account op {host}.",
   "marketplace.app.setup.desktop": "Draait in de desktop-app van {name} op {address}.",
   "marketplace.app.setup.desktopConnected": "Verbonden met {address}.",
   "marketplace.app.setup.open": "Geen login of sleutel nodig.",
   "marketplace.app.blocked.update":
-    "{host} draait een oudere OpenBot-versie die geen apps kan koppelen. Werk OpenBot op {host} bij, of vraag de eigenaar dat te doen.",
+    "{host} draait een oudere OpenBiz-versie die geen apps kan koppelen. Werk OpenBiz op {host} bij, of vraag de eigenaar dat te doen.",
   "marketplace.app.blocked.member":
-    "Alleen een eigenaar of beheerder van {host} kan daar apps koppelen. Vraag een van hen om {name} te koppelen, of om OpenBot op {host} bij te werken zodat leden apps kunnen koppelen.",
-  "marketplace.app.blocked.mac": "{name} werkt alleen op een Mac waarop OpenBot draait.",
+    "Alleen een eigenaar of beheerder van {host} kan daar apps koppelen. Vraag een van hen om {name} te koppelen, of om OpenBiz op {host} bij te werken zodat leden apps kunnen koppelen.",
+  "marketplace.app.blocked.mac": "{name} werkt alleen op een Mac waarop OpenBiz draait.",
   "marketplace.app.connectAgain": "Opnieuw koppelen",
   "marketplace.app.automation.askOnInstall": "Bij installatie macOS om toegang vragen",
   "marketplace.app.automation.title": "Toegang tot Apple-apps",
   "marketplace.app.automation.description":
     "macOS toont voor elke app één vraag. Een gesloten app opent even en stopt daarna.",
   "marketplace.app.automation.request": "Toegang vragen",
-  "marketplace.app.automation.allowed": "OpenBot kan nu alle Apple-apps besturen.",
+  "marketplace.app.automation.allowed": "OpenBiz kan nu alle Apple-apps besturen.",
   "marketplace.app.automation.refused":
-    "macOS heeft geen toegang gegeven tot {apps}. Sta OpenBot toe in Systeeminstellingen › Privacy en beveiliging › Automatisering.",
-  "marketplace.app.automation.failed": "OpenBot kon macOS niet vragen naar {apps}. Probeer het opnieuw.",
+    "macOS heeft geen toegang gegeven tot {apps}. Sta OpenBiz toe in Systeeminstellingen › Privacy en beveiliging › Automatisering.",
+  "marketplace.app.automation.failed": "OpenBiz kon macOS niet vragen naar {apps}. Probeer het opnieuw.",
   "marketplace.app.automation.app.calendar": "Agenda",
   "marketplace.app.automation.app.contacts": "Contacten",
   "marketplace.app.automation.app.mail": "Mail",
@@ -247,7 +247,7 @@ export const messages = {
     "Sla een notitie op in Cobrain met wat we vandaag hebben gedaan en wat er nog moet.",
   "marketplace.plugin.honcho.tagline": "Je geheugen in al je AI-tools",
   "marketplace.plugin.honcho.description":
-    "Honcho van Plastic Labs geeft agents een langetermijngeheugen over jou dat andere gekoppelde AI-tools kunnen delen. Agents slaan op wat ze leren, en Honcho redeneert erover om een model te maken van je voorkeuren, doelen en manier van werken. Agents stellen het vragen voordat ze beginnen. OpenBot-agents hebben ook hun eigen geheugen; Honcho is het geheugen dat je naar andere tools volgt. Berichten die agents opslaan, gaan naar je Honcho-account.",
+    "Honcho van Plastic Labs geeft agents een langetermijngeheugen over jou dat andere gekoppelde AI-tools kunnen delen. Agents slaan op wat ze leren, en Honcho redeneert erover om een model te maken van je voorkeuren, doelen en manier van werken. Agents stellen het vragen voordat ze beginnen. OpenBiz-agents hebben ook hun eigen geheugen; Honcho is het geheugen dat je naar andere tools volgt. Berichten die agents opslaan, gaan naar je Honcho-account.",
   "marketplace.plugin.honcho.app":
     "Langetermijngeheugen in je Honcho-werkruimten opslaan en bevragen via één MCP-server.",
   "marketplace.plugin.honcho.prompt.recall": "Vraag Honcho voordat we beginnen wat het weet over hoe ik graag werk.",
@@ -257,7 +257,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Maak een sleutel op app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Geheugen dat leert met de tijd",
   "marketplace.plugin.hindsight.description":
-    "Hindsight van Vectorize geeft agents een langetermijngeheugen in Hindsight Cloud. Agents onthouden feiten en gebeurtenissen, halen ze op naar betekenis, tijd en entiteit, en denken erover na om mentale modellen te vormen. Herinneringen staan in banken, en agents kunnen een bank maken voor elk project of elke persoon. OpenBot-agents hebben ook hun eigen geheugen; Hindsight is het geheugen dat andere gekoppelde AI-tools kunnen delen. Wat agents onthouden, gaat naar je Hindsight Cloud-account.",
+    "Hindsight van Vectorize geeft agents een langetermijngeheugen in Hindsight Cloud. Agents onthouden feiten en gebeurtenissen, halen ze op naar betekenis, tijd en entiteit, en denken erover na om mentale modellen te vormen. Herinneringen staan in banken, en agents kunnen een bank maken voor elk project of elke persoon. OpenBiz-agents hebben ook hun eigen geheugen; Hindsight is het geheugen dat andere gekoppelde AI-tools kunnen delen. Wat agents onthouden, gaat naar je Hindsight Cloud-account.",
   "marketplace.plugin.hindsight.app":
     "Herinneringen in je Hindsight Cloud-banken onthouden, ophalen en overdenken via één MCP-server.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -276,7 +276,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Exporteer de marketingiconen op 2x voor de app-bundel.",
   "marketplace.plugin.paper.tagline": "Ontwerpcanvas op basis van HTML en CSS",
   "marketplace.plugin.paper.description":
-    "Met Paper kunnen agents het ontwerpbestand lezen en schrijven dat open is in Paper Desktop: artboards, selecties, berekende stijlen, JSX en tokens inspecteren, en frames, tekst en stijlen maken of wijzigen. Installeer Paper Desktop, open het één keer en open een bestand voordat je begint. OpenBot start de Paper CLI die Paper Desktop installeert. Paper heeft geen sleutel nodig. Schrijftools wijzigen het open bestand, dus controleer elke wijziging voordat je die goedkeurt.",
+    "Met Paper kunnen agents het ontwerpbestand lezen en schrijven dat open is in Paper Desktop: artboards, selecties, berekende stijlen, JSX en tokens inspecteren, en frames, tekst en stijlen maken of wijzigen. Installeer Paper Desktop, open het één keer en open een bestand voordat je begint. OpenBiz start de Paper CLI die Paper Desktop installeert. Paper heeft geen sleutel nodig. Schrijftools wijzigen het open bestand, dus controleer elke wijziging voordat je die goedkeurt.",
   "marketplace.plugin.paper.app":
     "Leest en schrijft het open Paper Desktop-bestand, via de lokale MCP-server die de Paper CLI doorgeeft. Vereist Paper Desktop met een open bestand.",
   "marketplace.plugin.paper.prompt.implement":
@@ -317,7 +317,7 @@ export const messages = {
     "Vat de laatste tien gesprekken van mijn spraakagent voor support samen.",
   "marketplace.plugin.appleApps.tagline": "Mail, Agenda en meer op je Mac",
   "marketplace.plugin.appleApps.description":
-    "Met Apple-apps kunnen agents Mail, Agenda, Contacten, Herinneringen, Notities, Berichten en Safari op deze Mac gebruiken. Het werkt alleen op macOS. OpenBot start mcp-icloud, een communityserver die niet van Apple of OpenBot is. De server bestuurt de apps via AppleScript op deze computer en heeft geen account en geen sleutel nodig. Bij de installatie kan OpenBot macOS in één keer om toegang tot al deze apps vragen, met één vraag per app. Anders vraagt macOS het de eerste keer dat een agent een app gebruikt. Om dit later te wijzigen, open je Systeeminstellingen › Privacy en beveiliging › Automatisering. Agents kunnen e-mail en iMessages versturen en afspraken, contacten en herinneringen wijzigen of verwijderen, dus controleer elke wijziging voordat je die goedkeurt. Wat de tools lezen, zoals de tekst van e-mails, gaat naar de modelaanbieder van de agent.",
+    "Met Apple-apps kunnen agents Mail, Agenda, Contacten, Herinneringen, Notities, Berichten en Safari op deze Mac gebruiken. Het werkt alleen op macOS. OpenBiz start mcp-icloud, een communityserver die niet van Apple of OpenBiz is. De server bestuurt de apps via AppleScript op deze computer en heeft geen account en geen sleutel nodig. Bij de installatie kan OpenBiz macOS in één keer om toegang tot al deze apps vragen, met één vraag per app. Anders vraagt macOS het de eerste keer dat een agent een app gebruikt. Om dit later te wijzigen, open je Systeeminstellingen › Privacy en beveiliging › Automatisering. Agents kunnen e-mail en iMessages versturen en afspraken, contacten en herinneringen wijzigen of verwijderen, dus controleer elke wijziging voordat je die goedkeurt. Wat de tools lezen, zoals de tekst van e-mails, gaat naar de modelaanbieder van de agent.",
   "marketplace.plugin.appleApps.app":
     "Mail, Agenda, Contacten, Herinneringen, Notities, Berichten en Safari, via de lokale mcp-icloud-server. Vereist macOS en toegang tot Automatisering.",
   "marketplace.plugin.appleApps.prompt.unread": "Vat mijn ongelezen e-mail van vandaag in Apple Mail samen.",
@@ -565,7 +565,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Zet deze actiepunten als kaarten op mijn Trello-bord.",
   "marketplace.plugin.gmail.tagline": "E-mail zoeken, concepten en labels",
   "marketplace.plugin.gmail.description":
-    "Met Gmail kunnen agents e-mailgesprekken en berichten zoeken en lezen, concepten schrijven, labels toevoegen en verwijderen, labels maken, e-mail naar de prullenbak verplaatsen en terugzetten, en e-mail als spam markeren. Agents versturen e-mail alleen met toestemming: ze schrijven een concept, OpenBot toont de ontvangers, het onderwerp en de tekst, en de e-mail gaat pas weg als de servereigenaar of een beheerder op Versturen drukt. Agents kunnen e-mail niet definitief verwijderen. Dit is de officiële MCP-server van Google voor Gmail, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBot heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een e-mail van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij onbetrouwbare e-mail heeft gelezen.",
+    "Met Gmail kunnen agents e-mailgesprekken en berichten zoeken en lezen, concepten schrijven, labels toevoegen en verwijderen, labels maken, e-mail naar de prullenbak verplaatsen en terugzetten, en e-mail als spam markeren. Agents versturen e-mail alleen met toestemming: ze schrijven een concept, OpenBiz toont de ontvangers, het onderwerp en de tekst, en de e-mail gaat pas weg als de servereigenaar of een beheerder op Versturen drukt. Agents kunnen e-mail niet definitief verwijderen. Dit is de officiële MCP-server van Google voor Gmail, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBiz heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een e-mail van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij onbetrouwbare e-mail heeft gelezen.",
   "marketplace.plugin.gmail.app":
     "E-mail zoeken, concepten, labels en prullenbak, via de Gmail-MCP-server van Google met inloggen in de browser.",
   "marketplace.plugin.gmail.prompt.unread": "Vat mijn ongelezen e-mail van vandaag samen.",
@@ -574,7 +574,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Schrijf een concept-antwoord op de nieuwste e-mail van mijn manager.",
   "marketplace.plugin.googleDrive.tagline": "Bestanden zoeken, lezen en toevoegen",
   "marketplace.plugin.googleDrive.description":
-    "Met Google Drive kunnen agents bestanden zoeken, recente bestanden tonen, de inhoud en details van bestanden lezen, zien wie toegang tot een bestand heeft, en bestanden maken en kopiëren. Agents kunnen alle bestanden lezen die de gebruiker kan openen. Ze kunnen bestanden maken en elk bestand kopiëren dat ze kunnen lezen. De Drive-server van Google heeft geen tool die een bestand wijzigt, verplaatst of verwijdert. Dit is de officiële MCP-server van Google voor Google Drive, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBot heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een bestand van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbaar bestand heeft gelezen.",
+    "Met Google Drive kunnen agents bestanden zoeken, recente bestanden tonen, de inhoud en details van bestanden lezen, zien wie toegang tot een bestand heeft, en bestanden maken en kopiëren. Agents kunnen alle bestanden lezen die de gebruiker kan openen. Ze kunnen bestanden maken en elk bestand kopiëren dat ze kunnen lezen. De Drive-server van Google heeft geen tool die een bestand wijzigt, verplaatst of verwijdert. Dit is de officiële MCP-server van Google voor Google Drive, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBiz heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een bestand van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbaar bestand heeft gelezen.",
   "marketplace.plugin.googleDrive.app":
     "Bestanden zoeken, lezen en maken, via de Drive-MCP-server van Google met inloggen in de browser.",
   "marketplace.plugin.googleDrive.prompt.find": "Zoek het marketingplan in mijn Google Drive en vat het samen.",
@@ -583,7 +583,7 @@ export const messages = {
     "Maak een kopie van het budgetbestand in mijn Google Drive voor volgend jaar.",
   "marketplace.plugin.googleDocs.tagline": "Documenten lezen en bewerken",
   "marketplace.plugin.googleDocs.description":
-    "Met Google Docs kunnen agents documenten lezen en de inhoud wijzigen. Agents kunnen alle documenten lezen die de gebruiker kan openen, en de documenten bewerken die de gebruiker kan bewerken. Dit is de officiële MCP-server van Google voor Google Docs, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBot heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een document van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbaar document heeft gelezen.",
+    "Met Google Docs kunnen agents documenten lezen en de inhoud wijzigen. Agents kunnen alle documenten lezen die de gebruiker kan openen, en de documenten bewerken die de gebruiker kan bewerken. Dit is de officiële MCP-server van Google voor Google Docs, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBiz heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een document van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbaar document heeft gelezen.",
   "marketplace.plugin.googleDocs.app":
     "Documenten lezen en bewerken, via de Docs-MCP-server van Google met inloggen in de browser.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Vat de open vragen in mijn document met het lanceringsplan samen.",
@@ -592,7 +592,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "Zoek onduidelijke zinnen in mijn document met het projectvoorstel.",
   "marketplace.plugin.googleSheets.tagline": "Spreadsheets lezen en bijwerken",
   "marketplace.plugin.googleSheets.description":
-    "Met Google Sheets kunnen agents spreadsheets en celwaarden lezen, waarden en formules schrijven, rijen en kolommen toevoegen, en spreadsheets wijzigen. Agents kunnen alle spreadsheets lezen die de gebruiker kan openen, en de spreadsheets wijzigen die de gebruiker kan bewerken. Dit is de officiële MCP-server van Google voor Google Sheets, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBot heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een spreadsheet van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbare spreadsheet heeft gelezen.",
+    "Met Google Sheets kunnen agents spreadsheets en celwaarden lezen, waarden en formules schrijven, rijen en kolommen toevoegen, en spreadsheets wijzigen. Agents kunnen alle spreadsheets lezen die de gebruiker kan openen, en de spreadsheets wijzigen die de gebruiker kan bewerken. Dit is de officiële MCP-server van Google voor Google Sheets, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBiz heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een spreadsheet van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbare spreadsheet heeft gelezen.",
   "marketplace.plugin.googleSheets.app":
     "Spreadsheetwaarden, formules en wijzigingen, via de Sheets-MCP-server van Google met inloggen in de browser.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Vat de totalen in mijn budgetspreadsheet samen.",
@@ -602,7 +602,7 @@ export const messages = {
     "Voeg aan mijn verkoopspreadsheet een kolom toe met het totaal van elke rij.",
   "marketplace.plugin.googleSlides.tagline": "Presentaties lezen en bewerken",
   "marketplace.plugin.googleSlides.description":
-    "Met Google Slides lezen agents presentaties, dia's en miniaturen van dia's, en wijzigen ze de inhoud van een presentatie: dia's, tekst, vormen en afbeeldingen toevoegen, wijzigen en verwijderen. Agents kunnen alle presentaties lezen die de gebruiker kan openen, en de presentaties bewerken die de gebruiker kan bewerken. De Slides-server van Google heeft geen tool die een presentatie maakt of verwijdert. Dit is de officiële MCP-server van Google voor Google Slides, die in Developer Preview is. Elke gebruiker meldt zich in de browser aan bij een eigen Google-account en keurt de toegang goed op de toestemmingspagina van Google. OpenBot heeft een eigen Google-aanmeldapp, dus de gebruiker hoeft niets in te stellen in Google Cloud. Een presentatie van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat die een niet-vertrouwde presentatie heeft gelezen.",
+    "Met Google Slides lezen agents presentaties, dia's en miniaturen van dia's, en wijzigen ze de inhoud van een presentatie: dia's, tekst, vormen en afbeeldingen toevoegen, wijzigen en verwijderen. Agents kunnen alle presentaties lezen die de gebruiker kan openen, en de presentaties bewerken die de gebruiker kan bewerken. De Slides-server van Google heeft geen tool die een presentatie maakt of verwijdert. Dit is de officiële MCP-server van Google voor Google Slides, die in Developer Preview is. Elke gebruiker meldt zich in de browser aan bij een eigen Google-account en keurt de toegang goed op de toestemmingspagina van Google. OpenBiz heeft een eigen Google-aanmeldapp, dus de gebruiker hoeft niets in te stellen in Google Cloud. Een presentatie van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat die een niet-vertrouwde presentatie heeft gelezen.",
   "marketplace.plugin.googleSlides.app":
     "Presentaties lezen en bewerken via de Slides-MCP-server van Google met aanmelding in de browser.",
   "marketplace.plugin.googleSlides.prompt.summary": "Vat mijn presentatie van de kwartaalevaluatie dia voor dia samen.",
@@ -612,7 +612,7 @@ export const messages = {
     "Zoek en verbeter de spelfouten in mijn presentatie over de productlancering.",
   "marketplace.plugin.googleCalendar.tagline": "Afspraken, agenda's en vrije tijd",
   "marketplace.plugin.googleCalendar.description":
-    "Met Google Calendar kunnen agents agenda's tonen, afspraken lezen en zoeken, tijden vinden waarop mensen vrij zijn, afspraken maken, wijzigen en verwijderen, en op uitnodigingen reageren. Dit is de officiële MCP-server van Google voor Google Calendar, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBot heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een afspraak van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbare afspraak heeft gelezen.",
+    "Met Google Calendar kunnen agents agenda's tonen, afspraken lezen en zoeken, tijden vinden waarop mensen vrij zijn, afspraken maken, wijzigen en verwijderen, en op uitnodigingen reageren. Dit is de officiële MCP-server van Google voor Google Calendar, die in Developer Preview is. Elke gebruiker logt via de browser in met een eigen Google-account en geeft toegang op het toestemmingsscherm van Google. OpenBiz heeft een eigen Google-inlogapp, dus de gebruiker hoeft niets in Google Cloud in te stellen. Een afspraak van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet nadat hij een onbetrouwbare afspraak heeft gelezen.",
   "marketplace.plugin.googleCalendar.app":
     "Agenda's, afspraken en vrije tijd, via de Calendar-MCP-server van Google met inloggen in de browser.",
   "marketplace.plugin.googleCalendar.prompt.today": "Wat staat er vandaag in mijn Google Calendar?",
@@ -694,7 +694,7 @@ export const messages = {
   "marketplace.skills.github.search": "Zoek, of plak een GitHub-link",
   "marketplace.skills.github.reading": "Vaardigheden zoeken in de repository",
   "marketplace.skills.github.trust":
-    "OpenBot heeft vaardigheden van GitHub niet gecontroleerd. Lees een vaardigheid voordat je die toevoegt.",
+    "OpenBiz heeft vaardigheden van GitHub niet gecontroleerd. Lees een vaardigheid voordat je die toevoegt.",
   "marketplace.skills.github.source": "GitHub · {repository} op {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "{repository} openen op GitHub",

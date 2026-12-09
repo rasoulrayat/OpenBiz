@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/app";
 
 export const messages = {
-  "app.loading": "OpenBot laden",
+  "app.loading": "OpenBiz laden",
   "app.leftPanel.resize": "Grootte van linkerzijbalk wijzigen",
   "app.host.thisMac": "Deze Mac",
   "app.host.thisComputer": "Deze computer",
@@ -28,7 +28,7 @@ export const messages = {
   "app.provider.codeExpired": "De code voor {name} is verlopen",
   "app.provider.codeExpiredDescription": "Niemand heeft hem op tijd ingevuld. Die code werkt niet meer.",
   "app.provider.connectFailed": "Kan {name} niet verbinden",
-  "app.provider.connectFailedRetry": "OpenBot kan {name} niet verbinden. Probeer het opnieuw.",
+  "app.provider.connectFailedRetry": "OpenBiz kan {name} niet verbinden. Probeer het opnieuw.",
   "app.provider.restartFailed": "Kan {name} niet herstarten",
   "app.provider.included": "{name} is inbegrepen bij OpenBot.",
   "app.clipboard.copyFailed": "Kan de tekst niet kopiëren.",
@@ -36,8 +36,8 @@ export const messages = {
   "app.avatar.type": "Kies een PNG-, JPEG-, GIF- of WebP-afbeelding.",
   "app.avatar.size": "Kies een afbeelding kleiner dan 10 MB.",
   "app.avatar.processingUnavailable": "Afbeeldingsverwerking is niet beschikbaar.",
-  "app.avatar.tooLarge": "OpenBot kan deze afbeelding niet klein genoeg maken. Kies een eenvoudigere afbeelding.",
-  "app.avatar.processFailed": "OpenBot kan deze afbeelding niet verwerken.",
+  "app.avatar.tooLarge": "OpenBiz kan deze afbeelding niet klein genoeg maken. Kies een eenvoudigere afbeelding.",
+  "app.avatar.processFailed": "OpenBiz kan deze afbeelding niet verwerken.",
   "app.chart.total": "Totaal",
   "app.modelVariant.default": "Standaard",
   "app.qrCode.label": "QR-code",

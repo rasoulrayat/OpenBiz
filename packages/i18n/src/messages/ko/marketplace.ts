@@ -42,7 +42,7 @@ export const messages = {
     "OpenBot이 검토하기 전에 제작자가 공유했어요.추가하면 나를 대신해 작업할 수 있어요.",
   "marketplace.agents.source.pending": "아직 검토 안 됨",
   "marketplace.skill.loading": "스킬 불러오는 중",
-  "marketplace.try.readFailed": "OpenBot이 이 에이전트의 스킬을 읽지 못했어요. 다시 시도해 주세요.",
+  "marketplace.try.readFailed": "OpenBiz이 이 에이전트의 스킬을 읽지 못했어요. 다시 시도해 주세요.",
   "marketplace.try.enable": "체험하려면 에이전트 설정에서 이 스킬을 켜 주세요.",
   "marketplace.try.repair": "체험하려면 에이전트 설정에서 이 스킬을 복구해 주세요.",
   "marketplace.try.update": "이 버전을 체험하려면 스킬을 업데이트해 주세요.",
@@ -166,25 +166,25 @@ export const messages = {
   "marketplace.app.setup.account": "브라우저에서 {name} 계정으로 로그인해요.",
   "marketplace.app.setup.key": "{name} 계정의 API 키가 필요해요.",
   "marketplace.app.setup.keySaved": "{field}: {host}에 저장돼 있어요.",
-  "marketplace.app.account.removeDescription": "OpenBot이 {host}에 있는 이 계정의 로그인 정보를 삭제해요.",
+  "marketplace.app.account.removeDescription": "OpenBiz이 {host}에 있는 이 계정의 로그인 정보를 삭제해요.",
   "marketplace.app.setup.desktop": "{name} 데스크톱 앱의 {address}에서 실행돼요.",
   "marketplace.app.setup.desktopConnected": "{address}에 연결됐어요.",
   "marketplace.app.setup.open": "로그인이나 키가 필요 없어요.",
   "marketplace.app.blocked.update":
-    "{host}의 OpenBot 버전이 오래되어 앱을 연결할 수 없습니다. {host}의 OpenBot을 업데이트하거나 소유자에게 업데이트를 요청하세요.",
+    "{host}의 OpenBiz 버전이 오래되어 앱을 연결할 수 없습니다. {host}의 OpenBiz을 업데이트하거나 소유자에게 업데이트를 요청하세요.",
   "marketplace.app.blocked.member":
-    "{host}에서는 소유자나 관리자만 앱을 연결할 수 있습니다. 이들에게 {name} 연결을 요청하거나, 멤버도 앱을 연결할 수 있도록 {host}의 OpenBot 업데이트를 요청하세요.",
-  "marketplace.app.blocked.mac": "{name}은(는) OpenBot을 실행하는 Mac에서만 작동합니다.",
+    "{host}에서는 소유자나 관리자만 앱을 연결할 수 있습니다. 이들에게 {name} 연결을 요청하거나, 멤버도 앱을 연결할 수 있도록 {host}의 OpenBiz 업데이트를 요청하세요.",
+  "marketplace.app.blocked.mac": "{name}은(는) OpenBiz을 실행하는 Mac에서만 작동합니다.",
   "marketplace.app.connectAgain": "다시 연결",
   "marketplace.app.automation.askOnInstall": "설치할 때 macOS에 접근 요청",
   "marketplace.app.automation.title": "Apple 앱 접근",
   "marketplace.app.automation.description":
     "macOS가 앱마다 확인 창을 하나씩 보여 줘요. 닫혀 있는 앱은 잠깐 열렸다가 종료돼요.",
   "marketplace.app.automation.request": "접근 요청",
-  "marketplace.app.automation.allowed": "이제 OpenBot이 모든 Apple 앱을 제어할 수 있어요.",
+  "marketplace.app.automation.allowed": "이제 OpenBiz이 모든 Apple 앱을 제어할 수 있어요.",
   "marketplace.app.automation.refused":
-    "macOS가 {apps}에 대한 접근을 허용하지 않았어요. 시스템 설정 › 개인정보 보호 및 보안 › 자동화에서 OpenBot을 허용하세요.",
-  "marketplace.app.automation.failed": "OpenBot이 {apps}에 대해 macOS에 요청하지 못했어요. 다시 시도하세요.",
+    "macOS가 {apps}에 대한 접근을 허용하지 않았어요. 시스템 설정 › 개인정보 보호 및 보안 › 자동화에서 OpenBiz을 허용하세요.",
+  "marketplace.app.automation.failed": "OpenBiz이 {apps}에 대해 macOS에 요청하지 못했어요. 다시 시도하세요.",
   "marketplace.app.automation.app.calendar": "캘린더",
   "marketplace.app.automation.app.contacts": "연락처",
   "marketplace.app.automation.app.mail": "Mail",
@@ -239,7 +239,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "오늘 한 일과 남은 일을 Cobrain에 노트로 저장해 줘.",
   "marketplace.plugin.honcho.tagline": "모든 AI 도구에 걸친 나의 기억",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs의 Honcho는 연결한 다른 AI 도구와 공유할 수 있는, 나에 대한 장기 기억을 에이전트에게 제공합니다. 에이전트는 배운 내용을 저장하고, Honcho는 이를 바탕으로 추론하여 나의 선호, 목표, 일하는 방식에 대한 모델을 만듭니다. 에이전트는 시작하기 전에 Honcho에게 질문합니다. OpenBot 에이전트에도 자체 기억이 있습니다. Honcho는 다른 도구에서도 나를 따라오는 기억입니다. 에이전트가 저장한 메시지는 내 Honcho 계정으로 전송됩니다.",
+    "Plastic Labs의 Honcho는 연결한 다른 AI 도구와 공유할 수 있는, 나에 대한 장기 기억을 에이전트에게 제공합니다. 에이전트는 배운 내용을 저장하고, Honcho는 이를 바탕으로 추론하여 나의 선호, 목표, 일하는 방식에 대한 모델을 만듭니다. 에이전트는 시작하기 전에 Honcho에게 질문합니다. OpenBiz 에이전트에도 자체 기억이 있습니다. Honcho는 다른 도구에서도 나를 따라오는 기억입니다. 에이전트가 저장한 메시지는 내 Honcho 계정으로 전송됩니다.",
   "marketplace.plugin.honcho.app": "하나의 MCP 서버로 Honcho 워크스페이스에 장기 기억을 저장하고 조회합니다.",
   "marketplace.plugin.honcho.prompt.recall":
     "시작하기 전에 내가 어떻게 일하는 것을 좋아하는지 Honcho가 무엇을 알고 있는지 물어봐 주세요.",
@@ -249,7 +249,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev에서 키를 만드세요.",
   "marketplace.plugin.hindsight.tagline": "시간이 지나며 배우는 기억",
   "marketplace.plugin.hindsight.description":
-    "Vectorize의 Hindsight는 Hindsight Cloud에 있는 장기 기억을 에이전트에게 제공합니다. 에이전트는 사실과 사건을 보존하고, 의미, 시간, 엔터티로 불러오며, 이를 되돌아보며 멘털 모델을 만듭니다. 기억은 뱅크에 보관되며, 에이전트는 프로젝트나 사람마다 뱅크를 만들 수 있습니다. OpenBot 에이전트에도 자체 기억이 있습니다. Hindsight는 연결한 다른 AI 도구와 공유할 수 있는 기억입니다. 에이전트가 보존한 내용은 내 Hindsight Cloud 계정으로 전송됩니다.",
+    "Vectorize의 Hindsight는 Hindsight Cloud에 있는 장기 기억을 에이전트에게 제공합니다. 에이전트는 사실과 사건을 보존하고, 의미, 시간, 엔터티로 불러오며, 이를 되돌아보며 멘털 모델을 만듭니다. 기억은 뱅크에 보관되며, 에이전트는 프로젝트나 사람마다 뱅크를 만들 수 있습니다. OpenBiz 에이전트에도 자체 기억이 있습니다. Hindsight는 연결한 다른 AI 도구와 공유할 수 있는 기억입니다. 에이전트가 보존한 내용은 내 Hindsight Cloud 계정으로 전송됩니다.",
   "marketplace.plugin.hindsight.app":
     "하나의 MCP 서버로 Hindsight Cloud 뱅크의 기억을 보존하고, 불러오고, 되돌아봅니다.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -268,7 +268,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "앱 번들에 넣을 마케팅 아이콘을 2x로 추출해 줘.",
   "marketplace.plugin.paper.tagline": "HTML과 CSS 기반 디자인 캔버스",
   "marketplace.plugin.paper.description":
-    "Paper를 사용하면 에이전트가 Paper Desktop에서 열려 있는 디자인 파일을 읽고 쓸 수 있어요. 아트보드, 선택 영역, 계산된 스타일, JSX, 토큰을 살펴보고 프레임, 텍스트, 스타일을 만들거나 바꿀 수 있어요. 시작하기 전에 Paper Desktop을 설치하고, 한 번 실행한 다음 파일을 열어 주세요. OpenBot은 Paper Desktop이 설치하는 Paper CLI를 실행해요. Paper는 키가 필요 없어요. 쓰기 도구는 열려 있는 파일을 변경하므로, 승인하기 전에 각 쓰기 작업을 검토해 주세요.",
+    "Paper를 사용하면 에이전트가 Paper Desktop에서 열려 있는 디자인 파일을 읽고 쓸 수 있어요. 아트보드, 선택 영역, 계산된 스타일, JSX, 토큰을 살펴보고 프레임, 텍스트, 스타일을 만들거나 바꿀 수 있어요. 시작하기 전에 Paper Desktop을 설치하고, 한 번 실행한 다음 파일을 열어 주세요. OpenBiz은 Paper Desktop이 설치하는 Paper CLI를 실행해요. Paper는 키가 필요 없어요. 쓰기 도구는 열려 있는 파일을 변경하므로, 승인하기 전에 각 쓰기 작업을 검토해 주세요.",
   "marketplace.plugin.paper.app":
     "Paper CLI가 중계하는 로컬 MCP 서버로 열려 있는 Paper Desktop 파일을 읽고 써요. 파일이 열린 Paper Desktop이 필요해요.",
   "marketplace.plugin.paper.prompt.implement":
@@ -302,7 +302,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "지원용 음성 에이전트의 최근 대화 10개를 요약해 줘.",
   "marketplace.plugin.appleApps.tagline": "Mac의 Mail, 캘린더 등",
   "marketplace.plugin.appleApps.description":
-    "Apple apps를 사용하면 에이전트가 이 Mac의 Mail, 캘린더, 연락처, 미리 알림, 메모, 메시지, Safari를 사용할 수 있어요. macOS에서만 작동해요. OpenBot은 mcp-icloud를 시작해요. Apple이나 OpenBot이 만들지 않은 커뮤니티 서버예요. 서버는 이 컴퓨터에서 AppleScript로 앱을 제어하며, 계정이나 키가 필요 없어요. 설치할 때 OpenBot이 이 모든 앱에 대한 접근을 macOS에 한 번에 요청할 수 있어요. 앱마다 확인 창이 하나씩 떠요. 요청하지 않으면 에이전트가 앱을 처음 사용할 때 macOS가 물어요. 나중에 바꾸려면 시스템 설정 › 개인정보 보호 및 보안 › 자동화를 여세요. 에이전트는 이메일과 iMessage를 보내고 이벤트, 연락처, 미리 알림을 변경하거나 삭제할 수 있으니, 승인하기 전에 각 쓰기를 확인하세요. 이메일 본문처럼 도구가 읽은 내용은 에이전트의 모델 제공자에게 전송돼요.",
+    "Apple apps를 사용하면 에이전트가 이 Mac의 Mail, 캘린더, 연락처, 미리 알림, 메모, 메시지, Safari를 사용할 수 있어요. macOS에서만 작동해요. OpenBiz은 mcp-icloud를 시작해요. Apple이나 OpenBiz이 만들지 않은 커뮤니티 서버예요. 서버는 이 컴퓨터에서 AppleScript로 앱을 제어하며, 계정이나 키가 필요 없어요. 설치할 때 OpenBiz이 이 모든 앱에 대한 접근을 macOS에 한 번에 요청할 수 있어요. 앱마다 확인 창이 하나씩 떠요. 요청하지 않으면 에이전트가 앱을 처음 사용할 때 macOS가 물어요. 나중에 바꾸려면 시스템 설정 › 개인정보 보호 및 보안 › 자동화를 여세요. 에이전트는 이메일과 iMessage를 보내고 이벤트, 연락처, 미리 알림을 변경하거나 삭제할 수 있으니, 승인하기 전에 각 쓰기를 확인하세요. 이메일 본문처럼 도구가 읽은 내용은 에이전트의 모델 제공자에게 전송돼요.",
   "marketplace.plugin.appleApps.app":
     "Mail, 캘린더, 연락처, 미리 알림, 메모, 메시지, Safari를 로컬 mcp-icloud 서버로 사용해요. macOS와 자동화 권한이 필요해요.",
   "marketplace.plugin.appleApps.prompt.unread": "Apple Mail에서 오늘 읽지 않은 이메일을 요약해 줘.",
@@ -524,7 +524,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "이 실행 항목들을 내 Trello 보드에 카드로 추가해 줘.",
   "marketplace.plugin.gmail.tagline": "이메일 검색, 초안, 라벨",
   "marketplace.plugin.gmail.description":
-    "Gmail을 사용하면 에이전트가 이메일 스레드와 메일을 검색하고 읽으며, 초안을 작성하고, 라벨을 붙이거나 떼고, 라벨을 만들고, 이메일을 휴지통으로 옮기거나 되돌리고, 이메일을 스팸으로 표시할 수 있어요. 에이전트는 승인을 받아야만 이메일을 보내요. 에이전트가 초안을 작성하면 OpenBot이 받는 사람, 제목, 본문을 보여 주고, 서버 소유자나 관리자가 보내기를 눌러야만 이메일이 전송돼요. 에이전트는 이메일을 영구 삭제할 수 없어요. Google이 공식으로 제공하는 Gmail MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 이메일에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 이메일을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
+    "Gmail을 사용하면 에이전트가 이메일 스레드와 메일을 검색하고 읽으며, 초안을 작성하고, 라벨을 붙이거나 떼고, 라벨을 만들고, 이메일을 휴지통으로 옮기거나 되돌리고, 이메일을 스팸으로 표시할 수 있어요. 에이전트는 승인을 받아야만 이메일을 보내요. 에이전트가 초안을 작성하면 OpenBiz이 받는 사람, 제목, 본문을 보여 주고, 서버 소유자나 관리자가 보내기를 눌러야만 이메일이 전송돼요. 에이전트는 이메일을 영구 삭제할 수 없어요. Google이 공식으로 제공하는 Gmail MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 이메일에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 이메일을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
   "marketplace.plugin.gmail.app":
     "이메일 검색, 초안, 라벨, 휴지통을 브라우저 로그인 방식의 Google Gmail MCP 서버로 제공해요.",
   "marketplace.plugin.gmail.prompt.unread": "오늘 온 읽지 않은 이메일을 요약해 줘.",
@@ -533,7 +533,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "내 매니저가 보낸 최신 이메일에 대한 답장 초안을 작성해 줘.",
   "marketplace.plugin.googleDrive.tagline": "파일 검색, 읽기, 추가",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive를 사용하면 에이전트가 파일을 검색하고, 최근 파일 목록을 보고, 파일 내용과 세부 정보를 읽고, 파일에 액세스할 수 있는 사람을 확인하고, 파일을 만들고 복사할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 파일을 읽을 수 있어요. 파일을 만들 수 있고, 읽을 수 있는 파일은 모두 복사할 수 있어요. Google의 Drive 서버에는 파일을 변경, 이동, 삭제하는 도구가 없어요. Google이 공식으로 제공하는 Google Drive MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 파일에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 파일을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
+    "Google Drive를 사용하면 에이전트가 파일을 검색하고, 최근 파일 목록을 보고, 파일 내용과 세부 정보를 읽고, 파일에 액세스할 수 있는 사람을 확인하고, 파일을 만들고 복사할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 파일을 읽을 수 있어요. 파일을 만들 수 있고, 읽을 수 있는 파일은 모두 복사할 수 있어요. Google의 Drive 서버에는 파일을 변경, 이동, 삭제하는 도구가 없어요. Google이 공식으로 제공하는 Google Drive MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 파일에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 파일을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
   "marketplace.plugin.googleDrive.app":
     "파일 검색, 읽기, 파일 생성을 브라우저 로그인 방식의 Google Drive MCP 서버로 제공해요.",
   "marketplace.plugin.googleDrive.prompt.find": "내 Google Drive에서 마케팅 계획을 찾아서 요약해 줘.",
@@ -541,14 +541,14 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "내 Google Drive에 있는 예산 파일을 내년용으로 복사해 줘.",
   "marketplace.plugin.googleDocs.tagline": "문서 읽기와 편집",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs를 사용하면 에이전트가 문서를 읽고 내용을 변경할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 문서를 읽고, 사용자가 편집할 수 있는 문서를 편집할 수 있어요. Google이 공식으로 제공하는 Google Docs MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 문서에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 문서를 읽은 뒤 에이전트가 하는 일을 확인하세요.",
+    "Google Docs를 사용하면 에이전트가 문서를 읽고 내용을 변경할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 문서를 읽고, 사용자가 편집할 수 있는 문서를 편집할 수 있어요. Google이 공식으로 제공하는 Google Docs MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 문서에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 문서를 읽은 뒤 에이전트가 하는 일을 확인하세요.",
   "marketplace.plugin.googleDocs.app": "문서 읽기와 편집을 브라우저 로그인 방식의 Google Docs MCP 서버로 제공해요.",
   "marketplace.plugin.googleDocs.prompt.summarize": "출시 계획 문서에 있는 미해결 질문을 요약해 줘.",
   "marketplace.plugin.googleDocs.prompt.edit": "회의록 문서 맨 위에 짧은 요약을 추가해 줘.",
   "marketplace.plugin.googleDocs.prompt.review": "프로젝트 제안서 문서에서 불분명한 문장을 찾아 줘.",
   "marketplace.plugin.googleSheets.tagline": "스프레드시트 읽기와 업데이트",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets를 사용하면 에이전트가 스프레드시트와 셀 값을 읽고, 값과 수식을 쓰고, 행과 열을 추가하고, 스프레드시트를 변경할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 스프레드시트를 읽고, 사용자가 편집할 수 있는 스프레드시트를 변경할 수 있어요. Google이 공식으로 제공하는 Google Sheets MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 스프레드시트에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 스프레드시트를 읽은 뒤 에이전트가 하는 일을 확인하세요.",
+    "Google Sheets를 사용하면 에이전트가 스프레드시트와 셀 값을 읽고, 값과 수식을 쓰고, 행과 열을 추가하고, 스프레드시트를 변경할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 스프레드시트를 읽고, 사용자가 편집할 수 있는 스프레드시트를 변경할 수 있어요. Google이 공식으로 제공하는 Google Sheets MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 스프레드시트에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 스프레드시트를 읽은 뒤 에이전트가 하는 일을 확인하세요.",
   "marketplace.plugin.googleSheets.app":
     "스프레드시트 값, 수식, 업데이트를 브라우저 로그인 방식의 Google Sheets MCP 서버로 제공해요.",
   "marketplace.plugin.googleSheets.prompt.summarize": "예산 스프레드시트의 합계를 요약해 줘.",
@@ -556,7 +556,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "매출 스프레드시트에 각 행의 합계를 보여 주는 열을 추가해 줘.",
   "marketplace.plugin.googleSlides.tagline": "프레젠테이션 읽기 및 편집",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides를 사용하면 에이전트가 프레젠테이션, 슬라이드, 슬라이드 미리보기 이미지를 읽고 프레젠테이션 내용을 바꿀 수 있어요. 슬라이드, 텍스트, 도형, 이미지를 추가, 변경, 삭제할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 프레젠테이션을 읽고, 사용자가 편집할 수 있는 프레젠테이션을 편집할 수 있어요. Google의 Slides 서버에는 프레젠테이션을 만들거나 삭제하는 도구가 없어요. 이 서버는 Google의 공식 Google Slides MCP 서버이며 Developer Preview 단계예요. 각 사용자는 브라우저에서 자신의 Google 계정에 로그인하고 Google 동의 페이지에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람의 프레젠테이션에는 에이전트에 대한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 프레젠테이션을 읽은 뒤 에이전트가 무엇을 하는지 확인하세요.",
+    "Google Slides를 사용하면 에이전트가 프레젠테이션, 슬라이드, 슬라이드 미리보기 이미지를 읽고 프레젠테이션 내용을 바꿀 수 있어요. 슬라이드, 텍스트, 도형, 이미지를 추가, 변경, 삭제할 수 있어요. 에이전트는 사용자가 열 수 있는 모든 프레젠테이션을 읽고, 사용자가 편집할 수 있는 프레젠테이션을 편집할 수 있어요. Google의 Slides 서버에는 프레젠테이션을 만들거나 삭제하는 도구가 없어요. 이 서버는 Google의 공식 Google Slides MCP 서버이며 Developer Preview 단계예요. 각 사용자는 브라우저에서 자신의 Google 계정에 로그인하고 Google 동의 페이지에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람의 프레젠테이션에는 에이전트에 대한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 프레젠테이션을 읽은 뒤 에이전트가 무엇을 하는지 확인하세요.",
   "marketplace.plugin.googleSlides.app":
     "브라우저 로그인을 사용하는 Google Slides MCP 서버로 프레젠테이션을 읽고 편집해요.",
   "marketplace.plugin.googleSlides.prompt.summary": "분기 검토 프레젠테이션을 슬라이드별로 요약해 줘.",
@@ -565,7 +565,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "제품 출시 프레젠테이션에서 맞춤법 오류를 찾아서 고쳐 줘.",
   "marketplace.plugin.googleCalendar.tagline": "일정, 캘린더, 빈 시간",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar를 사용하면 에이전트가 캘린더 목록을 보고, 일정을 읽고 검색하고, 사람들이 시간이 되는 때를 찾고, 일정을 만들고 변경하고 삭제하고, 초대에 응답할 수 있어요. Google이 공식으로 제공하는 Google Calendar MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBot에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 일정에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 일정을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
+    "Google Calendar를 사용하면 에이전트가 캘린더 목록을 보고, 일정을 읽고 검색하고, 사람들이 시간이 되는 때를 찾고, 일정을 만들고 변경하고 삭제하고, 초대에 응답할 수 있어요. Google이 공식으로 제공하는 Google Calendar MCP 서버이며 Developer Preview 단계예요. 사용자는 각자 브라우저에서 자신의 Google 계정으로 로그인하고 Google 동의 화면에서 액세스를 허용해요. OpenBiz에는 자체 Google 로그인 앱이 있어서 사용자가 Google Cloud를 설정할 필요가 없어요. 다른 사람이 보낸 일정에 에이전트를 위한 지시가 들어 있을 수 있으니, 신뢰할 수 없는 일정을 읽은 뒤 에이전트가 하는 일을 확인하세요.",
   "marketplace.plugin.googleCalendar.app":
     "캘린더, 일정, 빈 시간을 브라우저 로그인 방식의 Google Calendar MCP 서버로 제공해요.",
   "marketplace.plugin.googleCalendar.prompt.today": "오늘 내 Google Calendar에 뭐가 있어?",
@@ -644,7 +644,7 @@ export const messages = {
   "marketplace.skills.origin.github": "GitHub · {repository}",
   "marketplace.skills.github.search": "검색하거나 GitHub 링크 붙여 넣기",
   "marketplace.skills.github.reading": "저장소에서 스킬을 찾는 중",
-  "marketplace.skills.github.trust": "OpenBot은 GitHub의 스킬을 검토하지 않았어요. 추가하기 전에 스킬을 읽어 보세요.",
+  "marketplace.skills.github.trust": "OpenBiz은 GitHub의 스킬을 검토하지 않았어요. 추가하기 전에 스킬을 읽어 보세요.",
   "marketplace.skills.github.source": "GitHub · {repository} 커밋 {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "GitHub에서 {repository} 열기",

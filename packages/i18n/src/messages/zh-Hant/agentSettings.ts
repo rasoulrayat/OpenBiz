@@ -43,7 +43,7 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "{folder} 位於工作區中，{agent} 已可更改它",
   "agentSettings.folders.inShared": "{folder} 位於共享資料夾中，{agent} 已可更改它",
   "agentSettings.folders.inFolder": "{folder} 位於已新增的 {parent} 中",
-  "agentSettings.folders.protected": "無法新增 {folder}：其中包含 OpenBot 資料或其他助手的檔案",
+  "agentSettings.folders.protected": "無法新增 {folder}：其中包含 OpenBiz 資料或其他助手的檔案",
   "agentSettings.folders.missing": "{folder} 不是此電腦上的資料夾",
   "agentSettings.folders.limit": { one: "最多可新增 {count} 個資料夾", other: "最多可新增 {count} 個資料夾" },
   "agentSettings.folders.browse.places": "前往",
@@ -163,7 +163,7 @@ export const messages = {
   "agentSettings.runtime.workingDirectory": "工作目錄",
   "agentSettings.runtime.notAvailable": "暫不可用",
   "agentSettings.runtime.fullAccessNote": "助手可從其工作區和共享資料夾獲得完整的電腦存取權限。",
-  "agentSettings.runtime.askNote": "在呼叫 OpenBot 工具、發布站點，以及供應商要求批准時，它會先詢問你。",
+  "agentSettings.runtime.askNote": "在呼叫 OpenBiz 工具、發布站點，以及供應商要求批准時，它會先詢問你。",
   "agentSettings.runtime.fullNote": "除非它主動提問，否則執行操作時不再詢問。",
 
   "agentSettings.access.workspace": "僅工作區",
@@ -196,11 +196,11 @@ export const messages = {
   "agentSettings.deleteHistory.button": "刪除",
   "agentSettings.deleteHistory.confirmTitle": "刪除與 {name} 的對話歷史記錄？",
   "agentSettings.deleteHistory.confirmDescription":
-    "此對話的所有訊息和檔案都會從 OpenBot 中刪除，智慧體也會忘記它們。此操作無法撤銷。側邊執行緒、指令、模型、工具、記憶、工作區和瀏覽器不會改變。",
+    "此對話的所有訊息和檔案都會從 OpenBiz 中刪除，智慧體也會忘記它們。此操作無法撤銷。側邊執行緒、指令、模型、工具、記憶、工作區和瀏覽器不會改變。",
   "agentSettings.deleteHistory.confirm": "刪除歷史記錄",
   "agentSettings.deleteHistory.failed": "無法刪除歷史記錄。",
   "agentSettings.deleteAgent.title": "刪除助手",
-  "agentSettings.deleteAgent.description": "助手及其對話、記憶、自動化任務和工作區將從 OpenBot 中刪除。",
+  "agentSettings.deleteAgent.description": "助手及其對話、記憶、自動化任務和工作區將從 OpenBiz 中刪除。",
   "agentSettings.deleteAgent.button": "刪除",
 
   "agentSettings.fullAccess.title": "授予該助手完全存取權限？",
@@ -228,7 +228,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedCommand": "需要在外部寫入的命令會先詢問你。",
   "agentSettings.runtime.workspaceEnforcedClaude": "在工作區外編輯檔案會先詢問你；命令無法在外部寫入。",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computer Use 和 OpenBot 瀏覽器不受該限制；你可以在下方關閉 Computer Use。",
+    "Computer Use 和 OpenBiz 瀏覽器不受該限制；你可以在下方關閉 Computer Use。",
   "agentSettings.computerUse.title": "Computer Use",
   "agentSettings.computerUse.description": "允許該助手控制這台電腦上的應用",
   "agentSettings.automation.title": "本機指令碼",
@@ -237,11 +237,11 @@ export const messages = {
   "agentSettings.agentNewChat.description": "對話變長時，讓助手自行開始新對話。它會先儲存筆記。",
   "agentSettings.quickAcknowledgement.title": "長任務開始前顯示計劃",
   "agentSettings.quickAcknowledgement.description": "長任務開始前，助手會先顯示計劃。",
-  "agentSettings.builtinMemory.title": "OpenBot 記憶",
+  "agentSettings.builtinMemory.title": "OpenBiz 記憶",
   "agentSettings.builtinMemory.description":
     "助手會儲存並讀取自己的記憶。關閉後只使用記憶應用，例如 Mem0。已儲存的記憶會保留。",
   "agentSettings.memorySource.title": "記憶",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "OpenBiz",
   "agentSettings.memorySource.off": "關閉",
   "agentSettings.memorySource.account": "{name} 帳號",
   "agentSettings.memorySource.signedIn": "已登入",
@@ -249,7 +249,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "正在登入",
   "agentSettings.memorySource.signInTitle": "為 {agent} 登入 {name}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} 會在你的 {name} 帳號中儲存和查詢記憶。每個助手使用自己的登入。OpenBot 已儲存的記憶會保留。",
+    "{agent} 會在你的 {name} 帳號中儲存和查詢記憶。每個助手使用自己的登入。OpenBiz 已儲存的記憶會保留。",
   "agentSettings.memorySource.readFailed": "無法讀取記憶設定。",
   "agentSettings.browserProfile.label": "瀏覽器設定檔",
   "agentSettings.browserProfile.shared": "共享",

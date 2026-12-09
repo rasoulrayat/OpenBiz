@@ -54,7 +54,7 @@ export const messages = {
   "channel.settings.deleteHistory.button": "ลบ",
   "channel.settings.deleteHistory.confirmTitle": "ลบประวัติของ {name} ไหม",
   "channel.settings.deleteHistory.confirmDescription":
-    "ข้อความและไฟล์ทั้งหมดของช่องนี้จะถูกลบออกจาก OpenBot และสมาชิกจะลืมข้อความเหล่านั้น คุณเลิกทำไม่ได้ สมาชิก คำสั่ง ความจำ งานประจำ และงานจะไม่เปลี่ยนแปลง",
+    "ข้อความและไฟล์ทั้งหมดของช่องนี้จะถูกลบออกจาก OpenBiz และสมาชิกจะลืมข้อความเหล่านั้น คุณเลิกทำไม่ได้ สมาชิก คำสั่ง ความจำ งานประจำ และงานจะไม่เปลี่ยนแปลง",
   "channel.settings.deleteHistory.confirm": "ลบประวัติ",
   "channel.settings.deleteHistory.failed": "ลบประวัติไม่ได้",
   "channel.settings.routines": "งานประจำ",

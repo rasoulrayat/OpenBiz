@@ -38,7 +38,7 @@ export const messages = defineMessages("email", {
   "email.scope.removedHint": "The mail stays on the mail server.",
   "email.scope.removeTitle": "Remove {address}?",
   "email.scope.removeBody":
-    "OpenBot stops reading this mailbox. Agents and members on this server lose access to it. The mail stays on the mail server.",
+    "OpenBiz stops reading this mailbox. Agents and members on this server lose access to it. The mail stays on the mail server.",
   "email.scope.removeConfirm": "Remove mailbox",
   "email.aliases.menu": "Aliases",
   "email.aliases.title": "Aliases of {address}",
@@ -170,7 +170,7 @@ export const messages = defineMessages("email", {
   "email.toast.syncTitle": "Loading mail for {address}",
   "email.toast.syncProgress": "{loaded} of {total}",
   "email.toast.limitedTitle": "The mail server limits {address}",
-  "email.toast.limitedRetry": "OpenBot tries again at {time}",
+  "email.toast.limitedRetry": "OpenBiz tries again at {time}",
 
   "email.compose.new": "New email",
   "email.compose.from": "From",
@@ -288,7 +288,7 @@ export const messages = defineMessages("email", {
   "email.connect.appPassword": "App password",
   "email.connect.found": "Settings for {provider} found.",
   "email.connect.foundServer": "Server settings found.",
-  "email.connect.notFound": "OpenBot did not find the server settings. Enter them below.",
+  "email.connect.notFound": "OpenBiz did not find the server settings. Enter them below.",
   "email.connect.appPasswordNeeded": "This account needs an app password.",
   "email.connect.appPasswordLink": "Make an app password",
   "email.connect.servers": "Server settings",

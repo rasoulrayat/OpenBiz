@@ -19,7 +19,7 @@ export const messages = {
   "plugin.uninstallDialog.confirm": "斷開連線",
   "plugin.uninstallDialog.appsLabel": "要移除的應用，{number}",
   "plugin.uninstallDialog.appsTitle": "從此主機移除的應用",
-  "plugin.uninstallDialog.appsNote": "它們的工具將不可用，OpenBot 為它們儲存的登入資訊也會被遺忘。",
+  "plugin.uninstallDialog.appsNote": "它們的工具將不可用，OpenBiz 為它們儲存的登入資訊也會被遺忘。",
   "plugin.uninstallDialog.skillsLabel": "要移除的技能，{number}",
   "plugin.uninstallDialog.skillsTitle": "從 {agentName} 移除的技能",
 } as const satisfies PartialTranslation<typeof source>;

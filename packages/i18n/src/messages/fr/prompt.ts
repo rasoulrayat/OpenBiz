@@ -33,7 +33,7 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 choisir · Espace cocher · Entrée envoyer · Échap retour",
   "prompt.inbox.count": { one: "{count} demande", other: "{count} demandes" },
   "prompt.approval.cut":
-    "Cette carte n’affiche que le début de la demande : elle propose donc seulement Refuser. Si Autoriser n’apparaît pas bientôt, mettez à jour OpenBot sur le serveur.",
+    "Cette carte n’affiche que le début de la demande : elle propose donc seulement Refuser. Si Autoriser n’apparaît pas bientôt, mettez à jour OpenBiz sur le serveur.",
   "prompt.approval.report.bugHeadline": "Un bug ? Corrigeons-le.",
   "prompt.approval.report.ideaHeadline": "Une idée ? Concrétisons-la.",
   "prompt.approval.report.dontSend": "Pas maintenant",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "Terminez l’étape sur {host}",
   "prompt.browser.cancelled": "Annulée",
   "prompt.browser.reload":
-    "OpenBot n’a pas pu finir de saisir le mot de passe ou le code. Les champs peuvent être vides de nouveau. Saisissez à nouveau toutes les valeurs et effectuez toute vérification demandée par la page. Terminez la connexion, puis rechargez la page du navigateur avant de choisir « J’ai terminé ». L’inspection de la page reste bloquée jusqu’au rechargement.",
+    "OpenBiz n’a pas pu finir de saisir le mot de passe ou le code. Les champs peuvent être vides de nouveau. Saisissez à nouveau toutes les valeurs et effectuez toute vérification demandée par la page. Terminez la connexion, puis rechargez la page du navigateur avant de choisir « J’ai terminé ». L’inspection de la page reste bloquée jusqu’au rechargement.",
   "prompt.browser.continuing": "{name} continue.",
   "prompt.browser.cancelledBody": "L’étape du navigateur a été annulée.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} a bloqué la connexion depuis {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Connexion à {host} annulée",
   "prompt.browser.signInBlocked.body":
-    "Connectez-vous sur cet ordinateur. OpenBot envoie uniquement la connexion à {host} vers {server}, et {name} continue.",
+    "Connectez-vous sur cet ordinateur. OpenBiz envoie uniquement la connexion à {host} vers {server}, et {name} continue.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} n’accepte pas de connexion depuis le serveur. Ouvrez ce chat dans l’application de bureau OpenBot sur votre ordinateur, et connectez-vous là. Ensuite, {name} continue.",
+    "{host} n’accepte pas de connexion depuis le serveur. Ouvrez ce chat dans l’application de bureau OpenBiz sur votre ordinateur, et connectez-vous là. Ensuite, {name} continue.",
   "prompt.browser.signInBlocked.cancelledBody": "La connexion a été annulée.",
   "prompt.browser.signInBlocked.waiting": "En attente de la connexion",
   "prompt.browser.signInBlocked.waitingButton": "En attente de la connexion…",

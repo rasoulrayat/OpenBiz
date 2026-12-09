@@ -10,14 +10,14 @@ export const messages = {
   "server.connection.moving": "Movendo {name} para {plan}",
   "server.connection.startProgress": "{step} · {time}",
   "server.connection.providerLimit":
-    "O provedor de nuvem está limitando novas inicializações agora. O OpenBot tentará de novo em breve.",
+    "O provedor de nuvem está limitando novas inicializações agora. O OpenBiz tentará de novo em breve.",
   "server.connection.updating": "Atualizando {name}",
   "server.connection.loading": "Carregando {name}",
   "server.connection.connecting": "Conectando a {name}",
   "server.connection.reconnecting": "Reconectando a {name}",
   "server.connection.unreachable": "Não foi possível conectar a {name}",
   "server.connection.unreachableHint":
-    "Verifique se o computador dele está ligado e se o OpenBot está aberto. Se estiverem, tente outra rede.",
+    "Verifique se o computador dele está ligado e se o OpenBiz está aberto. Se estiverem, tente outra rede.",
   "server.connection.blocked": "{name} precisa da sua atenção",
   "server.connection.nextRetry": "Próxima tentativa em {seconds} segundos.",
   "server.connection.wakeHint": "Use este espaço de trabalho ou selecione Repetir para iniciar o servidor.",
@@ -26,7 +26,7 @@ export const messages = {
   "server.connection.cachedHint":
     "O conteúdo carregado e os rascunhos são mantidos. As ações do servidor serão retomadas após a reconexão.",
   "server.connection.computerOffline":
-    "{name} está offline. Verifique se o computador dele está ligado, se o OpenBot está aberto e se Publicar este servidor está ativado em Configurações do servidor > Membros.",
+    "{name} está offline. Verifique se o computador dele está ligado, se o OpenBiz está aberto e se Publicar este servidor está ativado em Configurações do servidor > Membros.",
   "server.connection.conversationFailed": "A conversa não pôde ser carregada. Tente de novo.",
   "server.connection.panelsFailed": "Alguns painéis do espaço de trabalho não puderam ser carregados. Tente de novo.",
   "server.connection.retry": "Repetir",
@@ -35,13 +35,13 @@ export const messages = {
   "server.connection.details": "Detalhes",
 
   "server.status.steps": "Etapas da conexão",
-  "server.status.updateCause": "{name} reinicia para instalar o OpenBot {version}.",
-  "server.status.updateCauseNoVersion": "{name} reinicia para instalar uma atualização do OpenBot.",
-  "server.status.wakeCause": "{name} estava parado. O OpenBot o inicia de novo.",
+  "server.status.updateCause": "{name} reinicia para instalar o OpenBiz {version}.",
+  "server.status.updateCauseNoVersion": "{name} reinicia para instalar uma atualização do OpenBiz.",
+  "server.status.wakeCause": "{name} estava parado. O OpenBiz o inicia de novo.",
   "server.status.connectCause": "Este app se conecta a {name}.",
   "server.status.connectionCause": "Este app perdeu a conexão com {name}. Ele se conecta de novo automaticamente.",
   "server.status.stepUpdate": "Instalar a atualização",
-  "server.status.stepUpdateDetail": "O OpenBot para, instala a atualização e inicia de novo.",
+  "server.status.stepUpdateDetail": "O OpenBiz para, instala a atualização e inicia de novo.",
   "server.status.stepWake": "Iniciar o servidor",
   "server.status.stepWakeDetail": "Isso pode levar alguns minutos.",
   "server.status.stepConnect": "Conectar",
@@ -49,8 +49,8 @@ export const messages = {
   "server.status.stepLoad": "Carregar o espaço de trabalho",
   "server.status.stepLoadDetail": "Agentes e chats carregam do servidor.",
   "server.status.elapsed": "Tempo decorrido: {time}",
-  "server.compatibility.updateClientTitle": "Atualize este app OpenBot",
-  "server.compatibility.updateHostTitle": "Atualize o OpenBot em {name}",
+  "server.compatibility.updateClientTitle": "Atualize este app OpenBiz",
+  "server.compatibility.updateHostTitle": "Atualize o OpenBiz em {name}",
   "server.compatibility.unsafeDataTitle": "O computador anfitrião retornou dados inseguros",
   "server.compatibility.cannotConnectTitle": "Não é possível conectar a {name}",
   "server.compatibility.safeModeTitle": "{name} não inicia",
@@ -59,7 +59,7 @@ export const messages = {
   "server.compatibility.updateHostDescription":
     "O computador anfitrião só aceita protocolos mais antigos que os deste app. Atualize o computador anfitrião e tente novamente.",
   "server.compatibility.unsafeDataDescription":
-    "O OpenBot interrompeu esta conexão porque uma carga de dados conhecida era inválida. Os dados atuais do seu espaço de trabalho não foram alterados.",
+    "O OpenBiz interrompeu esta conexão porque uma carga de dados conhecida era inválida. Os dados atuais do seu espaço de trabalho não foram alterados.",
   "server.compatibility.clientVersion": "Versão do cliente",
   "server.compatibility.hostVersion": "Versão do computador anfitrião",
   "server.compatibility.negotiatedProtocol": "Protocolo negociado",
@@ -123,12 +123,12 @@ export const messages = {
   "server.local.create": "Criar servidor",
   "server.local.creating": "Criando servidor…",
   "server.local.createFailed": "Não foi possível criar o servidor.",
-  "server.local.createFailedRetry": "Algo deu errado. Tente novamente. Se falhar de novo, reinicie o OpenBot.",
+  "server.local.createFailedRetry": "Algo deu errado. Tente novamente. Se falhar de novo, reinicie o OpenBiz.",
   "server.local.limitReached":
     "Você pode ter no máximo {limit} servidores neste computador. Exclua um para criar outro.",
   "server.local.deleteConfirmTitle": "Excluir {name}?",
   "server.local.deleteConfirmDescription":
-    "O OpenBot para o servidor e move os agentes, chats e arquivos dele para a lixeira.",
+    "O OpenBiz para o servidor e move os agentes, chats e arquivos dele para a lixeira.",
   "server.local.deleting": "Excluindo servidor…",
   "server.local.deletedTitle": "{name} excluído",
   "server.install.title": "Novo servidor em outro computador",
@@ -247,7 +247,7 @@ export const messages = {
   "server.plan.deletedOn": "Excluído em {date}",
   "server.plan.dialogTitle": "Não deixe seus agentes irem embora",
   "server.plan.dialogDescription":
-    "{name} parou porque o plano terminou. Em {date}, o OpenBot exclui os agentes, com todos os chats e arquivos.",
+    "{name} parou porque o plano terminou. Em {date}, o OpenBiz exclui os agentes, com todos os chats e arquivos.",
   "server.plan.dialogDaysLeft": {
     one: "Falta {count} dia",
     other: "Faltam {count} dias",
@@ -283,13 +283,13 @@ export const messages = {
   "server.settings.identityLocalOnly":
     "O nome e o logotipo deste servidor só podem ser alterados no computador que o executa.",
   "server.settings.publicationLocalOnly": "Só o servidor local pode alterar a publicação.",
-  "server.compatibility.versionMismatchTitle": "Versões diferentes do OpenBot em {name}",
+  "server.compatibility.versionMismatchTitle": "Versões diferentes do OpenBiz em {name}",
   "server.compatibility.versionMismatchDescription":
     "A conexão usa o protocolo {protocol}. Alguns recursos mais recentes podem estar indisponíveis. Cliente {clientVersion}; computador anfitrião {hostVersion}.",
   "server.compatibility.versionMismatchUpdateHostDescription":
-    "Atualize o OpenBot em {name} para usar todos os recursos. A conexão usa o protocolo {protocol}. Cliente {clientVersion}; computador anfitrião {hostVersion}.",
+    "Atualize o OpenBiz em {name} para usar todos os recursos. A conexão usa o protocolo {protocol}. Cliente {clientVersion}; computador anfitrião {hostVersion}.",
   "server.compatibility.versionMismatchUpdateClientDescription":
-    "Atualize este app OpenBot para usar todos os recursos. A conexão usa o protocolo {protocol}. Cliente {clientVersion}; computador anfitrião {hostVersion}.",
+    "Atualize este app OpenBiz para usar todos os recursos. A conexão usa o protocolo {protocol}. Cliente {clientVersion}; computador anfitrião {hostVersion}.",
   "server.connection.failedTitle": "A conexão falhou",
   "server.connection.failedDescription":
     "Não foi possível conectar a este servidor. Verifique se o computador anfitrião está online e tente novamente.",
@@ -307,7 +307,7 @@ export const messages = {
   "server.settings.desktopTitle": "Área de trabalho remota",
   "server.settings.desktopDescription": "Configure ou conecte-se à área de trabalho deste servidor.",
   "server.settings.storageTitle": "Armazenamento",
-  "server.settings.storageDescription": "Veja o que o OpenBot mantém no disco deste servidor e libere espaço.",
+  "server.settings.storageDescription": "Veja o que o OpenBiz mantém no disco deste servidor e libere espaço.",
   "server.settings.hostedSitesTitle": "Sites",
   "server.settings.hostedSitesDescription":
     "Os sites estáticos que os agentes deste servidor publicaram em openbot.site.",
@@ -345,9 +345,9 @@ export const messages = {
   "server.settings.nameTooLong": "Use no máximo {limit} caracteres.",
   "server.settings.actionFailedTitle": "Falha na ação do servidor",
   "server.settings.actionFailed": "A ação do servidor falhou.",
-  "server.settings.imageReadFailed": "O OpenBot não conseguiu ler esta imagem.",
+  "server.settings.imageReadFailed": "O OpenBiz não conseguiu ler esta imagem.",
   "server.settings.copyFailedTitle": "Falha ao copiar",
-  "server.settings.copyFailed": "O OpenBot não conseguiu copiar este valor.",
+  "server.settings.copyFailed": "O OpenBiz não conseguiu copiar este valor.",
   "server.settings.unavailableTitle": "Configurações do servidor indisponíveis",
   "server.settings.reset": "Redefinir",
   "server.settings.unsavedChanges": "Alterações não salvas",
@@ -395,7 +395,7 @@ export const messages = {
   "server.settings.appearanceColorOption": "Cor do servidor: {color}",
   "server.settings.appearanceReset": "Redefinir forma e cor",
   "server.settings.access": "Acesso",
-  "server.companySignIn.desktopOnly": "Configure o login único no app OpenBot para computador.",
+  "server.companySignIn.desktopOnly": "Configure o login único no app OpenBiz para computador.",
   "server.settings.publish": "Publicar este servidor",
   "server.settings.published": "Servidor publicado",
   "server.settings.setUpDesktopTitle": "Configurar área de trabalho remota",
@@ -523,7 +523,7 @@ export const messages = {
   "server.settings.restartTitle": "Reiniciar",
   "server.settings.restarting": "Reiniciando…",
   "server.settings.restartedTitle": "{name} está reiniciando",
-  "server.settings.restartHiddenDescription": "O OpenBot se reconecta automaticamente quando o servidor voltar.",
+  "server.settings.restartHiddenDescription": "O OpenBiz se reconecta automaticamente quando o servidor voltar.",
   "server.settings.restartHide": "Ocultar",
   "server.settings.restartProgressTitle": "Reiniciando {name}",
   "server.settings.restartProgressDescription":
@@ -614,7 +614,7 @@ export const messages = {
   "server.desktop.connectionUnavailable": "Conexão indisponível",
   "server.desktop.hostOffline": "O computador anfitrião está offline",
   "server.desktop.hostOfflineDescription": "Reconecte-se ao computador anfitrião antes de abrir sua área de trabalho.",
-  "server.desktop.hostUpdateDescription": "Atualize o OpenBot no computador anfitrião para usar o controle remoto.",
+  "server.desktop.hostUpdateDescription": "Atualize o OpenBiz no computador anfitrião para usar o controle remoto.",
   "server.desktop.serviceAvailable": "Serviço disponível",
   "server.desktop.serviceNotReady": "Serviço ainda não pronto",
   "server.desktop.serviceNotReadyDescription":
@@ -629,7 +629,7 @@ export const messages = {
   "server.desktop.accessMembers": "Todos os membros",
   "server.desktop.askLabel": "Perguntar neste computador",
   "server.desktop.askDescription":
-    "Cada sessão espera até uma pessoa neste computador permitir. Sem resposta em 30 segundos, o OpenBot recusa.",
+    "Cada sessão espera até uma pessoa neste computador permitir. Sem resposta em 30 segundos, o OpenBiz recusa.",
   "server.desktop.activeTitle": "Sessões de área de trabalho remota ativas: {active}",
   "server.desktop.activeDescription": "Encerra cada sessão agora. Os membros podem pedir de novo.",
   "server.desktop.stopAll": "Parar todo o controle remoto",
@@ -641,9 +641,9 @@ export const messages = {
   "server.settings.providersSwitchNote": "Mude para {name} para gerenciar seus provedores de IA.",
   "server.settings.providersSwitch": "Mudar para este servidor",
   "server.settings.updatesTitle": "Atualizações",
-  "server.settings.updatesDescription": "Atualize o OpenBot no computador que executa este servidor.",
-  "server.update.hostTitle": "OpenBot em {name}",
-  "server.update.version": "OpenBot {version}",
+  "server.settings.updatesDescription": "Atualize o OpenBiz no computador que executa este servidor.",
+  "server.update.hostTitle": "OpenBiz em {name}",
+  "server.update.version": "OpenBiz {version}",
   "server.update.status.idle": "Busque atualizações para encontrar a versão mais recente.",
   "server.update.status.checking": "Buscando atualizações…",
   "server.update.status.available": "{version} está disponível.",
@@ -651,11 +651,11 @@ export const messages = {
   "server.update.status.downloadingUnknown": "Baixando {version}…",
   "server.update.status.ready": "{version} foi baixada.",
   "server.update.status.installing": "{name} está reiniciando para instalar a atualização.",
-  "server.update.status.upToDate": "O OpenBot está atualizado em {name}.",
+  "server.update.status.upToDate": "O OpenBiz está atualizado em {name}.",
   "server.update.status.checkFailed": "{name} não conseguiu buscar atualizações. Tente novamente.",
   "server.update.status.downloadFailed": "{name} não conseguiu baixar a atualização. Tente novamente.",
   "server.update.status.installFailed":
-    "{name} não conseguiu instalar a atualização. Verifique se nenhum outro usuário desse computador está executando o OpenBot e tente novamente.",
+    "{name} não conseguiu instalar a atualização. Verifique se nenhum outro usuário desse computador está executando o OpenBiz e tente novamente.",
   "server.update.releaseCheckFailed":
     "{name} não conseguiu ler o feed de versões. Verifique a conexão de rede do computador anfitrião e tente de novo.",
   "server.update.releaseUnavailable":
@@ -666,13 +666,13 @@ export const messages = {
   "server.update.path.hosted":
     "O serviço hospedado baixa atualizações em segundo plano. Uma atualização baixada inicia na próxima inicialização do servidor. Aguarde o trabalho ativo terminar antes de parar e retomar o servidor. Se ele continuar em uma versão antiga, contate o administrador do computador anfitrião.",
   "server.update.path.system":
-    "No computador anfitrião, execute sudo openbot update para instalar a versão mais recente. Este comando interrompe o OpenBot. Aguarde o trabalho ativo terminar primeiro. Downloads automáticos são instalados na próxima inicialização.",
+    "No computador anfitrião, execute sudo openbot update para instalar a versão mais recente. Este comando interrompe o OpenBiz. Aguarde o trabalho ativo terminar primeiro. Downloads automáticos são instalados na próxima inicialização.",
   "server.update.path.container":
-    "No computador anfitrião do Docker, baixe a nova imagem do OpenBot e crie o contêiner de novo com os mesmos volumes de dados. Aguarde o trabalho ativo terminar primeiro. Mantenha os volumes existentes para preservar seus dados.",
+    "No computador anfitrião do Docker, baixe a nova imagem do OpenBiz e crie o contêiner de novo com os mesmos volumes de dados. Aguarde o trabalho ativo terminar primeiro. Mantenha os volumes existentes para preservar seus dados.",
   "server.update.path.manual":
-    "Esta instalação não pode se substituir. Peça ao administrador do computador anfitrião para instalar a versão compatível de github.com/nightly-labs/openbot/releases. Mantenha os dados existentes do OpenBot.",
+    "Esta instalação não pode se substituir. Peça ao administrador do computador anfitrião para instalar a versão compatível de github.com/nightly-labs/openbot/releases. Mantenha os dados existentes do OpenBiz.",
   "server.update.path.unavailable":
-    "Esta é uma compilação de desenvolvimento. Use uma versão instalada do OpenBot para verificar atualizações.",
+    "Esta é uma compilação de desenvolvimento. Use uma versão instalada do OpenBiz para verificar atualizações.",
   "server.update.check": "Buscar atualizações",
   "server.update.start": "Atualizar quando ocioso",
   "server.update.restartNow": "Reiniciar agora",
@@ -682,7 +682,7 @@ export const messages = {
   "server.update.requestedBy": "{member} solicitou esta atualização.",
   "server.update.automatic": "{name} instala atualizações automaticamente.",
   "server.update.autoDownloadTitle": "Baixar atualizações automaticamente",
-  "server.update.autoDownloadDescription": "{name} baixa cada nova versão do OpenBot quando ela é lançada.",
+  "server.update.autoDownloadDescription": "{name} baixa cada nova versão do OpenBiz quando ela é lançada.",
   "server.update.autoInstallTitle": "Instalar atualizações automaticamente",
   "server.update.autoInstallDescription":
     "{name} reinicia para aplicar uma atualização baixada quando seus agentes estão ociosos. Os membros são desconectados por um breve período e se reconectam automaticamente.",
@@ -693,31 +693,31 @@ export const messages = {
   "server.update.waitingFor": "Aguardando {reasons}.",
   "server.update.disabledTitle": "As atualizações remotas estão desativadas",
   "server.update.disabledDescription":
-    "O usuário de {name} desativou as atualizações por membros do servidor. Peça que atualize o OpenBot ou que abra Configurações > Atualizações nesse computador e ative “Permitir atualizações por membros do servidor”.",
+    "O usuário de {name} desativou as atualizações por membros do servidor. Peça que atualize o OpenBiz ou que abra Configurações > Atualizações nesse computador e ative “Permitir atualizações por membros do servidor”.",
   "server.update.managedTitle": "Um Host Manager controla as atualizações",
   "server.update.managedDescription":
     "O OpenBot Host Manager atualiza {name}. Entre em contato com o administrador do computador anfitrião.",
   "server.update.unsupportedTitle": "{name} não pode se atualizar sozinho",
   "server.update.unsupportedDescription":
-    "Esta compilação do OpenBot não tem um atualizador. Instale uma nova versão em {name}.",
+    "Esta compilação do OpenBiz não tem um atualizador. Instale uma nova versão em {name}.",
   "server.update.restarting": "Reiniciando…",
   "server.update.loadFailed": "O status da atualização de {name} não foi carregado.",
   "server.update.hostAction": "Atualizar anfitrião",
-  "server.update.dialog.offerTitle": "Atualizar {name} para o OpenBot {version}",
+  "server.update.dialog.offerTitle": "Atualizar {name} para o OpenBiz {version}",
   "server.update.dialog.offerDescription":
-    "{name} usa o OpenBot {current}. Primeiro ele baixa a atualização e depois reinicia.",
+    "{name} usa o OpenBiz {current}. Primeiro ele baixa a atualização e depois reinicia.",
   "server.update.dialog.offerReadyDescription":
-    "{name} usa o OpenBot {current}. A atualização foi baixada. {name} reinicia para instalá-la.",
+    "{name} usa o OpenBiz {current}. A atualização foi baixada. {name} reinicia para instalá-la.",
   "server.update.dialog.progressTitle": "Atualizando {name}",
   "server.update.dialog.progressDescription": "{time} · Você pode ocultar esta janela.",
-  "server.update.dialog.doneTitle": "{name} está no OpenBot {version}",
+  "server.update.dialog.doneTitle": "{name} está no OpenBiz {version}",
   "server.update.dialog.doneDescription": "A atualização levou {time}.",
   "server.update.dialog.failedTitle": "{name} não foi atualizado",
   "server.update.dialog.restartFailed":
     "{name} não voltou a ficar online. Verifique o computador anfitrião e tente novamente.",
-  "server.update.dialog.notInstalled": "{name} reiniciou com o OpenBot {current}. Tente a atualização novamente.",
+  "server.update.dialog.notInstalled": "{name} reiniciou com o OpenBiz {current}. Tente a atualização novamente.",
   "server.update.dialog.steps": "Etapas da atualização",
-  "server.update.dialog.downloadStep": "Baixar o OpenBot {version}",
+  "server.update.dialog.downloadStep": "Baixar o OpenBiz {version}",
   "server.update.dialog.downloadPending": "Os agentes continuam trabalhando durante o download.",
   "server.update.dialog.downloadPreparing": "Preparando o download…",
   "server.update.dialog.downloadRunning": "{progress} · Os agentes continuam trabalhando.",
@@ -726,10 +726,10 @@ export const messages = {
   "server.update.dialog.restartPending": "Os membros perdem a conexão por cerca de um minuto.",
   "server.update.dialog.restartWaiting": "Aguardando a conclusão de {reasons}.",
   "server.update.dialog.restartSoon": "A reinicialização começa em instantes.",
-  "server.update.dialog.restartRunning": "Iniciando o OpenBot {version}…",
+  "server.update.dialog.restartRunning": "Iniciando o OpenBiz {version}…",
   "server.update.dialog.onlineStep": "Online novamente",
   "server.update.dialog.onlinePending": "Os membros se reconectam automaticamente.",
-  "server.update.dialog.onlineDone": "No OpenBot {version} após {time}.",
+  "server.update.dialog.onlineDone": "No OpenBiz {version} após {time}.",
   "server.update.dialog.waitIdle": "Aguardar até os agentes ficarem ociosos",
   "server.update.dialog.waitIdleDescription":
     "A reinicialização aguarda a conclusão dos turnos de agente e das execuções de rotina.",
@@ -755,15 +755,15 @@ export const messages = {
   "server.update.reason.fileTransfer": "uma transferência de arquivo",
   "server.update.reason.browserControl": "controle do navegador por um agente",
   "server.update.reason.updateOperation": "outra etapa da atualização",
-  "server.update.reason.initialization": "a inicialização do OpenBot",
+  "server.update.reason.initialization": "a inicialização do OpenBiz",
   "server.update.reason.openQuestion": "uma resposta à pergunta de um agente",
   "server.update.reason.other": "outros trabalhos",
   "server.restartNotice.waitingTitle": "{name} reinicia para instalar uma atualização",
-  "server.restartNotice.waitingVersionTitle": "{name} reinicia para instalar o OpenBot {version}",
+  "server.restartNotice.waitingVersionTitle": "{name} reinicia para instalar o OpenBiz {version}",
   "server.restartNotice.waitingDescription":
-    "A reinicialização aguarda os agentes ficarem ociosos. Você será desconectado por um breve período, e o OpenBot se reconectará automaticamente.",
+    "A reinicialização aguarda os agentes ficarem ociosos. Você será desconectado por um breve período, e o OpenBiz se reconectará automaticamente.",
   "server.restartNotice.restartingTitle": "{name} está reiniciando para instalar uma atualização",
-  "server.restartNotice.restartingDescription": "O OpenBot se reconecta automaticamente quando {name} volta.",
+  "server.restartNotice.restartingDescription": "O OpenBiz se reconecta automaticamente quando {name} volta.",
   "server.restartNotice.backTitle": "{name} está online novamente",
   "server.settings.personalityTitle": "Personalidade",
   "server.settings.personalityDescription": "Escolha como os agentes deste servidor falam com você.",
