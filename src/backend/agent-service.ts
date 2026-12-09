@@ -8469,6 +8469,18 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       : (this.#tasks.threadForDelivery(deliveryId) ?? this.messaging.threadForDelivery(deliveryId));
   }
 
+  openBizResume(agentIds: readonly string[] = this.listAgents().map((agent) => agent.id)): void {
+    this.#drain.scheduleDrains([...agentIds]);
+  }
+
+  openBizActiveTurns(): { agentId: string; turnId: string }[] {
+    const turns: { agentId: string; turnId: string }[] = [];
+    for (const [agentId, snapshot] of this.#conversation.activeSnapshots()) {
+      if (snapshot.activeTurnId) turns.push({ agentId, turnId: snapshot.activeTurnId });
+    }
+    return turns;
+  }
+
   interrupt(agentId: string, turnId: string, executionThreadId?: string): Effect.Effect<void, AgentLifecycleFailed> {
     return Effect.suspend(() => {
       if (!executionThreadId) this.#stoppedTurns.set(agentId, turnId);

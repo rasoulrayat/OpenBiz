@@ -12,6 +12,7 @@ import {
 import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
 import { redactText } from "@openbot/logging";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgents, TeamApiLiveVoice } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
@@ -115,6 +116,7 @@ export async function routeLiveVoice(
   )
     throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireAgentLevel(context, input.agentId, "chat");
+  requireOpenBizAgentUse(member, input.agentId);
   if (!options.hasEventConnection(sessionId, member.id))
     throw new HttpError(409, sourceText("error.voice.live.disconnected"));
   let session: VoiceLiveSession;

@@ -53,6 +53,7 @@ import {
   type UsageLimitContinuation,
 } from "../mailbox-store";
 import type { ModelTextMask } from "../mcp-redaction";
+import { openBizRunEnded, openBizRunStarted } from "../openbiz/upstream-hooks";
 import { perfCount } from "../perf-probe-hooks";
 import {
   type AppServerNotification,
@@ -2082,6 +2083,12 @@ export class TurnLifecycle {
           taskReports: unprompted ? startedTaskReports(params) : new Map(),
         });
         this.#traces.begin(turnId, new Date().toISOString());
+        openBizRunStarted(
+          agentId,
+          turnId,
+          starting?.sender.kind === "user" ? (this.#mailbox.senderMember(starting.messageId)?.id ?? null) : null,
+          this.#hooks.turnModel(agentId, turnId),
+        );
         const publicThreadId = this.#conversation.publicThreadId(agentId, threadId);
         const reportsKey = `${agentId}\u0000${publicThreadId}`;
         const reports = this.#unreadReports.get(reportsKey);
@@ -3159,6 +3166,7 @@ export class TurnLifecycle {
       this.#keepStopNote(agentId, threadId, turnId, status);
       const toolOutcomes = this.#traces.toolOutcomes(turnId);
       const trace = this.#traces.take(turnId, new Date().toISOString());
+      this.#reportOpenBizRun(agentId, turnId, trace?.startedAt ?? null);
       this.#showFinishedReplies(this.#replyMask.finishTurn(turnId));
       const noUpdateSteps = this.#noUpdateSteps.get(turnId);
       this.#noUpdateSteps.delete(turnId);
@@ -4876,6 +4884,22 @@ export class TurnLifecycle {
       });
     } else if (item.type === "agentMessage")
       this.#traces.observe(turnId, item.id, item.phase === "commentary" ? "reasoning" : "message", { completed });
+  }
+
+  #reportOpenBizRun(agentId: string, turnId: string, startedAt: string | null): void {
+    try {
+      const since = new Date((startedAt ? Date.parse(startedAt) : Date.now()) - TURN_USAGE_MARGIN_MS).toISOString();
+      const usage = this.#store.database.usage;
+      openBizRunEnded(
+        agentId,
+        turnId,
+        this.#hooks.turnModel(agentId, turnId),
+        usage.readTurn(agentId, turnId, since).map((entry) => entry.tokens),
+        usage.readTurnTotals(agentId, turnId, since)?.costUsd ?? null,
+      );
+    } catch (error) {
+      logger.warn("OpenBiz could not record the usage of a turn.", { error });
+    }
   }
 
   #attachTrace(

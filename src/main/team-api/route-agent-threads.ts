@@ -30,6 +30,7 @@ import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@openbot/contrac
 import { sourceText } from "@openbot/i18n/source";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import { requireOpenBizAgentUse } from "../openbiz-member-gate";
 import type { TeamApiAgentTasks } from "./dependencies";
 import { HttpError } from "./http-error";
 import { countSentMessage, type RouteOutcome, type TeamApiRequestContext } from "./request-context";
@@ -113,6 +114,7 @@ export async function routeAgentThreadFiles(
   if (hiddenAgentIds.has(agentId)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireListedAgent(tasks, agentId);
   requireAgentLevel(context, agentId, "chat");
+  requireOpenBizAgentUse(member, agentId);
   const message = {
     agentId,
     text: stringField(body, "text", true, INPUT_LIMITS.messageText),
@@ -162,6 +164,7 @@ export async function routeAgentThreadReplies(
   if (hiddenAgentIds.has(agentId)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireListedAgent(tasks, agentId);
   requireAgentLevel(context, agentId, "chat");
+  requireOpenBizAgentUse(member, agentId);
   const message = {
     agentId,
     taskId: stringField(body, "taskId"),
