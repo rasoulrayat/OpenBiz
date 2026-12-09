@@ -44,6 +44,7 @@ export interface OpenBizDashboardHooks {
   readonly refresh: () => void;
   readonly stopSet: (scope: StopScope, targetId: string | null) => Promise<void>;
   readonly policyChanged: () => void;
+  readonly createInvite?: ((role: "admin" | "member") => Promise<string>) | undefined;
 }
 
 export interface OpenBizDashboardOptions {
@@ -106,6 +107,8 @@ const priceBody = z.strictObject({
 });
 const proposalBody = z.strictObject({ proposalId: z.string().min(1).max(100), approve: z.boolean() });
 const seedId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+const inviteBody = z.strictObject({ role: z.enum(["admin", "member"]) });
+
 const seedBody = z
   .strictObject({ rep1: seedId, rep2: seedId, manager: seedId })
   .refine((ids) => new Set([ids.rep1, ids.rep2, ids.manager]).size === 3);
@@ -327,6 +330,15 @@ export async function startOpenBizDashboard(options: OpenBizDashboardOptions): P
       hooks.policyChanged();
       return { status: 200, body: { ok: true, summary } };
     };
+    const createInvite = hooks.createInvite;
+    if (createInvite) {
+      mutations["/api/test-invite"] = async (raw, actor) => {
+        const body = parseBody(inviteBody, raw);
+        if (actor.role !== "owner") return refusal("openbiz.admin_only");
+        const inviteToken = await createInvite(body.role);
+        return { status: 200, body: { ok: true, inviteToken } };
+      };
+    }
   }
 
   const handleApi = async (

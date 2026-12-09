@@ -3084,7 +3084,15 @@ export async function createApplicationServices({
   if (!localServerChild) {
     const members = () => (teamStore.configured ? teamStore.listMembers() : []);
     const userDataPath = app.getPath("userData");
-    const openBiz = await startOpenBizHost({ userDataPath, members, ...openBizAgentCallbacks(service), logger });
+    const createInvite = (role: "admin" | "member") =>
+      runCauseEffect(teamStore.createInvite(role)).then((invite) => invite.token);
+    const openBiz = await startOpenBizHost({
+      userDataPath,
+      members,
+      createInvite,
+      ...openBizAgentCallbacks(service),
+      logger,
+    });
     teardown.push(TEARDOWN_ORDER.openBiz, "OpenBiz", () => openBiz.close());
   }
   nearHost.serverId = () => teamStore.getIdentity()?.serverId ?? null;
