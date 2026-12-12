@@ -1,5 +1,5 @@
 import { isOpenBillingStatus } from "@openbot/contracts/billing";
-import { DEFAULT_TEAM_MEMBER_LIMIT, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { InviteSummary, TeamInviteSummary, TeamPresenceMember, TeamRole } from "@openbot/contracts/ipc";
 import {
   LICENSE_INCLUDED_USERS,
@@ -163,7 +163,8 @@ export function createServerMembersSection(
       panels.invite.result && !panels.invite.result.permanent && Date.parse(panels.invite.result.expiresAt) <= now(),
     );
   const activeMembers = createMemo(() => props.members.filter((member) => !member.disabled));
-  const memberLimit = () => (permanentSupported() ? (props.server.memberLimit ?? DEFAULT_TEAM_MEMBER_LIMIT) : null);
+  // OpenBiz is self-hosted with no billing plan: the hard cap is INPUT_LIMITS.teamMembers, not the starter-plan 3.
+  const memberLimit = () => (permanentSupported() ? (props.server.memberLimit ?? INPUT_LIMITS.teamMembers) : null);
   const membersFull = () => {
     const limit = memberLimit();
     return limit !== null && activeMembers().length >= limit;
@@ -652,7 +653,7 @@ export function createServerMembersSection(
             </Show>
             <Show when={inviteBlocked()}>
               <Text variant="caption" tone="muted" class="server-settings-invite-hint">
-                {t("server.invite.full", { count: memberLimit() ?? DEFAULT_TEAM_MEMBER_LIMIT })}
+                {t("server.invite.full", { count: memberLimit() ?? INPUT_LIMITS.teamMembers })}
               </Text>
             </Show>
             <Show

@@ -114,6 +114,7 @@ src/backend/database/agent-usage.ts :: openBizSideUsage(
 src/main/team-api-server.ts :: openBizVisibleAgents(
 src/main/team-api-server.ts :: watchOpenBizAccess(
 src/main/team-store.ts :: INPUT_LIMITS.teamMembers
+src/renderer/src/features/servers/ServerMembersSection.tsx :: INPUT_LIMITS.teamMembers
 src/backend/openbiz/usage.ts :: :free
 src/main/application-services.ts :: startOpenBizHost(
 src/main/application-services.ts :: openBiz: 110.75
