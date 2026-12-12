@@ -5,6 +5,7 @@ import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-
 import { createOpenBotLogger } from "@openbot/logging";
 import type { AgentUsage } from "../database/agent-usage";
 import type { ProviderSession } from "../database/provider-sessions";
+import { openBizSideUsage } from "../openbiz/upstream-hooks";
 import { getRecord, getString } from "../protocol";
 
 const logger = createOpenBotLogger("usage-collection");
@@ -201,6 +202,7 @@ export function sideSessionUsageObserver(
   return ({ method, params }) => {
     try {
       collectProviderUsage(usage, { id: agentId, model }, session, method, params);
+      if (method === "thread/tokenUsage/updated" || method === "openbot/usage") openBizSideUsage(usage, session);
     } catch (error) {
       logger.warn("Could not save the usage of a side session.", { kind, provider, error });
     }

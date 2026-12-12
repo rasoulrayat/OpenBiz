@@ -22,13 +22,13 @@ export const OPENBIZ_DASHBOARD_TEXT = {
   stopOfAgent: "Agent",
   accessTitle: "Who may use which agent",
   accessHelp:
-    "Tick a box to let a user talk to an agent. Owners and admins may always use every agent. A user without a tick is refused.",
+    "Choose who the agent acts for, then tick that user's box. Other users cannot share this agent. Owners and admins retain access.",
   user: "User",
   agent: "Agent",
   always: "always",
   actsForTitle: "Whose data each agent sees",
   actsForHelp:
-    "An agent acts for one person. It sees only that person's companies, deals and leads. With nobody chosen, it sees no sales data.",
+    "Changing the owner clears user access. Use a separate agent for each rep. Existing chat history stays with the agent.",
   actsFor: "Acts for",
   nobody: "Nobody",
   limitsTitle: "Limits",
@@ -277,6 +277,7 @@ function renderAccess() {
     ...snap.agents.map((agent) => {
       const item = allowed.get(member.id + "|" + agent.agentId);
       if (isManager(member)) return cell(el("span", { class: "muted", text: "✓ " + T.always }));
+      if (item?.reason === "owner_mismatch") return cell(el("span", { class: "muted", text: "—" }));
       const box = el("input", { type: "checkbox", checked: Boolean(item && item.allowed), "aria-label": memberName(member.id) + " / " + agentName(agent.agentId) });
       box.addEventListener("change", () => act("/api/access", { memberId: member.id, agentId: agent.agentId, allowed: box.checked }));
       return cell(box);

@@ -471,6 +471,7 @@ import { agentAccessLevel } from "./agent-access-store";
 import { LifecycleGate } from "./lifecycle-gate";
 import { listenLoopback } from "./listen-loopback";
 import { mcpAccessLevel } from "./mcp-access-store";
+import { openBizVisibleAgents, watchOpenBizAccess } from "./openbiz-member-gate";
 import { RemoteScreenError } from "./remote-screen-gateway";
 import { RemoteWorkflowError, remoteCall, toRemoteWorkflowError } from "./remote-service-effects";
 import { createAttachmentSizeCache, createAttachmentThumbhashCache } from "./team-api/attachment-sizes";
@@ -839,6 +840,7 @@ export class TeamApiServer {
   #agentListener: ((event: AgentEvent, memberId?: string) => void) | null = null;
   #sidebarLayoutListener: ((layout: SidebarLayoutSnapshot) => void) | null = null;
   #stopAgentAccessListener: (() => void) | null = null;
+  #stopOpenBizAccessListener: (() => void) | null = null;
   #stopMachineAlertListener: (() => void) | null = null;
   #stopLiveVoiceListener: (() => void) | null = null;
   #stopClientBrowserListener: (() => void) | null = null;
@@ -983,6 +985,10 @@ export class TeamApiServer {
     this.#sidebarLayoutListener = (layout) => this.#broadcastAgentEvent({ type: "sidebar-layout-changed", layout });
     this.#options.sidebarLayout.on("changed", this.#sidebarLayoutListener);
     this.#stopAgentAccessListener = this.#options.agentAccess?.subscribe(() => this.agentAccessChanged()) ?? null;
+    this.#stopOpenBizAccessListener = watchOpenBizAccess(() => {
+      this.#hiddenAgentIdsMemo = null;
+      this.agentAccessChanged();
+    });
     this.#stopMachineAlertListener =
       this.#options.machine?.subscribe((memberId, event) => {
         if (memberId) this.#sendMachineAlert(memberId, event);
@@ -1024,6 +1030,8 @@ export class TeamApiServer {
     this.#sidebarLayoutListener = null;
     this.#stopAgentAccessListener?.();
     this.#stopAgentAccessListener = null;
+    this.#stopOpenBizAccessListener?.();
+    this.#stopOpenBizAccessListener = null;
     this.#stopMachineAlertListener?.();
     this.#stopMachineAlertListener = null;
     this.#stopLiveVoiceListener?.();
@@ -3357,8 +3365,11 @@ export class TeamApiServer {
   agentLevel(member: AccessMember | string, agentId: string): AgentAccessLevel {
     const access = this.#options.agentAccess;
     const serverId = this.#options.store.getIdentity()?.serverId;
-    if (!access || !serverId) return "manage";
-    return agentAccessLevel(access.levels(serverId), this.#accessMember(member), agentId);
+    const resolved = this.#accessMember(member);
+    const visible = openBizVisibleAgents(resolved);
+    if (visible && !visible.has(agentId)) return "none";
+    const level = access && serverId ? agentAccessLevel(access.levels(serverId), resolved, agentId) : "manage";
+    return visible && level === "manage" ? "chat" : level;
   }
 
   #memberDashboardCards(
@@ -3383,9 +3394,13 @@ export class TeamApiServer {
     const resolved = this.#accessMember(member);
     const access = this.#options.agentAccess;
     const serverId = this.#options.store.getIdentity()?.serverId;
-    if (!access || !serverId || canAdministerServer(resolved.role)) return blocked;
-    const levels = access.levels(serverId);
-    for (const agent of agents) if (agentAccessLevel(levels, resolved, agent.id) === "none") blocked.add(agent.id);
+    if (canAdministerServer(resolved.role)) return blocked;
+    const visible = openBizVisibleAgents(resolved);
+    const levels = access && serverId ? access.levels(serverId) : undefined;
+    for (const agent of agents) {
+      if ((visible && !visible.has(agent.id)) || (levels && agentAccessLevel(levels, resolved, agent.id) === "none"))
+        blocked.add(agent.id);
+    }
     return blocked;
   }
 

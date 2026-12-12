@@ -108,6 +108,13 @@ src/backend/agent/turn-lifecycle.ts :: #reportOpenBizRun(
 src/backend/agent/tool-catalog.ts :: ...OPENBIZ_DYNAMIC_TOOLS
 src/backend/agent-service.ts :: openBizResume(
 src/backend/agent-service.ts :: openBizActiveTurns(
+src/backend/agent-service.ts :: openBizRestoreSideUsage(
+src/backend/agent/usage-collection.ts :: openBizSideUsage(
+src/backend/database/agent-usage.ts :: openBizSideUsage(
+src/main/team-api-server.ts :: openBizVisibleAgents(
+src/main/team-api-server.ts :: watchOpenBizAccess(
+src/main/team-store.ts :: INPUT_LIMITS.teamMembers
+src/backend/openbiz/usage.ts :: :free
 src/main/application-services.ts :: startOpenBizHost(
 src/main/application-services.ts :: openBiz: 110.75
 src/main/team-api/route-agent-conversation.ts :: requireOpenBizAgentUse(
@@ -155,7 +162,10 @@ Each other OpenBot file is taken as it comes. Git merges it. If Git cannot merge
 
 - The data gate checks OpenBiz tools. The built-in tools of an AI provider (shell, files, web) and MCP servers that a user adds do not go through the gate.
 - All agents run as the same Windows user. The gate is a rule in the app, not a wall in the operating system.
-- Access follows the owner of the agent, not the person who writes to it. A member with access to the agent of another member sees the rows of that agent's owner.
+- A rep needs both an explicit grant and ownership of the agent. Team API visibility also follows this rule. Use one agent per rep. Changing owners does not clear historical conversations. Owners and admins retain their management rights.
+- The usage ledger includes background provider work as separate receipts. They add cost and tokens without consuming another run. Startup reconciles the current UTC day. Side work is attributed to the agent owner.
+- OpenBiz has no billing plan, so the upstream starter-plan member limit of 3 does not apply. The hard cap is 100 members (`INPUT_LIMITS.teamMembers`).
+- Free OpenRouter models (model id ending `:free`) are priced at $0 in the usage ledger, not reported as unpriced.
 - An agent can send a message to the agent of another owner only when its own owner has access to that agent.
 - The dashboard token gives full owner rights. Keep it on the server.
 - The commit step of the sync script skips the pre-commit hook, because `typecheck:extension` of OpenBot fails at `v0.87.0`. The script runs its own tests before the commit.

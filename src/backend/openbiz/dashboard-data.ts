@@ -18,7 +18,7 @@ import { type ModelPrice, type RunRecord, type UsageSummary, utcDayOf } from "./
 
 export const DASHBOARD_DEFAULT_AUDIT_ROWS = 50;
 
-export type DashboardAccessReason = "role" | "grid_allow" | "grid_deny" | "default_deny";
+export type DashboardAccessReason = "role" | "grid_allow" | "grid_deny" | "default_deny" | "owner_mismatch";
 
 export interface DashboardAccessCell {
   readonly memberId: string;
@@ -88,11 +88,13 @@ export function dashboardAccessGrid(service: OpenBizService): DashboardAccessCel
       const grid = explicit.get(`${member.id}|${agent.agentId}`);
       const reason: DashboardAccessReason = isManagerRole(member.role)
         ? "role"
-        : grid === true
-          ? "grid_allow"
-          : grid === false
-            ? "grid_deny"
-            : "default_deny";
+        : agent.ownerMemberId !== member.id
+          ? "owner_mismatch"
+          : grid === true
+            ? "grid_allow"
+            : grid === false
+              ? "grid_deny"
+              : "default_deny";
       cells.push({
         memberId: member.id,
         agentId: agent.agentId,
@@ -147,6 +149,14 @@ export function dashboardSetAgentOwner(
 ): DashboardMutationResult {
   const refused = refuseNonManager(service, actor, "policy.agent_owner_set");
   if (refused) return refused;
+  if (service.policy.ownerOf(agentId) !== memberId) {
+    if (service.usage.liveRuns().some((run) => run.agentId === agentId))
+      return { ok: false, code: "openbiz.busy", message: "Wait for this agent to finish before changing its owner." };
+    for (const grant of service.policy.listAccess()) {
+      if (grant.agentId === agentId && grant.allowed)
+        service.policy.setAccess(grant.memberId, agentId, false, actor.id);
+    }
+  }
   service.policy.setAgentOwner(agentId, memberId, actor.id);
   return DONE;
 }
@@ -160,6 +170,8 @@ export function dashboardSetAccess(
 ): DashboardMutationResult {
   const refused = refuseNonManager(service, actor, "policy.access_set");
   if (refused) return refused;
+  if (allowed && service.policy.ownerOf(agentId) !== memberId)
+    return { ok: false, code: "openbiz.owner_mismatch", message: OPENBIZ_MESSAGES.noAccess };
   service.policy.setAccess(memberId, agentId, allowed, actor.id);
   return DONE;
 }

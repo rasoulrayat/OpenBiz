@@ -81,4 +81,31 @@ describe("openbiz usage ledger", () => {
     expect(summary.byMember.find((group) => group.key === TEST_REP_1)?.costUsd).toBeCloseTo(5.6);
     expect(runtime.usage.summary({ utcDay: "2026-12-10" }).totalRuns).toBe(0);
   });
+
+  it("treats free OpenRouter models as priced at zero, not unpriced", () => {
+    const { runtime, clock } = createSeededTestRuntime();
+    opened.push(runtime);
+    const at = clock.current.toISOString();
+    runtime.runStarted({
+      runId: "r-free",
+      agentId: TEST_AGENT_REP_1,
+      memberId: null,
+      model: "meta/muse-ember-1.1:free",
+      startedAt: at,
+    });
+    runtime.runEnded({
+      runId: "r-free",
+      agentId: TEST_AGENT_REP_1,
+      model: "meta/muse-ember-1.1:free",
+      inputTokens: 1000000,
+      outputTokens: 1000000,
+      cachedInputTokens: 0,
+      estimatedCostUsd: null,
+      endedAt: at,
+    });
+    expect(runtime.usage.run("r-free")).toMatchObject({ costUsd: 0, priced: true });
+    expect(
+      runtime.usage.summary({ utcDay: "2026-12-09" }).byModel.find((group) => group.key === "meta/muse-ember-1.1:free"),
+    ).toMatchObject({ runs: 1, unpricedRuns: 0, costUsd: 0 });
+  });
 });

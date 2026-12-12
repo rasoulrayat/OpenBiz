@@ -271,12 +271,18 @@ export class OpenBizPolicy {
     return this.#options.db.prepare("SELECT * FROM agent_access ORDER BY member_id, agent_id").all().map(decodeAccess);
   }
 
+  visibleAgentIds(memberId: string): ReadonlySet<string> {
+    const rows = this.#options.db
+      .prepare(
+        "SELECT x.agent_id FROM agent_access x JOIN agents a USING (agent_id) WHERE x.member_id = ? AND a.owner_member_id = x.member_id AND x.allowed = 1",
+      )
+      .all(memberId);
+    return new Set(rows.map((row) => rowText(row, "agent_id")));
+  }
+
   mayMemberUseAgent(member: OpenBizMember, agentId: string): OpenBizDecision {
     if (isManagerRole(member.role)) return { allow: true };
-    const row = this.#options.db
-      .prepare("SELECT allowed FROM agent_access WHERE member_id = ? AND agent_id = ?")
-      .get(member.id, agentId);
-    if (row && rowNumber(row, "allowed") === 1) return { allow: true };
+    if (this.visibleAgentIds(member.id).has(agentId)) return { allow: true };
     return { allow: false, code: "openbiz.no_access", message: OPENBIZ_MESSAGES.noAccess };
   }
 

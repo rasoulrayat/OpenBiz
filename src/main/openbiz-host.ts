@@ -28,6 +28,7 @@ export interface OpenBizHostAgent {
 }
 
 export interface OpenBizAgentCallbacks {
+  readonly restoreSideUsage?: () => void;
   readonly agents: () => readonly OpenBizHostAgent[];
   readonly interruptAgent: (agentId: string) => Promise<void>;
   readonly interruptAll: () => Promise<void>;
@@ -53,6 +54,7 @@ export interface OpenBizHost {
 
 export function openBizAgentCallbacks(agentService: AgentService): OpenBizAgentCallbacks {
   return {
+    restoreSideUsage: () => agentService.openBizRestoreSideUsage(),
     agents: () => agentService.listAgents().map((agent) => ({ id: agent.id, name: agent.name })),
     interruptAgent: async (agentId) => {
       const turns = agentService.openBizActiveTurns().filter((turn) => turn.agentId === agentId);
@@ -144,6 +146,12 @@ export async function startOpenBizHost(options: OpenBizHostOptions): Promise<Ope
   };
 
   mirror();
+
+  try {
+    options.restoreSideUsage?.();
+  } catch {
+    logger.warn("OpenBiz could not reconcile today's background usage.");
+  }
 
   const port = dashboardPort(options);
   let dashboard: OpenBizDashboard | null = null;

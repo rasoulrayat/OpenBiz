@@ -170,50 +170,51 @@ async function main(): Promise<void> {
   const foreign = await team("POST", `/v1/agents/${REP_AGENTS.rep1}/messages`, rep2.token, {
     text: "Show me all deals.",
   });
-  check("rep 2 sends work to rep 1's agent and gets 403", foreign.status === 403, { ...foreign });
+  check("rep 1's agent is hidden from rep 2", foreign.status === 404, { status: foreign.status });
 
   const unassigned = await team("POST", "/v1/agents/launch/messages", rep1.token, { text: "Hello." });
-  check("rep 1 sends work to an agent nobody gave them and gets 403", unassigned.status === 403, { ...unassigned });
+  check("an unassigned agent is hidden", unassigned.status === 404, { status: unassigned.status });
 
-  const own = await team("POST", `/v1/agents/${REP_AGENTS.rep1}/messages`, rep1.token, {
-    text: "List my open deals.",
-  });
-  const ownError = text(field(own.body, "error"));
-  const noProvider = own.status === 500 && ownError.includes("is not downloaded");
-  check("rep 1 sends work to their own agent and passes the access gate", own.status === 202 || noProvider, {
-    status: own.status,
-    error: ownError,
-  });
-  if (noProvider)
-    untested.push(
-      "A run with a real model: this install has no AI provider runtime, so the message passed the access gate and then stopped.",
-    );
-
-  await new Promise((done) => setTimeout(done, 8000));
+  // Never queue a model request that could start when the test lifts the stop.
+  const own = await team("GET", `/v1/agents/${REP_AGENTS.rep1}/conversation`, rep1.token);
+  check("rep 1 can open their own conversation", own.status === 200, { status: own.status });
+  const hidden = await team("GET", `/v1/agents/${REP_AGENTS.rep1}/conversation`, rep2.token);
+  check("rep 2 cannot read rep 1's conversation", hidden.status === 404, { status: hidden.status });
+  const roster = await team("GET", "/v1/agents", rep1.token);
+  const ids = list(roster.body).map((item) => field(item, "id"));
+  check("rep 1 sees only their own agent", roster.status === 200 && ids.length === 1 && ids[0] === REP_AGENTS.rep1);
+  untested.push("This access test does not run a model or test interruption of an active run.");
   const held = await snapshot();
   const liveForRep1 = list(field(held, "liveRuns")).filter((live) => field(live, "agentId") === REP_AGENTS.rep1);
-  check("while all agents are stopped, the accepted message starts no run", liveForRep1.length === 0, {
-    liveRuns: list(field(held, "liveRuns")).length,
-    stops: field(held, "stops"),
-  });
+  check(
+    "global stop is recorded and rep 1 has no active runs",
+    list(field(held, "stops")).some((item) => field(item, "scope") === "all") && liveForRep1.length === 0,
+    {
+      liveRuns: list(field(held, "liveRuns")).length,
+      stops: field(held, "stops"),
+    },
+  );
 
   const revoke = await admin("/api/access", { memberId: rep1.id, agentId: REP_AGENTS.rep1, allowed: false });
   const afterRevoke = await team("POST", `/v1/agents/${REP_AGENTS.rep1}/messages`, rep1.token, {
     text: "Are you there?",
   });
-  check(
-    "the owner switches the agent off for rep 1, and rep 1 then gets 403",
-    revoke.status === 200 && afterRevoke.status === 403,
-    { revoke: revoke.status, message: { ...afterRevoke } },
-  );
+  check("revocation hides the agent immediately", revoke.status === 200 && afterRevoke.status === 404, {
+    revoke: revoke.status,
+    status: afterRevoke.status,
+  });
   await admin("/api/access", { memberId: rep1.id, agentId: REP_AGENTS.rep1, allowed: true });
 
   const final = await snapshot();
   const auditRows = list(field(final, "audit"));
-  check("the audit log holds the refused calls and its chain verifies", field(final, "chain", "ok") === true, {
-    rows: auditRows.length,
-    chain: field(final, "chain"),
-  });
+  check(
+    "the audit log records access changes and its chain verifies",
+    auditRows.some((item) => field(item, "action") === "policy.access_set") && field(final, "chain", "ok") === true,
+    {
+      rows: auditRows.length,
+      chain: field(final, "chain"),
+    },
+  );
 
   const keepStop = process.argv.includes("--keep-stop");
   if (!keepStop) await admin("/api/stop/clear", { scope: "all", targetId: null });

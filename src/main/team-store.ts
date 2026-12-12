@@ -13,7 +13,7 @@ import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { avatarFileExtension, isAvatarMimeType, isValidAvatarImage } from "@openbot/contracts/avatar-images";
 import { type HostKeyHandover, hostKeyHandoverStatement } from "@openbot/contracts/host-key-handover";
-import { DEFAULT_TEAM_MEMBER_LIMIT, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { permanentInviteExpiresAt } from "@openbot/contracts/invite-links";
 import {
   type AvatarColor,
@@ -1678,8 +1678,10 @@ function requireNewMemberSeat(host: StoredTeam): void {
 }
 
 function requireMemberSeat(host: StoredTeam): void {
-  if (host.members.filter((member) => !member.disabled).length >= DEFAULT_TEAM_MEMBER_LIMIT) {
-    throw new TeamStoreError(sourceText("error.team.memberLimit", { limit: DEFAULT_TEAM_MEMBER_LIMIT }));
+  // OpenBiz is a self-hosted test with no billing plan, so the upstream
+  // starter-plan limit (3) does not apply. The hard cap is INPUT_LIMITS.teamMembers.
+  if (host.members.filter((member) => !member.disabled).length >= INPUT_LIMITS.teamMembers) {
+    throw new TeamStoreError(sourceText("error.team.memberLimit", { limit: INPUT_LIMITS.teamMembers }));
   }
 }
 

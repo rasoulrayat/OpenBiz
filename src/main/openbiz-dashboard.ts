@@ -19,6 +19,7 @@ import type { StopScope } from "../backend/openbiz/policy";
 import { seedDemoData } from "../backend/openbiz/seed";
 import type { OpenBizService } from "../backend/openbiz/service";
 import { openBizDashboardPage } from "./openbiz-dashboard-page";
+import { notifyOpenBizAccess } from "./openbiz-member-gate";
 
 export const OPENBIZ_DASHBOARD_DEFAULT_PORT = 3180;
 export const OPENBIZ_DASHBOARD_TOKEN_FILE = "dashboard-token.txt";
@@ -267,6 +268,7 @@ export async function startOpenBizDashboard(options: OpenBizDashboardOptions): P
       if (!knownAgent(body.agentId) || !knownMember(body.memberId)) throw new RequestRefused(400, "Bad request");
       const result = dashboardSetAgentOwner(service, actor, body.agentId, body.memberId);
       if (!result.ok) return refusal(result.code);
+      notifyOpenBizAccess();
       hooks.policyChanged();
       return DONE;
     },
@@ -275,6 +277,7 @@ export async function startOpenBizDashboard(options: OpenBizDashboardOptions): P
       if (!knownAgent(body.agentId) || !knownMember(body.memberId)) throw new RequestRefused(400, "Bad request");
       const result = dashboardSetAccess(service, actor, body.memberId, body.agentId, body.allowed);
       if (!result.ok) return refusal(result.code);
+      notifyOpenBizAccess();
       hooks.policyChanged();
       return DONE;
     },

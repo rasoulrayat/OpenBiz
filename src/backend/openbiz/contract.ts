@@ -49,6 +49,8 @@ export interface OpenBizRunEnd {
 }
 
 export interface OpenBizRuntime {
+  recordSideUsage(run: OpenBizRunEnd): void;
+  visibleAgentIds(memberId: string): ReadonlySet<string>;
   ownerOf(agentId: string): string | null;
   decideToolCall(call: OpenBizToolCall): OpenBizDecision;
   runNamedTool(call: OpenBizToolCall): OpenBizNamedToolResult | null;

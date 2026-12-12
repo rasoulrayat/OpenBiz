@@ -1,3 +1,4 @@
+import type { AgentUsage } from "../database/agent-usage";
 import { OPENBIZ_TOOL_NAMESPACE } from "./contract";
 import { openBizRuntime } from "./runtime";
 
@@ -63,6 +64,25 @@ export interface OpenBizTurnModelUsage {
   readonly cachedInput: number | null;
   readonly cacheCreation: number | null;
   readonly output: number | null;
+}
+
+export function openBizSideUsage(usage: AgentUsage, session?: { id: string; createdAt: string }): void {
+  const runtime = openBizRuntime();
+  if (!runtime) return;
+  const since = session?.createdAt ?? new Date().toISOString().slice(0, 10);
+  for (const record of usage.openBizSideUsage(since, session?.id)) {
+    const { tokens } = record;
+    runtime.recordSideUsage({
+      runId: `side:${record.agentId}:${record.recordId}`,
+      agentId: record.agentId,
+      model: record.model,
+      endedAt: record.occurredAt,
+      inputTokens: (tokens.uncachedInput ?? 0) + (tokens.cacheCreation ?? 0),
+      cachedInputTokens: tokens.cachedInput ?? 0,
+      outputTokens: tokens.output ?? 0,
+      estimatedCostUsd: record.estimatedCostUsd,
+    });
+  }
 }
 
 export function openBizRunEnded(

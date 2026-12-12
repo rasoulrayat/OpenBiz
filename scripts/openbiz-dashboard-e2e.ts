@@ -255,17 +255,19 @@ try {
     `hold ${service.turnHold(AGENT_A, REP)}, resume ${resumeCalls}`,
   );
 
+  const unbound = await post("/api/access", grant);
+  check("unassigned agent cannot be granted", unbound.status === 409, `status ${unbound.status}`);
+  const owner = await post("/api/owner", { agentId: AGENT_A, memberId: REP });
+  check("owner set", owner.status === 200 && service.policy.ownerOf(AGENT_A) === REP, `status ${owner.status}`);
   const access = await post("/api/access", grant);
   const afterAccess = await snapshot();
   const cell = recordList(afterAccess.accessGrid).find((item) => item.memberId === REP && item.agentId === AGENT_A);
   check(
     "access grant is in snapshot and turnHold",
-    access.status === 200 && cell?.allowed === true && service.turnHold(AGENT_A, REP) === null && resumeCalls === 1,
+    access.status === 200 && cell?.allowed === true && service.turnHold(AGENT_A, REP) === null && resumeCalls === 2,
     `status ${access.status}, hold ${service.turnHold(AGENT_A, REP)}, resume ${resumeCalls}`,
   );
 
-  const owner = await post("/api/owner", { agentId: AGENT_A, memberId: REP });
-  check("owner set", owner.status === 200 && service.policy.ownerOf(AGENT_A) === REP, `status ${owner.status}`);
   service.runStarted({
     runId: "run-live-b",
     agentId: AGENT_B,
@@ -330,6 +332,31 @@ try {
     parallelRuns: 1,
     dailySpendUsd: 2.5,
   });
+  const receipt = {
+    agentId: AGENT_A,
+    runId: "side:demo:finish",
+    model: "test-helper",
+    inputTokens: 24,
+    cachedInputTokens: 7,
+    outputTokens: 3,
+    estimatedCostUsd: 0.012,
+    endedAt: service.now().toISOString(),
+  };
+  const day = receipt.endedAt.slice(0, 10);
+  const beforeSide = service.usage.totals("member", REP, day);
+  service.recordSideUsage(receipt);
+  service.recordSideUsage(receipt);
+  const afterSide = service.usage.totals("member", REP, day);
+  const sideModel = service.usage.summary({ utcDay: day }).byModel.find((entry) => entry.key === receipt.model);
+  check(
+    "replayed helper usage adds cost once without an extra run",
+    afterSide.runsToday === beforeSide.runsToday &&
+      Math.abs(afterSide.spendTodayUsd - beforeSide.spendTodayUsd - 0.012) < 1e-9 &&
+      sideModel?.runs === 0 &&
+      sideModel.costUsd === 0.012 &&
+      service.usage.run(receipt.runId)?.cachedInputTokens === 7,
+    `runs ${afterSide.runsToday}, cost ${afterSide.spendTodayUsd}`,
+  );
   const price = await post("/api/price", {
     model: "local-model",
     inputUsdPerMtok: 1,

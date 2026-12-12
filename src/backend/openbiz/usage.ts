@@ -1,4 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
+import { withTransaction } from "../database/sqlite-transaction";
 import type { AuditLog } from "./audit";
 import type { OpenBizRunEnd, OpenBizRunStart } from "./contract";
 import { rowNumber, rowOptionalNumber, rowOptionalText, rowText, type SqlRow } from "./rows";
@@ -13,6 +14,8 @@ function utcDayOfIso(iso: string, fallback: Date): string {
 }
 
 const TOKENS_PER_PRICE_UNIT = 1_000_000;
+// Side-session receipts contribute cost and tokens, but do not consume another user run.
+const RUN_COUNT = "COUNT(CASE WHEN run_id NOT GLOB 'side:*' THEN 1 END)";
 
 export interface ModelPrice {
   readonly model: string;
@@ -164,6 +167,11 @@ export class UsageLedger {
     if (run.estimatedCostUsd !== null && Number.isFinite(run.estimatedCostUsd) && run.estimatedCostUsd >= 0) {
       return { costUsd: run.estimatedCostUsd, priced: true, source: "estimate" };
     }
+    // Free OpenRouter models ("...:free") cost nothing by definition.
+    // Without this they were reported as unpriced, which broke spend totals.
+    if (run.model !== null && run.model.endsWith(":free")) {
+      return { costUsd: 0, priced: true, source: "price_table" };
+    }
     const price = run.model === null ? null : this.modelPrice(run.model);
     if (!price) return { costUsd: 0, priced: false, source: "unpriced" };
     const cachedPrice = price.cachedInputUsdPerMtok ?? price.inputUsdPerMtok;
@@ -191,6 +199,44 @@ export class UsageLedger {
       target: run.runId,
       decision: "info",
       detail: { model: run.model },
+    });
+  }
+
+  recordSideUsage(run: OpenBizRunEnd, memberId: string | null): boolean {
+    const db = this.#options.db;
+    if (this.run(run.runId)) return false;
+    return withTransaction(db, () => {
+      const cost = this.costOf(run);
+      const result = db
+        .prepare(
+          "INSERT INTO runs (run_id,agent_id,member_id,model,started_at,utc_day,ended_at,input_tokens,output_tokens,cached_input_tokens,cost_usd,priced,cost_source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(run_id) DO NOTHING",
+        )
+        .run(
+          run.runId,
+          run.agentId,
+          memberId,
+          run.model,
+          run.endedAt,
+          utcDayOfIso(run.endedAt, this.#options.now()),
+          run.endedAt,
+          nonNegativeCount(run.inputTokens),
+          nonNegativeCount(run.outputTokens),
+          nonNegativeCount(run.cachedInputTokens),
+          cost.costUsd,
+          cost.priced ? 1 : 0,
+          cost.source,
+        );
+      if (!result.changes) return false;
+      this.#options.audit.append({
+        actorKind: "agent",
+        agentId: run.agentId,
+        memberId,
+        action: "usage.side_recorded",
+        target: run.runId,
+        decision: "info",
+        detail: { model: run.model, costUsd: cost.costUsd, priced: cost.priced },
+      });
+      return true;
     });
   }
 
@@ -242,7 +288,7 @@ export class UsageLedger {
     const column = scope === "agent" ? "agent_id" : "member_id";
     const today = this.#options.db
       .prepare(
-        `SELECT COUNT(*) AS runs, COALESCE(SUM(cost_usd), 0) AS cost_usd FROM runs WHERE ${column} = ? AND utc_day = ?`,
+        `SELECT ${RUN_COUNT} AS runs, COALESCE(SUM(cost_usd), 0) AS cost_usd FROM runs WHERE ${column} = ? AND utc_day = ?`,
       )
       .get(targetId, utcDay);
     const live = this.#options.db
@@ -260,7 +306,7 @@ export class UsageLedger {
     const grouped = (column: string): UsageGroup[] =>
       this.#options.db
         .prepare(
-          `SELECT ${column} AS group_key, COUNT(*) AS runs, SUM(CASE WHEN ended_at IS NULL THEN 1 ELSE 0 END) AS live_runs, COALESCE(SUM(cost_usd), 0) AS cost_usd, SUM(CASE WHEN ended_at IS NOT NULL AND priced = 0 THEN 1 ELSE 0 END) AS unpriced_runs FROM runs WHERE utc_day = ? GROUP BY ${column} ORDER BY cost_usd DESC, group_key`,
+          `SELECT ${column} AS group_key, ${RUN_COUNT} AS runs, SUM(CASE WHEN ended_at IS NULL THEN 1 ELSE 0 END) AS live_runs, COALESCE(SUM(cost_usd), 0) AS cost_usd, SUM(CASE WHEN ended_at IS NOT NULL AND priced = 0 THEN 1 ELSE 0 END) AS unpriced_runs FROM runs WHERE utc_day = ? GROUP BY ${column} ORDER BY cost_usd DESC, group_key`,
         )
         .all(utcDay)
         .map(decodeGroup);

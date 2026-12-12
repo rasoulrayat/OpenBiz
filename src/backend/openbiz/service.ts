@@ -160,6 +160,11 @@ export function createOpenBizRuntime(options: OpenBizRuntimeOptions): OpenBizSer
 
   return {
     store,
+    visibleAgentIds: (memberId) => policy.visibleAgentIds(memberId),
+    recordSideUsage: (run) => {
+      const memberId = policy.ownerOf(run.agentId);
+      if (usage.recordSideUsage(run, memberId)) policy.checkLimits(run.agentId, memberId, now());
+    },
     audit,
     policy,
     usage,

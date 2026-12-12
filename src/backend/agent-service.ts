@@ -432,6 +432,7 @@ import type { MessageDeleteAccess, MessageDeleteRefused } from "./message-delete
 import type { MessagePinRefused } from "./message-pins";
 import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging/messaging-threads";
 import type { NearWallet } from "./near-wallet";
+import { openBizSideUsage } from "./openbiz/upstream-hooks";
 import type { CustomProviderConfig } from "./opencode-config";
 import type { PasswordVault } from "./password-vault";
 import { canConfineProcesses } from "./process-confinement";
@@ -8467,6 +8468,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return assignment
       ? this.channels.store.context(assignment.channelId, assignment.agentId).threadId
       : (this.#tasks.threadForDelivery(deliveryId) ?? this.messaging.threadForDelivery(deliveryId));
+  }
+
+  openBizRestoreSideUsage(): void {
+    openBizSideUsage(this.#store.database.usage);
   }
 
   openBizResume(agentIds: readonly string[] = this.listAgents().map((agent) => agent.id)): void {

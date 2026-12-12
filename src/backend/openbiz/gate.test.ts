@@ -86,7 +86,15 @@ describe("openbiz dashboard data", () => {
     expect(dashboardSetStop(runtime, rep, "all", null, "x")).toMatchObject({ ok: false });
     expect(runtime.policy.listStops()).toEqual([]);
     expect(runtime.audit.list({ filter: { action: "dashboard.refused" } })).toHaveLength(2);
-    expect(dashboardSetAccess(runtime, manager, TEST_REP_1, "agent-rep-2", true)).toEqual({ ok: true, value: null });
+    expect(dashboardSetAccess(runtime, manager, TEST_REP_1, "agent-rep-2", true)).toMatchObject({
+      ok: false,
+      code: "openbiz.owner_mismatch",
+    });
+    // A grant saved before the ownership check must not open another rep's data.
+    runtime.policy.setAccess(TEST_REP_1, "agent-rep-2", true, TEST_MANAGER);
+    expect(runtime.mayMemberUseAgent(rep, "agent-rep-2").allow).toBe(false);
+    expect(runtime.turnHold("agent-rep-2", TEST_REP_1)).toBe("openbiz-no-access");
+    expect(dashboardSetAccess(runtime, manager, TEST_REP_1, TEST_AGENT_REP_1, true)).toEqual({ ok: true, value: null });
     const snapshot = dashboardSnapshot(runtime, manager, { auditRows: 5 });
     if (!snapshot.ok) throw new Error("expected a snapshot");
     expect(snapshot.value.members).toHaveLength(3);
@@ -94,14 +102,14 @@ describe("openbiz dashboard data", () => {
     expect(snapshot.value.accessGrid).toContainEqual({
       memberId: TEST_REP_1,
       agentId: "agent-rep-2",
-      allowed: true,
-      reason: "grid_allow",
+      allowed: false,
+      reason: "owner_mismatch",
     });
     expect(snapshot.value.accessGrid).toContainEqual({
       memberId: "member-rep-2",
       agentId: "agent-manager",
       allowed: false,
-      reason: "default_deny",
+      reason: "owner_mismatch",
     });
     expect(snapshot.value.audit).toHaveLength(5);
     expect(snapshot.value.chain.ok).toBe(true);
