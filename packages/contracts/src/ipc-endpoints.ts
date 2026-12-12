@@ -461,6 +461,18 @@ import type { HostSignalHomeSettings } from "./ipc-host-signal-home";
 import type { HostTimezoneSettings } from "./ipc-host-timezone";
 import type { HostTurnLimits, HostTurnLimitsInput } from "./ipc-host-turn-limits";
 import type {
+  OpenBizAccessInput,
+  OpenBizClearStopInput,
+  OpenBizLimitsInput,
+  OpenBizOwnerInput,
+  OpenBizPriceInput,
+  OpenBizProposalDto,
+  OpenBizProposalInput,
+  OpenBizSnapshotDto,
+  OpenBizStatusDto,
+  OpenBizStopInput,
+} from "./ipc-openbiz";
+import type {
   DeleteHostedSiteInput,
   HostedSiteList,
   HostedSiteSummary,
@@ -2320,6 +2332,17 @@ export const IPC_ENDPOINTS = {
     disconnect: request<string, void>()("remote-desktop:disconnect"),
     event: event<RemoteDesktopSession[]>()("remote-desktop:event"),
   },
+  openbiz: {
+    status: request<undefined, OpenBizStatusDto>()("openbiz:status"),
+    snapshot: request<undefined, OpenBizSnapshotDto>()("openbiz:snapshot"),
+    setLimits: request<OpenBizLimitsInput, void>()("openbiz:set-limits"),
+    setStop: request<OpenBizStopInput, void>()("openbiz:set-stop"),
+    clearStop: request<OpenBizClearStopInput, void>()("openbiz:clear-stop"),
+    setAccess: request<OpenBizAccessInput, void>()("openbiz:set-access"),
+    setOwner: request<OpenBizOwnerInput, void>()("openbiz:set-owner"),
+    setPrice: request<OpenBizPriceInput, void>()("openbiz:set-price"),
+    decideProposal: request<OpenBizProposalInput, OpenBizProposalDto>()("openbiz:decide-proposal"),
+  },
 } as const;
 
 export type IpcEndpoints = typeof IPC_ENDPOINTS;
@@ -2393,6 +2416,7 @@ export const IPC_GROUP_PATHS = {
   host: "host",
   events: "events",
   remoteDesktop: "remoteDesktop",
+  openbiz: "openbiz",
 } as const satisfies { readonly [Group in keyof IpcEndpoints]: string | null };
 
 export type IpcGroupName = keyof IpcEndpoints;

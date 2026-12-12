@@ -64,6 +64,9 @@ import {
   decodeHostUpdateEarlyAccess,
   decodeHostUpdateStatus,
   decodeHostVoiceModel,
+  decodeOpenBizProposal,
+  decodeOpenBizSnapshot,
+  decodeOpenBizStatus,
   decodeInstanceExportResult,
   decodeInstanceTransferPreview,
   decodeInstanceTransferResult,
@@ -1887,6 +1890,17 @@ const openbotApi: OpenBotDesktopApi = {
     selectDisplay: decodeVoid,
     disconnect: decodeVoid,
     event: decodeRemoteDesktopSessions,
+  }),
+  openbiz: bridgeGroup(IPC_ENDPOINTS.openbiz, {
+    status: decodeOpenBizStatus,
+    snapshot: decodeOpenBizSnapshot,
+    setLimits: decodeVoid,
+    setStop: decodeVoid,
+    clearStop: decodeVoid,
+    setAccess: decodeVoid,
+    setOwner: decodeVoid,
+    setPrice: decodeVoid,
+    decideProposal: decodeOpenBizProposal,
   }),
 };
 

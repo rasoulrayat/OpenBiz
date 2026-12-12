@@ -28,6 +28,7 @@ import {
   CalendarClock,
   Download,
   FlaskConical,
+  Gauge,
   Globe2,
   HardDrive,
   History,
@@ -68,6 +69,7 @@ import { serverHasEmailMultiAccount } from "../email/email-access";
 import type { EmailHost } from "../email/email-port";
 import { type ServerStorageOptions, ServerStoragePanel } from "../files/ServerStoragePanel";
 import { hostedPlanStorageGb } from "../files/storage-usage";
+import { createServerOpenBizDashboardSection } from "../openbiz/OpenBizDashboardSection";
 import { type HostProviderSettings, HostProviderSettingsPanel } from "../settings/ProviderSettingsSection";
 import type { HostClaudeUserSetupOptions, ProviderClaudeUserSetupSource } from "../settings/provider-claude-user-setup";
 import type {
@@ -200,6 +202,7 @@ export type ServerSettingsSection =
   | "members"
   | "roles"
   | "audit"
+  | "openbiz"
   | "desktop"
   | "storage"
   | "sites"
@@ -221,6 +224,7 @@ const sections = {
   members: { title: "server.settings.membersTitle", description: "server.settings.membersDescription" },
   roles: { title: "server.settings.rolesTitle", description: "server.settings.rolesDescription" },
   audit: { title: "server.settings.auditTitle", description: "server.settings.auditDescription" },
+  openbiz: { title: "server.settings.openBizTitle", description: "server.settings.openBizDescription" },
   desktop: { title: "server.settings.desktopTitle", description: "server.settings.desktopDescription" },
   storage: { title: "server.settings.storageTitle", description: "server.settings.storageDescription" },
   sites: { title: "server.settings.hostedSitesTitle", description: "server.settings.hostedSitesDescription" },
@@ -289,6 +293,7 @@ const NAV_SECTIONS: ReadonlyArray<{ value: Section; icon: typeof Settings; group
   { value: "members", icon: UsersRound, group: "server.settings.group.people" },
   { value: "roles", icon: ShieldCheck, group: "server.settings.group.people" },
   { value: "audit", icon: History, group: "server.settings.group.people" },
+  { value: "openbiz", icon: Gauge, group: "server.settings.group.people" },
   { value: "storage", icon: HardDrive, group: "server.settings.group.server" },
   { value: "updates", icon: RefreshCw, group: "server.settings.group.server" },
   { value: "desktop", icon: Monitor, group: "server.settings.group.server" },
@@ -425,6 +430,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
   const general = createServerGeneralSection(host);
   const roles = createServerRolesSection(host, () => section() === "roles" || section() === "members");
   const audit = createServerAuditSection(host, () => section() === "audit");
+  const openBiz = createServerOpenBizDashboardSection(host, () => section() === "openbiz");
   const agents = createServerAgentsSection(host, () => section() === "agents");
   const memory = createServerMemorySection(host);
 
@@ -445,6 +451,8 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         return roles.available();
       case "audit":
         return audit.available();
+      case "openbiz":
+        return openBiz.available();
       case "desktop":
         return remoteDesktopSection();
       case "storage":
@@ -580,6 +588,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         ownerTransfer.resetForServer();
         roles.resetForServer();
         audit.resetForServer();
+        openBiz.resetForServer();
         agents.resetForServer();
       }
       if (!editing) general.syncFromServer(name, logoUrl);
@@ -595,6 +604,13 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
 
   createEffect(
     () => section() === "audit" && !audit.available(),
+    (gone) => {
+      if (gone) setSection("members");
+    },
+  );
+
+  createEffect(
+    () => section() === "openbiz" && !openBiz.available(),
     (gone) => {
       if (gone) setSection("members");
     },
@@ -652,6 +668,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         value === "members" ||
         value === "roles" ||
         value === "audit" ||
+        value === "openbiz" ||
         value === "desktop" ||
         value === "storage" ||
         value === "sites" ||
@@ -844,6 +861,11 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         <Show when={audit.available()}>
           <Tabs.Content value="audit" class="settings-modal-tab-panel server-settings-panel" data-tab="audit">
             <audit.Panel />
+          </Tabs.Content>
+        </Show>
+        <Show when={openBiz.available()}>
+          <Tabs.Content value="openbiz" class="settings-modal-tab-panel server-settings-panel" data-tab="openbiz">
+            <openBiz.Panel />
           </Tabs.Content>
         </Show>
         <Show when={remoteDesktopSection()}>

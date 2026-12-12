@@ -76,6 +76,7 @@ export * from "./ipc-host-release";
 export * from "./ipc-host-signal-home";
 export * from "./ipc-host-timezone";
 export * from "./ipc-host-turn-limits";
+export * from "./ipc-openbiz";
 export * from "./ipc-host-update";
 export * from "./ipc-hosted-sites";
 export * from "./ipc-instance-transfer";

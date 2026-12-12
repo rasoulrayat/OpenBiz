@@ -52,6 +52,21 @@ export interface OpenBizHost {
   close(): Promise<void>;
 }
 
+export interface OpenBizHostControls {
+  readonly service: OpenBizService;
+  readonly actor: () => OpenBizMember;
+  readonly refresh: () => void;
+  readonly stopSet: (scope: StopScope, targetId: string | null) => Promise<void>;
+  readonly policyChanged: () => void;
+  readonly dashboardUrl: string | null;
+}
+
+let currentControls: OpenBizHostControls | null = null;
+
+export function openBizHostControls(): OpenBizHostControls | null {
+  return currentControls;
+}
+
 export function openBizAgentCallbacks(agentService: AgentService): OpenBizAgentCallbacks {
   return {
     restoreSideUsage: () => agentService.openBizRestoreSideUsage(),
@@ -168,6 +183,16 @@ export async function startOpenBizHost(options: OpenBizHostOptions): Promise<Ope
     });
   }
 
+  const controls: OpenBizHostControls = {
+    service,
+    actor,
+    refresh: mirror,
+    stopSet,
+    policyChanged,
+    dashboardUrl: dashboard?.url ?? null,
+  };
+  currentControls = controls;
+
   let closed = false;
   return {
     service,
@@ -176,6 +201,7 @@ export async function startOpenBizHost(options: OpenBizHostOptions): Promise<Ope
     close: async () => {
       if (closed) return;
       closed = true;
+      if (currentControls === controls) currentControls = null;
       await dashboard?.close();
       installOpenBizRuntime(null);
       service.close();

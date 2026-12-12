@@ -538,6 +538,9 @@ export const messages = defineMessages("server", {
   "server.settings.auditTitle": "Audit log",
   "server.settings.auditDescription":
     "Changes to the members, roles and agent access of this server, newest first. The host keeps the newest 500 changes.",
+  "server.settings.openBizTitle": "OpenBiz control room",
+  "server.settings.openBizDescription":
+    "Stop agents, set usage limits and prices, and choose who may use which agent. This is the same control room as the OpenBiz dashboard page.",
   "server.settings.remoteOnline": "The host is online. Publication is controlled by its owner.",
   "server.settings.remoteOffline": "The host is offline. Publication is controlled by its owner.",
   "server.settings.reachable": "Reachable online. Only invited people can sign in.",

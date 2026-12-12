@@ -1,0 +1,88 @@
+.openbiz-block {
+  display: grid;
+  gap: 12px;
+}
+
+.openbiz-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+.openbiz-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.openbiz-input,
+.openbiz-select {
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--border, #a1a1aa);
+  border-radius: 6px;
+  background: var(--background, transparent);
+  color: inherit;
+}
+
+.openbiz-num {
+  width: 110px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.openbiz-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.openbiz-table th,
+.openbiz-table td {
+  border-bottom: 1px solid var(--border, #d4d4d8);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.openbiz-table th.openbiz-num,
+.openbiz-table td.openbiz-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.openbiz-subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.openbiz-muted {
+  color: var(--muted-foreground, #71717a);
+}
+
+.openbiz-amber {
+  color: var(--amber, #b45309);
+  font-weight: 600;
+}
+
+.openbiz-ok {
+  color: var(--green, #15803d);
+  font-weight: 600;
+}
+
+.openbiz-bad {
+  color: var(--red, #b91c1c);
+  font-weight: 600;
+}
+
+.openbiz-stopped {
+  background: color-mix(in srgb, var(--red, #b91c1c) 10%, transparent);
+}
+
+.openbiz-detail {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  word-break: break-all;
+  max-width: 320px;
+}
