@@ -115,6 +115,9 @@ src/main/team-api-server.ts :: openBizVisibleAgents(
 src/main/team-api-server.ts :: watchOpenBizAccess(
 src/main/team-store.ts :: INPUT_LIMITS.teamMembers
 src/renderer/src/features/servers/ServerMembersSection.tsx :: INPUT_LIMITS.teamMembers
+packages/brand/src/tokens.css :: #84adde
+packages/brand/src/tokens-native.css :: #84adde
+packages/brand/src/article-gradient.ts :: #84adde
 src/backend/openbiz/usage.ts :: :free
 src/main/application-services.ts :: startOpenBizHost(
 src/main/application-services.ts :: openBiz: 110.75
@@ -125,6 +128,7 @@ src/main/team-api/route-agent-threads.ts :: requireOpenBizAgentUse(
 src/main/team-api/route-live-voice.ts :: requireOpenBizAgentUse(
 src/main/team-api/route-side-question.ts :: requireOpenBizAgentUse(
 src/main/development-profile.ts :: OpenBiz
+src/main/development-profile.ts :: #84adde
 src/main/development-runtime-directory.ts :: OpenBiz
 src/main/provider-runtime-manager.ts :: OpenBiz
 src/backend/agent-store.ts :: OpenBiz

@@ -182,13 +182,13 @@
   --openbot-felt-amber-bottom: rgb(203 104 12);
   --openbot-felt-cream: #f6efe2;
   --openbot-felt-cream-stroke: #efe4d2;
-  --openbot-logo-production: #d6adf2;
+  --openbot-logo-production: #84adde;
   --openbot-logo-eye: #040007;
 
   --openbot-logo-production-eye: var(--openbot-logo-eye);
 
-  --openbot-logo-dev: #e3b866;
-  --openbot-logo-preview: #61c985;
+  --openbot-logo-dev: #84adde;
+  --openbot-logo-preview: #84adde;
   --openbot-unread-surface: #74b9ff;
   --openbot-unread-text: #07131f;
 
