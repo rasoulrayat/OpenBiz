@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { LEGACY_MEMBER_LIMITS } from "@openbot/contracts/billing";
 import { HOST_KEY_HANDOVER_LIMIT } from "@openbot/contracts/host-key-handover";
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { Effect } from "effect";
 import { observedD1 } from "../src/server/observed-d1";
 import { RemoteControlPlane } from "../src/server/remote-control-plane";
@@ -185,7 +185,7 @@ async function main() {
   check("a server plan sets the limit", byId.get("host-plan")?.memberLimit === LEGACY_MEMBER_LIMITS.pro, limits);
   check(
     "a server with no plan, license or custom row gets the default limit",
-    byId.get("host-default")?.memberLimit === DEFAULT_TEAM_MEMBER_LIMIT,
+    byId.get("host-default")?.memberLimit === INPUT_LIMITS.teamMembers,
     limits,
   );
   check(

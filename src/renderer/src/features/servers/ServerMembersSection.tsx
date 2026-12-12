@@ -164,7 +164,12 @@ export function createServerMembersSection(
     );
   const activeMembers = createMemo(() => props.members.filter((member) => !member.disabled));
   // OpenBiz is self-hosted with no billing plan: the hard cap is INPUT_LIMITS.teamMembers, not the starter-plan 3.
-  const memberLimit = () => (permanentSupported() ? (props.server.memberLimit ?? INPUT_LIMITS.teamMembers) : null);
+  // The local server's memberLimit must be ignored because it comes from the central host list (which reported the default 3).
+  const memberLimit = () => {
+    if (!permanentSupported()) return null;
+    if (local()) return INPUT_LIMITS.teamMembers;
+    return props.server.memberLimit ?? INPUT_LIMITS.teamMembers;
+  };
   const membersFull = () => {
     const limit = memberLimit();
     return limit !== null && activeMembers().length >= limit;

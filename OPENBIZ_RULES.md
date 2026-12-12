@@ -115,6 +115,8 @@ src/main/team-api-server.ts :: openBizVisibleAgents(
 src/main/team-api-server.ts :: watchOpenBizAccess(
 src/main/team-store.ts :: INPUT_LIMITS.teamMembers
 src/renderer/src/features/servers/ServerMembersSection.tsx :: INPUT_LIMITS.teamMembers
+apps/auth-api/src/server/remote-control-plane.ts :: INPUT_LIMITS.teamMembers
+apps/auth-api/scripts/host-list-batch-e2e.ts :: INPUT_LIMITS.teamMembers
 packages/brand/src/tokens.css :: #84adde
 packages/brand/src/tokens-native.css :: #84adde
 packages/brand/src/article-gradient.ts :: #84adde
@@ -135,6 +137,13 @@ src/backend/agent-store.ts :: OpenBiz
 scripts/dev-services.ts :: 300_000
 scripts/seed-dev-state.ts :: OpenBiz
 packages/ui/src/features/conversation/FileReference.ts :: OpenBiz
+src/main/index.ts :: openBizIpcHandlers(
+packages/contracts/src/ipc-endpoints.ts :: openbiz:snapshot
+packages/contracts/src/ipc.ts :: ipc-openbiz
+src/preload/index.ts :: IPC_ENDPOINTS.openbiz
+src/renderer/src/features/servers/ServerSettingsModal.tsx :: createServerOpenBizDashboardSection
+src/renderer/src/styles.css :: openbiz-dashboard-section.css
+packages/i18n/src/messages/en/server.ts :: server.settings.openBizTitle
 ```
 
 `tools/agent-context/budget.json` also has OpenBiz values: five limits are higher because OpenBiz adds seven tools. On a conflict, take the OpenBot values, run `bun run test:agent-context`, and raise only the limits that fail.
@@ -173,4 +182,6 @@ Each other OpenBot file is taken as it comes. Git merges it. If Git cannot merge
 - Free OpenRouter models (model id ending `:free`) are priced at $0 in the usage ledger, not reported as unpriced.
 - An agent can send a message to the agent of another owner only when its own owner has access to that agent.
 - The dashboard token gives full owner rights. Keep it on the server.
+- The OpenBiz control room also lives in Server Settings as the "OpenBiz control room" section, for the local server only. It calls the same backend policy functions as the dashboard page over IPC, so the two never disagree. The section does not auto-refresh: press Refresh after you change a policy outside the app.
+- The OpenBiz Settings section texts are English only, like the dashboard page. The section title and description are in the English message catalog.
 - The commit step of the sync script skips the pre-commit hook, because `typecheck:extension` of OpenBot fails at `v0.87.0`. The script runs its own tests before the commit.

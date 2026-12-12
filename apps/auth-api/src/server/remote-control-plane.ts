@@ -8,7 +8,7 @@ import {
   type HostKeyHandover,
   hostKeyHandoverStatement,
 } from "@openbot/contracts/host-key-handover";
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { isAvatarColor } from "@openbot/contracts/ipc";
 import { isSignalHomeId } from "@openbot/contracts/ipc-host-signal-home";
 import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
@@ -526,7 +526,8 @@ function memberLimitFrom(
   if (plan?.hosted) return { limit: plan.memberLimit, fromLicense: false, licenseRaises: below(plan.memberLimit) };
   if (license?.entitled && license.users > (plan?.memberLimit ?? 0))
     return { limit: license.users, fromLicense: true, licenseRaises: true };
-  const limit = plan?.memberLimit ?? DEFAULT_TEAM_MEMBER_LIMIT;
+  // OpenBiz is self-hosted with no billing plan, so the upstream default limit of 3 does not apply. The hard cap is INPUT_LIMITS.teamMembers.
+  const limit = plan?.memberLimit ?? INPUT_LIMITS.teamMembers;
   return {
     limit,
     fromLicense: false,
