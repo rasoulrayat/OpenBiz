@@ -1983,7 +1983,12 @@ export class HostService extends EventEmitter<HostEvents> {
         permanent: invite.permanent,
         useCount: invite.useCount,
       };
-      if (invite.email) {
+      // OpenBiz self-hosted test: the invite lives in the local TeamStore, not in the
+      // central remote_invites table. The central email service validates against that
+      // table (emailableInvite) and has no SMTP delivery in the test, so an email invite
+      // would always fail with "The invitation details are invalid.". Skip the central
+      // email send for the local dev host and return the local invite link instead.
+      if (invite.email && !this.#options.localDevelopmentHost) {
         const email = invite.email;
         const attempt3 = yield* Effect.gen({ self: this }, function* () {
           yield* this.#options.sendTeamInviteEmail({
